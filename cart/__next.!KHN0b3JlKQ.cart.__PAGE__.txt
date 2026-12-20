@@ -1,0 +1,20 @@
+1:"$Sreact.fragment"
+2:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"OutletBoundary"]
+3:"$Sreact.suspense"
+7:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"ViewportBoundary"]
+8:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"MetadataBoundary"]
+9:I[27201,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"IconMark"]
+b:I[39756,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+c:I[37457,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+6:X
+e:X
+e:C
+0:{"buildId":"8-heEzeZkGcBWZ3s5eVH2","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.themeVariables.settings.pageType=\"cart\";"}}],[["$","div","template--24815514386769__main",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"<section id=\"shopify-section-template--24815514386769__main\" class=\"shopify-section shopify-section--main-cart\"><div class=\"ppc ppc-page is-empty\" data-ppc-root=\"page\" data-section-id=\"template--24815514386769__main\" data-ppc-adding=\"Adding...\" data-ppc-added=\"Added!\"><div class=\"ppc-page-inner\"><div class=\"ppc-empty\"><div class=\"ppc-empty-inner\"><h1 class=\"ppc-empty-title\">Your cart is empty</h1><a class=\"ppc-btn\" href=\"/cherry-demo/collections/bestsellers\">Continue shopping</a></div></div></div></div></section>"}}]]],null,["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"isPartial":"$@5","staleTime":"$6","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L7",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L8",null,{"children":["$","$3",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Your Shopping Cart"}],["$","meta","1",{"name":"description","content":"Cherry – push-up bras designed for small cups. Front-end recreation (portfolio demo)."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/cherry-demo/icon.png?icon.1c8fw6zlliqkj.png","sizes":"512x512","type":"image/png"}],["$","$L9","4",{}]]}]}]}],null]}],"isPartial":"$@a","staleTime":"$6","varyParams":null},{"rsc":["$","$1","c",{"children":[null,["$","$Lb",null,{"parallelRouterKey":"children","template":["$","$Lc",null,{}]}]]}],"isPartial":"$@d","staleTime":"$6","varyParams":"$e"}],"isUpgradeableISRFallback":false,"a":"$@f","rootVaryParams":null,"needsRuntimeRequest":"$@10"}
+4:null
+10:true
+6:300
+6:C
+f:0
+a:"$undefined"
+d:"$undefined"
+5:"$undefined"

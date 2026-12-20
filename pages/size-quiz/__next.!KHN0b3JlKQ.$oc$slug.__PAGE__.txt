@@ -1,0 +1,2368 @@
+1:"$Sreact.fragment"
+2:Tc7c,<section id="shopify-section-template--24815514845521__slideshow_FMrHge" class="shopify-section shopify-section--slideshow"><style>#shopify-section-template--24815514845521__slideshow_FMrHge .slideshow {
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+  @media screen and (max-width: 1000px) {
+        #shopify-section-template--24815514845521__slideshow_FMrHge .slideshow {
+    padding-top: 25px;
+    padding-bottom: 25px;;
+  }
+  }
+
+  #shopify-section-template--24815514845521__slideshow_FMrHge {
+    --slideshow-background: #f2f2f2;
+    --slideshow-controls-background: ;
+    --slideshow-controls-color: 0 0 0;}#block-image_TiDnhR {--slideshow-slide-background: #f2f2f2;
+      --slideshow-slide-controls-background: ;
+      --slideshow-slide-controls-color: 0 0 0;
+    }</style><x-slideshow class="slideshow slideshow--boxed " ><span class="slideshow__slide-background"></span><slideshow-carousel id="slideshow-template--24815514845521__slideshow_FMrHge" class="slideshow__carousel"  selector=".slideshow__slide" transition="fade_with_text"  role="region"><div id="block-image_TiDnhR" class="slideshow__slide is-selected" data-slide-type="image" role="group" ><div class="content-over-media content-over-media--sm rounded" style="--content-over-media-content-max-width: 780px; --content-over-media-overlay: 0 0 0 / 0.0"><picture><img src="/cherry-demo/cdn/shop/files/Untitled_design.jpg" alt="" srcset="/cherry-demo/cdn/shop/files/Untitled_design.jpg 200w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 300w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 400w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 500w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 600w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 700w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 800w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 900w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 1000w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 1200w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 1400w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 1600w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 1800w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 2000w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 2200w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 2400w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 2600w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 2800w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 3000w, /cherry-demo/cdn/shop/files/Untitled_design.jpg 3200w" width="4096" height="2048" loading="eager" fetchpriority="high" sizes="min(1440px, 100vw)"></picture><div class="place-self-center text-center sm:place-self-center sm:text-center  text-custom"style="--text-color: 0 0 0;">
+            <div class="prose"><p class="h2" data-sequence="heading">The Cherry Size & Fit Guide</p><p class="" data-sequence="subheading">Online shopping can be tricky—especially when it comes to bras. That’s why we created this quick guide to help you find your perfect Cherry fit. It only takes a few seconds and might save you a return later.</p></div>
+          </div>
+        </div></div></slideshow-carousel>
+</x-slideshow>
+
+
+</section>c:X
+11:X
+11:C
+0:{"buildId":"8-heEzeZkGcBWZ3s5eVH2","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.themeVariables.settings.pageType=\"page\";"}}],[["$","div","template--24815514845521__slideshow_FMrHge",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6","$L7","$L8","$L9"]],null,"$La"]}],"isPartial":"$@b","staleTime":"$c","varyParams":null},{"rsc":"$Ld","isPartial":"$@e","staleTime":"$c","varyParams":null},{"rsc":"$Lf","isPartial":"$@10","staleTime":"$c","varyParams":"$11"}],"isUpgradeableISRFallback":false,"a":"$@12","rootVaryParams":null,"needsRuntimeRequest":"$@13"}
+1b:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"OutletBoundary"]
+1c:"$Sreact.suspense"
+1e:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"ViewportBoundary"]
+1f:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"MetadataBoundary"]
+20:I[27201,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"IconMark"]
+21:I[39756,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+22:I[37457,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+14:T604,<section id="shopify-section-template--24815514845521__kopstorm_nav_yXHYh6" class="shopify-section navtabs"><style>
+      #shopify-section-template--24815514845521__kopstorm_nav_yXHYh6 .section {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .button-container {
+        display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;    
+    justify-content: center;
+  }
+  .button-tab {
+    border: 1px solid black;
+    color: black;
+    padding: 5px 14px;
+    border-radius: 500px;
+    font-size: 14px;
+  }
+  @media screen and (max-width: 1000px) {
+     .button-container {
+        display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;    
+    justify-content: center;
+  }    .offer-inner h5, .h2 {
+        font-size: 25px !important;
+    }
+    .button-tab {
+    border: 1px solid black;
+    color: black;
+    padding: 4px 10px;
+    border-radius: 500px;
+    font-size: 12px;
+}
+        #shopify-section-template--24815514845521__kopstorm_nav_yXHYh6 .section {
+    padding-top: 10px;
+    padding-bottom: 10px;;
+  }
+  }
+</style>
+
+<div class="section">
+<div class="button-container">
+
+
+    
+     
+<a href="#compare" class="button-tab">
+The Cherry Fit
+</a>
+     
+    
+     
+<a href="#measure" class="button-tab">
+How to Measure
+</a>
+     
+    
+     
+<a href="#calculator" class="button-tab">
+Size Calculator
+</a>
+     
+    
+     
+<a href="#size" class="button-tab">
+Size Charts
+</a>
+     
+  
+      
+</div>
+</div>
+
+ </section>3:["$","div","template--24815514845521__kopstorm_nav_yXHYh6",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$14"}}]
+15:T22ac,<section id="shopify-section-template--24815514845521__kopstorm_usp_before_after_mxMAVc" class="shopify-section section"><style data-shopify>
+    #shopify-section-template--24815514845521__kopstorm_usp_before_after_mxMAVc {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+  @media screen and (max-width: 1000px) {
+        #shopify-section-template--24815514845521__kopstorm_usp_before_after_mxMAVc {
+    padding-top: 30px;
+    padding-bottom: 30px;;
+  }
+  }
+
+  .feature-image {
+    max-width: 100px;
+    border-radius: var(--rounded);
+}
+  
+.comparison-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+@media screen and (max-width: 768px) {
+  .comparison-section {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.features-column {
+    padding-right: 20px;
+    text-align: center;
+}
+
+@media screen and (max-width: 768px) {
+  .features-column {
+    padding-right: 0;
+  }
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: ;
+}
+
+@media screen and (max-width: 440px) {
+  .section-title {
+    font-size: 24px;
+  }
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: rgba(51, 51, 51, 0.8);
+  margin-bottom: 40px;
+  line-height: 1.5;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+      margin-top: 50px;
+}
+
+@media screen and (max-width: 440px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.feature-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.feature-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.feature-description {
+  font-size: 14px;
+  line-height: 1.5;
+    max-width: 200px;
+}
+
+.comparison-column {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* This ensures the container maintains a 1:1 aspect ratio */
+.comparison-slider {
+  position: relative;
+  width: 100%;
+  padding-bottom: 100%; /* Creates a perfect square (1:1 aspect ratio) */
+  height: 0; /* Height is controlled by padding-bottom */
+  overflow: hidden;
+}
+
+.slider-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider-image.after {
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+}
+
+.slider-handle {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+  cursor: ew-resize;
+  transform: translateX(-50%);
+}
+
+.slider-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-arrows {
+  color: ;
+  font-size: 18px;
+}
+
+.image-label {
+  position: absolute;
+  top: 20px;
+  padding: 4px 12px;
+  background: #ff0000;
+  color: #1a1a1a;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+.label-before {
+  left: 20px;
+}
+
+.label-after {
+  right: 20px;
+}
+</style>
+
+<section id="compare" class=" comparison-section" >
+  <div class="features-column">
+    <div class="prose">
+    <h2 class="h3">Bras, The Cherry Way</h2>
+    <p class="section-subtitle">Your old bras don’t fit because they weren’t designed for you. Cherry bras are.</p>
+    </div>
+    
+    <div class="features-grid">
+      
+        
+          <div class="feature-card" >
+            
+              <img src="/cherry-demo/cdn/shop/files/Detail_5.jpg" alt="Shallower cups, designed to hug your chest for a perfect fit." srcset="/cherry-demo/cdn/shop/files/Detail_5.jpg 352w, /cherry-demo/cdn/shop/files/Detail_5.jpg 832w, /cherry-demo/cdn/shop/files/Detail_5.jpg 1200w, /cherry-demo/cdn/shop/files/Detail_5.jpg 1250w" width="1250" height="1251" loading="lazy" class="feature-image">
+            
+            <p class="feature-description">Shallower cups, designed to hug your chest for a perfect fit.</p>
+          </div>
+        
+      
+        
+          <div class="feature-card" >
+            
+              <img src="/cherry-demo/cdn/shop/files/Detail_2.jpg" alt="Our signature mesh lifts from the bottom up, creating a naturally flattering fit." srcset="/cherry-demo/cdn/shop/files/Detail_2.jpg 352w, /cherry-demo/cdn/shop/files/Detail_2.jpg 832w, /cherry-demo/cdn/shop/files/Detail_2.jpg 1200w, /cherry-demo/cdn/shop/files/Detail_2.jpg 1250w" width="1250" height="1251" loading="lazy" class="feature-image">
+            
+            <p class="feature-description">Our signature mesh lifts from the bottom up, creating a naturally flattering fit.</p>
+          </div>
+        
+      
+        
+          <div class="feature-card" >
+            
+              <img src="/cherry-demo/cdn/shop/files/Detail_3.jpg" alt="Underwires with an optimized curve for all-day comfort—or no wires at all." srcset="/cherry-demo/cdn/shop/files/Detail_3.jpg 352w, /cherry-demo/cdn/shop/files/Detail_3.jpg 832w, /cherry-demo/cdn/shop/files/Detail_3.jpg 1200w, /cherry-demo/cdn/shop/files/Detail_3.jpg 1250w" width="1250" height="1251" loading="lazy" class="feature-image">
+            
+            <p class="feature-description">Underwires with an optimized curve for all-day comfort—or no wires at all.</p>
+          </div>
+        
+      
+        
+          <div class="feature-card" >
+            
+              <img src="/cherry-demo/cdn/shop/files/Detail_1.jpg" alt="A sleek band to keep your bra in place—no more riding up." srcset="/cherry-demo/cdn/shop/files/Detail_1.jpg 352w, /cherry-demo/cdn/shop/files/Detail_1.jpg 832w, /cherry-demo/cdn/shop/files/Detail_1.jpg 1200w, /cherry-demo/cdn/shop/files/Detail_1.jpg 1250w" width="1250" height="1251" loading="lazy" class="feature-image">
+            
+            <p class="feature-description">A sleek band to keep your bra in place—no more riding up.</p>
+          </div>
+        
+      
+    </div>
+  </div>
+
+  <div class="comparison-column">
+    <div class="comparison-slider">
+      
+        <img src="/cherry-demo/cdn/shop/files/2.jpg" alt="" srcset="/cherry-demo/cdn/shop/files/2.jpg 352w, /cherry-demo/cdn/shop/files/2.jpg 832w, /cherry-demo/cdn/shop/files/2.jpg 1200w, /cherry-demo/cdn/shop/files/2.jpg 1500w" width="1500" height="1500" class="slider-image before">
+      
+
+      
+        <img src="/cherry-demo/cdn/shop/files/1.jpg" alt="" srcset="/cherry-demo/cdn/shop/files/1.jpg 352w, /cherry-demo/cdn/shop/files/1.jpg 832w, /cherry-demo/cdn/shop/files/1.jpg 1200w, /cherry-demo/cdn/shop/files/1.jpg 1500w" width="1500" height="1500" class="slider-image after">
+      
+
+      <div class="slider-handle">
+        <div class="slider-button">
+          <span class="slider-arrows">⇄</span>
+        </div>
+      </div>
+
+      
+      
+      
+    </div>
+  </div>
+</section>
+
+<script>
+  class ComparisonSlider {
+    constructor(element) {
+      this.slider = element;
+      this.handle = element.querySelector('.slider-handle');
+      this.afterImage = element.querySelector('.slider-image.after');
+      this.isDragging = false;
+
+      this.initializeEvents();
+    }
+
+    initializeEvents() {
+      this.handle.addEventListener('mousedown', () => this.isDragging = true);
+      this.handle.addEventListener('touchstart', (e) => {
+        this.isDragging = true;
+        e.preventDefault(); // Prevent scrolling when touching the handle
+      });
+
+      document.addEventListener('mousemove', (e) => this.updateSlider(e));
+      document.addEventListener('touchmove', (e) => this.updateSlider(e));
+
+      document.addEventListener('mouseup', () => this.isDragging = false);
+      document.addEventListener('touchend', () => this.isDragging = false);
+
+      this.handle.addEventListener('dragstart', (e) => e.preventDefault());
+    }
+
+    updateSlider(e) {
+      if (!this.isDragging) return;
+      
+      const sliderRect = this.slider.getBoundingClientRect();
+      const x = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+      let position = (x - sliderRect.left) / sliderRect.width;
+      
+      position = Math.max(0, Math.min(1, position));
+      
+      this.handle.style.left = `${position * 100}%`;
+      this.afterImage.style.clipPath = `polygon(${position * 100}% 0, 100% 0, 100% 100%, ${position * 100}% 100%)`;
+    }
+  }
+
+  // Initialize all comparison sliders on the page
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.comparison-slider').forEach(slider => {
+      new ComparisonSlider(slider);
+    });
+  });
+</script>
+
+</section>4:["$","div","template--24815514845521__kopstorm_usp_before_after_mxMAVc",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$15"}}]
+16:T1848,<section id="shopify-section-template--24815514845521__kopstorm_fit_overlay_NLWzTi" class="shopify-section section"><style data-shopify>
+    #shopify-section-template--24815514845521__kopstorm_fit_overlay_NLWzTi {
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+  @media screen and (max-width: 1000px) {
+        #shopify-section-template--24815514845521__kopstorm_fit_overlay_NLWzTi {
+    padding-top: 25px;
+    padding-bottom: 0px;;
+  }
+  }
+
+  
+.measurement-section {
+  margin: 0 auto;
+}
+
+  #shopify-section-template--24815514845521__kopstorm_fit_overlay_NLWzTi .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.section-title {
+  font-size: 40px;
+  font-weight: 600;
+  color: ;
+  margin-bottom: 24px;
+}
+
+.intro-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333333;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.alternative-text {
+  font-size: 14px;
+  color: rgba(51, 51, 51, 0.8);
+  margin-top: 12px;
+}
+
+.measurement-steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-top: 60px;
+}
+
+.step-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f9f8f7;
+}
+
+.step-image {
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--rounded);
+}
+
+.step-content {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  background: rgba(249, 248, 247, 0.95);
+  padding: 24px;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);display: flex;
+    gap: 25px;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #c7f54c;
+  color: #1a1a1a;
+  border-radius: 50%;
+  font-weight: 500;
+  margin-bottom: 16px;    min-width: 32px;
+    min-height: 32px;
+}
+
+.step-instructions {
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.6;
+  padding: 0;
+  margin: 0;
+}
+
+.step-instructions li {
+  margin-bottom: 12px;
+  list-style-type: none;
+  position: relative;
+  padding-left: 20px;
+}
+
+.step-instructions li:last-child {
+  margin-bottom: 0;
+}
+
+.step-instructions li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: black;
+  font-weight: bold;
+}
+
+@media screen and (max-width: 768px) {
+  .measurement-section {
+        padding: 0px 0px;
+  }
+
+  .measurement-steps {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .section-title {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .step-content {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    backdrop-filter: none;
+    background: #f9f8f7;
+  }
+}
+
+@media screen and (max-width: 440px) {
+  .measurement-section {
+    padding: 0px 0px;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+
+  .intro-text {
+    font-size: 15px;
+  }
+
+  .step-content {
+    padding: 20px;        padding-left: 0;
+        padding-right: 0px;
+  }
+}
+</style>
+
+<section id="measure" class="measurement-section" >
+  <div class="section-header">
+    <div class="prose">
+    <h2 class="h3">How Do I Measure?</h2>
+    <p class="intro-text">Before you start, put on a lightly lined bra — no push-ups or compression sports bras — and grab a soft measuring tape.</p>
+    
+      <p class="alternative-text">If you don't have a measuring tape, it's no big deal. A string and a ruler work too.</p>
+    
+    </div>
+  </div>
+
+  <div class="measurement-steps">
+    
+      
+        <div class="step-card" >
+          
+            <img src="/cherry-demo/cdn/shop/files/Lift_Up_Bra_75_A_Nude_11.jpg" srcset="/cherry-demo/cdn/shop/files/Lift_Up_Bra_75_A_Nude_11.jpg 352w, /cherry-demo/cdn/shop/files/Lift_Up_Bra_75_A_Nude_11.jpg 832w, /cherry-demo/cdn/shop/files/Lift_Up_Bra_75_A_Nude_11.jpg 1200w, /cherry-demo/cdn/shop/files/Lift_Up_Bra_75_A_Nude_11.jpg 1500w" width="1500" height="2000" loading="lazy" class="step-image">
+          
+          
+          <div class="step-content">
+            <div class="step-number">1</div>
+            <ul class="step-instructions">
+              
+                
+                
+                  <li>Wrap the measuring tape around your ribcage, just below your bust. Ensure it’s straight across your back and parallel to the floor.</li>
+                
+              
+                
+                
+                  <li>Exhale fully, then take your measurement.</li>
+                
+              
+                
+                
+                  <li>Enter your measurement below where it says “Underbust Size.”</li>
+                
+              
+            </ul>
+          </div>
+        </div>
+      
+    
+      
+        <div class="step-card" >
+          
+            <img src="/cherry-demo/cdn/shop/files/Lift_Up_Bra_75_A_Nude_12.jpg" srcset="/cherry-demo/cdn/shop/files/Lift_Up_Bra_75_A_Nude_12.jpg 352w, /cherry-demo/cdn/shop/files/Lift_Up_Bra_75_A_Nude_12.jpg 832w, /cherry-demo/cdn/shop/files/Lift_Up_Bra_75_A_Nude_12.jpg 1200w, /cherry-demo/cdn/shop/files/Lift_Up_Bra_75_A_Nude_12.jpg 1500w" width="1500" height="2000" loading="lazy" class="step-image">
+          
+          
+          <div class="step-content">
+            <div class="step-number">2</div>
+            <ul class="step-instructions">
+              
+                
+                
+                  <li>Now, measure around the fullest part of your bust. Just like in step one, keep the tape parallel to the floor and straight across your back.</li>
+                
+              
+                
+                
+                  <li>Ensure the tape is snug but not too tight—it should rest comfortably against your skin.</li>
+                
+              
+                
+                
+                  <li>Enter this measurement below your ribcage measurement, where it says “Bust Size.” Then, click “Get My Size.”</li>
+                
+              
+            </ul>
+          </div>
+        </div>
+      
+    
+  </div>
+</section>
+
+</section>5:["$","div","template--24815514845521__kopstorm_fit_overlay_NLWzTi",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$16"}}]
+17:T30a4,<div id="shopify-section-template--24815514845521__kopstorm_calculator_cGJGde" class="shopify-section"><style data-shopify>
+    #shopify-section-template--24815514845521__kopstorm_calculator_cGJGde .calculator-wrapper {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+  @media screen and (max-width: 1000px) {
+        #shopify-section-template--24815514845521__kopstorm_calculator_cGJGde .calculator-wrapper {
+    padding-top: 35px;
+    padding-bottom: 0px;;
+  }
+  }
+
+
+
+  
+  
+/* Base styles */
+:root {
+  --background-color: #FAF9F8;
+  --text-secondary: #666666;
+  --border-color: #E5E5E5;
+  --spacing-unit: 8px;
+}
+
+.calculator-wrapper {
+border-radius: var(--rounded);
+}
+
+.calculator-container {
+  border-radius: var(--rounded);
+    padding: 50px;
+    background: var(--background-color);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: calc(var(--spacing-unit) * 8);
+  align-items: start;
+}
+
+.calculator-left {
+  grid-column: 1 / 6;
+}
+
+.calculator-right {
+  grid-column: 6 / 11;
+}
+
+.calculator-title {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;    max-width: 400px;
+}
+
+.size-form {
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: calc(var(--spacing-unit) * 4);
+}
+
+.form-description {
+  font-size: 14px;
+}
+
+.unit-toggle {
+  display: flex;
+  align-items: center;
+  background: #E5E5E5;
+  border-radius: 20px;
+  padding: 2px;
+}
+
+.unit-button {
+    height: auto;
+    width: auto;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 16px;
+  transition: all 0.2s ease;
+}
+
+.unit-button.active {
+  background: white;
+  color: #1a1a1a;
+}
+
+.input-group {
+  margin-bottom: calc(var(--spacing-unit) * 3);
+}
+
+.input-label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: calc(var(--spacing-unit)* 1.5);
+    min-width: 50px;
+    font-weight: 600;
+}
+
+.input-field {
+  width: 100%;
+  height: 48px;
+  padding: 0 calc(var(--spacing-unit) * 2);
+  border-radius: var(--rounded-sm);
+  background: white;
+  transition: border-color 0.2s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #1a1a1a;
+  animation: focusIn 0.2s ease forwards;
+}
+
+.input-field::placeholder {
+  color: #999;
+}
+
+.submit-button {
+  width: 100%;
+  height: 48px;
+  background: #1a1a1a;
+  border: none;
+  border-radius: var(--rounded);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.submit-button:hover {
+  opacity: 0.9;
+}
+
+.result-panel {
+grid-column: 11 / 13;
+    background: white;
+    border-radius: 8px;
+    padding: calc(var(--spacing-unit)* 3);
+    height: 100%;
+    background: transparent;
+    border: 1px solid #00000029;
+}
+
+.result-title {
+     font-size: 14px;
+    color: #c3c0be;
+    margin-bottom: calc(var(--spacing-unit)* 2);
+}
+
+.result-output {
+  font-size: 24px;
+  font-weight: 600;
+  min-height: 32px;
+}
+
+/* Animation */
+@keyframes focusIn {
+  0% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+/* Responsive styles */
+@media (max-width: 1024px) {
+  .calculator-container {
+    gap: calc(var(--spacing-unit) * 6);
+  }
+  
+  .calculator-left {
+    grid-column: 1 / 7;
+  }
+  
+  .calculator-right {
+    grid-column: 7 / 13;
+  }
+  
+  .result-panel {
+    grid-column: 1 / -1;
+    margin-top: calc(var(--spacing-unit) * 6);
+  }
+}
+
+@media (max-width: 768px) {
+  .calculator-wrapper {
+    padding: calc(var(--spacing-unit) * 3);
+  }
+  
+  .calculator-container {
+    grid-template-columns: 1fr;
+    gap: calc(var(--spacing-unit) * 4);
+  }
+  
+  .calculator-left,
+  .calculator-right {
+    grid-column: 1 / -1;
+  }
+  
+  .calculator-title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--spacing-unit) * 2);
+  }
+  
+  .input-field {
+    height: 44px;
+  }
+}
+
+/* Touch device optimizations */
+@media (pointer: coarse) {
+  .unit-button {
+
+  }
+  
+  .submit-button {
+    min-height: 48px;
+  }
+}
+</style>
+
+<div id="calculator" class="section calculator-wrapper" >
+  <div class="calculator-container">
+    <div class="calculator-left">
+      <h1 class="h3">Calculate Your Cherry Size</h1>
+    </div>
+    
+    <div class="calculator-right">
+      <form class="size-form" id="sizeForm">
+        <div class="form-header">
+          <span class="form-description">Enter your measurements to calculate your size</span>
+          <div class="unit-toggle">
+            <button type="button" class="unit-button active" data-unit="cm">CM</button>
+            <button type="button" class="unit-button" data-unit="in">IN</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="underbust">Step 1</label>
+          <input type="text" id="underbust" class="input-field" placeholder="Underbust Size (Ex 63)" aria-label="Underbust Size">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="bust">Step 2</label>
+          <input type="text" id="bust" class="input-field" placeholder="Bust Size (Ex 73)" aria-label="Bust Size">
+        </div>
+
+        <button type="submit" class="button">GET MY SIZE</button>
+      </form>
+    </div>
+
+    <div class="result-panel" id="resultPanel">
+      <div class="result-title">Your Cherry size is:</div>
+      <div class="result-output" id="resultOutput"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+class SizeCalculator {
+  constructor() {
+    this.ranges = {
+      underbust: [
+        { range: '58-62', sizes: ['30AA'] },
+        { range: '63-67', sizes: ['30A', '30B'] },
+        { range: '68-72', sizes: ['32AA', '32A', '32B'] },
+        { range: '73-77', sizes: ['34AA', '34A', '34B'] },
+        { range: '78-82', sizes: ['36AA', '36A', '36B'] },
+        { range: '83-87', sizes: ['38AA', '38A', '38B'] },
+        { range: '88-92', sizes: ['40AA', '40A', '40B'] },
+        { range: '93-97', sizes: ['42AA', '42A', '42B'] }
+      ],
+      bust: [
+        { range: '76-80', label: '76-80cm' },
+        { range: '81-84', label: '81-84cm' },
+        { range: '84-87', label: '84-87cm' },
+        { range: '87-90', label: '87-90cm' },
+        { range: '90-96', label: '90-96cm' },
+        { range: '96-101', label: '96-101cm' },
+        { range: '101-104', label: '101-104cm' },
+        { range: '104-108', label: '104-108cm' }
+      ]
+    };
+
+    this.sizeMap = {
+      '58-62cm': { '76-80cm': '30AA' },
+      '63-67cm': { '76-80cm': '30A', '81-84cm': '30B' },
+      '68-72cm': { '76-80cm': '32AA', '81-84cm': '32A', '84-87cm': '32B' },
+      '73-77cm': { '81-84cm': '34AA', '84-87cm': '34A', '87-90cm': '34B' },
+      '78-82cm': { '84-87cm': '36AA', '87-90cm': '36A', '90-96cm': '36B' },
+      '83-87cm': { '87-90cm': '38AA', '90-96cm': '38A', '96-101cm': '38B' },
+      '88-92cm': { '90-96cm': '40AA', '96-101cm': '40A', '101-104cm': '40B' },
+      '93-97cm': { '96-101cm': '42AA', '101-104cm': '42A', '104-108cm': '42B' }
+    };
+
+    // Store the placeholder values for both units
+    this.placeholders = {
+      cm: {
+        underbust: document.getElementById('underbust').placeholder,
+        bust: document.getElementById('bust').placeholder
+      },
+      in: {
+        underbust: this.convertPlaceholderToInches(document.getElementById('underbust').placeholder),
+        bust: this.convertPlaceholderToInches(document.getElementById('bust').placeholder)
+      }
+    };
+
+    this.init();
+  }
+
+  // Helper method to convert placeholder text to inches
+  convertPlaceholderToInches(placeholder) {
+    // Extract the example number from the placeholder
+    const match = placeholder.match(/\(Ex (\d+)\)/);
+    if (match && match[1]) {
+      const cmValue = parseInt(match[1]);
+      // Convert to inches and round to nearest 0.5
+      const inchValue = Math.round((cmValue / 2.54) * 2) / 2;
+      // Replace the CM value with the inch value in the placeholder text
+      return placeholder.replace(/\(Ex \d+\)/, `(Ex ${inchValue})`);
+    }
+    return placeholder;
+  }
+
+  init() {
+    // Unit toggle functionality
+    const unitButtons = document.querySelectorAll('.unit-button');
+    unitButtons.forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        unitButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        
+        // Update placeholders based on the active unit
+        this.updatePlaceholders(button.dataset.unit);
+      });
+    });
+
+    // Input validation
+    const inputs = document.querySelectorAll('.input-field');
+    inputs.forEach(input => {
+      input.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/[^\d.]/g, '');
+      });
+    });
+
+    // Form submission
+    const form = document.getElementById('sizeForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      this.calculateSize();
+    });
+
+    // Responsive layout
+    this.updateLayout();
+    window.addEventListener('resize', () => this.updateLayout());
+  }
+
+  // Method to update placeholders based on unit
+  updatePlaceholders(unit) {
+    document.getElementById('underbust').placeholder = this.placeholders[unit].underbust;
+    document.getElementById('bust').placeholder = this.placeholders[unit].bust;
+  }
+
+  selectRange(value, rangeList, roundUp = false) {
+    const min = Number(rangeList[0].range.split('-')[0]);
+    const max = Number(rangeList[rangeList.length - 1].range.split('-')[1]);
+    
+    if (value < min) return rangeList[0].range + 'cm';
+    if (value > max) return rangeList[rangeList.length - 1].range + 'cm';
+
+    for (let i = 0; i < rangeList.length; i++) {
+      let [start, end] = rangeList[i].range.split('-').map(Number);
+      if (value >= start && value <= end) {
+        if (roundUp && value === end && i < rangeList.length - 1) {
+          return rangeList[i + 1].range + 'cm';
+        } else {
+          return rangeList[i].range + 'cm';
+        }
+      }
+    }
+    return null;
+  }
+
+  getFallbackSize(possibleSizes, bustMeasurement) {
+    let closestKey = null;
+    let minDifference = Infinity;
+    
+    for (let key in possibleSizes) {
+      let [min, max] = key.replace('cm','').split('-').map(Number);
+      let midpoint = (min + max) / 2;
+      let diff = Math.abs(midpoint - bustMeasurement);
+      if (diff < minDifference) {
+        minDifference = diff;
+        closestKey = key;
+      }
+    }
+    return possibleSizes[closestKey];
+  }
+
+  calculateSize() {
+    let underbustVal = parseFloat(document.getElementById('underbust').value);
+    let bustVal = parseFloat(document.getElementById('bust').value);
+    
+    if (isNaN(underbustVal) || isNaN(bustVal)) {
+      alert("Please enter valid numbers for both measurements.");
+      return;
+    }
+    
+    const activeUnit = document.querySelector('.unit-button.active').dataset.unit;
+    if (activeUnit === 'in') {
+      underbustVal = Math.round(underbustVal * 2.54);
+      bustVal = Math.round(bustVal * 2.54);
+    }
+    
+    const underbustRange = this.selectRange(underbustVal, this.ranges.underbust, true);
+    const bustRange = this.selectRange(bustVal, this.ranges.bust, false);
+
+    const possibleSizes = this.sizeMap[underbustRange];
+    let size = possibleSizes ? possibleSizes[bustRange] : null;
+    
+    if (!size) {
+      size = this.getFallbackSize(possibleSizes, bustVal);
+    }
+    
+    if (!size) {
+      alert("Unable to find a suitable size recommendation for these measurements.");
+      return;
+    }
+    
+    document.getElementById('resultOutput').textContent = size;
+  }
+
+  updateLayout() {
+    const container = document.querySelector('.calculator-container');
+    if (window.innerWidth <= 768) {
+      container.style.gridTemplateColumns = '1fr';
+    } else {
+      container.style.gridTemplateColumns = 'repeat(12, 1fr)';
+    }
+  }
+}
+
+// Initialize calculator
+document.addEventListener('DOMContentLoaded', () => {
+  new SizeCalculator();
+});
+</script>
+
+</div>6:["$","div","template--24815514845521__kopstorm_calculator_cGJGde",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$17"}}]
+18:T274f,<div id="shopify-section-template--24815514845521__kopstorm_fit_tab_QaTmBy" class="shopify-section"><style data-shopify>
+
+  
+    #shopify-section-template--24815514845521__kopstorm_fit_tab_QaTmBy .section {
+    padding-top: 0px;
+    padding-bottom: 100px;
+  }
+  @media screen and (max-width: 1000px) {
+        #shopify-section-template--24815514845521__kopstorm_fit_tab_QaTmBy .section {
+    padding-top: 0px;
+    padding-bottom: 50px;;
+  }
+  }
+
+.size-guide-section {
+  margin: 0 auto;
+
+}
+
+.accordion-container {
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  position: relative;
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0;
+  cursor: pointer;
+}
+
+.header-title {
+  font-size: 48px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.toggle-button {
+  width: 40px;
+  height: 40px;
+  background: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.toggle-button svg {
+  width: 24px;
+  height: 24px;
+  stroke: white;
+}
+
+.chart-container {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  transition: height 0.5s ease;
+}
+
+.size-chart-wrapper {
+  width: 70%;
+  position: relative;
+  margin-left: 80px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 30px;
+}
+
+.unit-switcher {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 20px;
+  padding: 2px;
+}
+
+.unit-button {
+  padding: 4px 12px;
+  border-radius: 16px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: #666;
+  transition: all 0.2s ease;
+}
+
+.unit-button.active {
+  background: #000;
+  color: #fff;
+}
+
+.table-labels {
+  position: relative;
+  width: 100%;
+}
+
+.bust-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -35px;
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.underbust-label {
+  position: absolute;
+  left: -95px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.size-chart {
+  width: 100%;
+  border-collapse: collapse;
+  opacity: 0.3;
+  transition: opacity 0.5s ease;
+}
+
+.size-chart th,
+.size-chart td {
+  padding: 12px!important;
+  text-align: center;
+  border: 1px solid #afafaf;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.size-chart td:first-child {
+  text-align: left;
+}
+
+.fade-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,1) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.accordion-container.open .toggle-button {
+  transform: rotate(180deg);
+}
+
+.accordion-container.open .chart-container {
+  height: auto;
+  padding-bottom: 40px;
+}
+
+.accordion-container.open .size-chart {
+  opacity: 1;
+}
+
+.accordion-container.open .fade-overlay {
+  opacity: 0;
+}
+
+  .hidedesktop {
+    display: none;
+  }
+
+@media screen and (max-width: 768px) {
+  .hidedesktop {
+    display: block;
+  }
+  .underbust-label {
+    display: none;
+  }
+.content-over-media--sm {
+    --content-over-media-height: 275px!important;
+}
+
+  .chart-wrapper {
+   display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .size-chart-wrapper {
+    width: 100%;
+    margin-left: 0;
+  }
+  
+  .header-title {
+    font-size: 32px;
+  }
+  
+  .table-labels {
+    overflow-x: auto;
+    padding: 0 16px;
+    padding-left: 0px;
+  }
+  
+  .size-chart {
+    min-width: 600px;
+  }
+  
+  .bust-label,
+  .underbust-label {
+    position: static;
+    transform: none;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  
+  .chart-header {
+    padding: 0 16px;
+  }
+}
+
+@media screen and (max-width: 440px) {
+  .header-title {
+    font-size: 24px;
+  }
+}
+</style>
+
+<section id="size" class="section size-guide-section" >
+  <div class="accordion-container">
+    <div class="accordion-header">
+      <h2 class="header-title">Bras</h2>
+      <div class="toggle-button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="size-chart-wrapper">
+        <div class="chart-header">
+          <div class="unit-switcher">
+            <button class="unit-button active" data-unit="cm">CM</button>
+            <button class="unit-button" data-unit="in">IN</button>
+          </div>
+        </div>
+
+        <div class="table-labels">
+          <div class="bust-label">Bust</div>
+          <div class="underbust-label">Underbust</div>
+
+<div class="chart-wrapper">
+    <div class="hidedesktop">Underbust</div>
+          
+          <table class="size-chart">
+            <thead>
+              <tr>
+                <th></th>
+                <th>76-80cm</th>
+                <th>81-84cm</th>
+                <th>84-87cm</th>
+                <th>87-90cm</th>
+                <th>90-96cm</th>
+                <th>96-101cm</th>
+                <th>101-104cm</th>
+                <th>104-108cm</th>
+              </tr>
+            </thead>
+            <tbody><tr >
+                    <td>58-62cm</td>
+                    <td>30AA</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr><tr >
+                    <td>63-67cm</td>
+                    <td>30A</td>
+                    <td>30B</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr><tr >
+                    <td>68-72cm</td>
+                    <td>32AA</td>
+                    <td>32A</td>
+                    <td>32B</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr><tr >
+                    <td>73-77cm</td>
+                    <td></td>
+                    <td>34AA</td>
+                    <td>34A</td>
+                    <td>34B</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr><tr >
+                    <td>78-82cm</td>
+                    <td></td>
+                    <td></td>
+                    <td>36AA</td>
+                    <td>36A</td>
+                    <td>36B</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr><tr >
+                    <td>83-87cm</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>38AA</td>
+                    <td>38A</td>
+                    <td>38B</td>
+                    <td></td>
+                    <td></td>
+                  </tr><tr >
+                    <td>88-92cm</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>40AA</td>
+                    <td>40A</td>
+                    <td>40B</td>
+                    <td></td>
+                  </tr><tr >
+                    <td>93-97cm</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>42AA</td>
+                    <td>42A</td>
+                    <td>42B</td>
+                  </tr></tbody>
+          </table>
+</div>
+    
+
+  
+          <div class="fade-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const accordion = document.querySelector('.accordion-container');
+  const header = document.querySelector('.accordion-header');
+  const container = document.querySelector('.chart-container');
+  const wrapper = document.querySelector('.table-labels');
+  const unitButtons = document.querySelectorAll('.unit-button');
+  
+  // Define measurement mappings
+  const measurements = {
+    cm: {
+      headers: ['76-80cm', '81-84cm', '84-87cm', '87-90cm', '90-96cm', '96-101cm', '101-104cm', '104-108cm'],
+      rows: ['58-62cm', '63-67cm', '68-72cm', '73-77cm', '78-82cm', '83-87cm', '88-92cm', '93-97cm']
+    },
+    in: {
+      headers: ['30-32"', '32-33"', '33-34"', '34-35.5"', '35.5-37.5"', '37.5-40"', '40-41"', '41-42.5"'],
+      rows: ['25-26"', '27-28"', '29-30"', '31-32"', '33-34"', '35-36"', '37-38"', '39-40"']
+    }
+  };
+
+  header.addEventListener('click', () => {
+    accordion.classList.toggle('open');
+    
+    if (accordion.classList.contains('open')) {
+      container.style.height = wrapper.offsetHeight + 80 + 'px';
+    } else {
+      container.style.height = '180px';
+    }
+  });
+
+  unitButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      unitButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      
+      const unit = button.dataset.unit;
+      const headers = document.querySelectorAll('.size-chart thead th:not(:first-child)');
+      const firstCells = document.querySelectorAll('.size-chart tbody td:first-child');
+      
+      // Update measurements
+      headers.forEach((header, index) => {
+        header.textContent = measurements[unit].headers[index];
+      });
+      
+      firstCells.forEach((cell, index) => {
+        cell.textContent = measurements[unit].rows[index];
+      });
+    });
+  });
+</script>
+
+</div>7:["$","div","template--24815514845521__kopstorm_fit_tab_QaTmBy",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$18"}}]
+19:T378e,<div id="shopify-section-template--24815514845521__kopstorm_fit_tab_v2_mAVDRh" class="shopify-section"><style data-shopify>
+  
+#shopify-section-template--24815514845521__kopstorm_fit_tab_v2_mAVDRh .section {
+  padding-top: 75px;
+  padding-bottom: 75px;
+}
+@media screen and (max-width: 1000px) {
+  #shopify-section-template--24815514845521__kopstorm_fit_tab_v2_mAVDRh .section {
+    padding-top: 50px;
+    padding-bottom: 50px;;
+  }
+}
+
+.size-guide-section {
+  margin: 0 auto;
+}
+
+.accordion-container {
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  position: relative;
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0;
+  cursor: pointer;
+}
+
+.header-title {
+  font-size: 48px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.toggle-button {
+  width: 40px;
+  height: 40px;
+  background: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.toggle-button svg {
+  width: 24px;
+  height: 24px;
+  stroke: white;
+}
+
+.chart-container {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  transition: height 0.5s ease;
+}
+
+.size-chart-wrapper {
+  width: 90%;
+  position: relative;
+  margin: 0 auto;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 30px;
+}
+
+.unit-switcher {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 20px;
+  padding: 2px;
+}
+
+.unit-button {
+  padding: 4px 12px;
+  border-radius: 16px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: #666;
+  transition: all 0.2s ease;
+}
+
+.unit-button.active {
+  background: #000;
+  color: #fff;
+}
+
+.table-labels {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-description {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #555;
+}
+
+.size-chart {
+  width: 100%;
+  border-collapse: collapse;
+  opacity: 0.3;
+  transition: opacity 0.5s ease;
+}
+
+.size-chart th,
+.size-chart td {
+  padding: 12px!important;
+  text-align: center;
+  border: 1px solid #afafaf;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.size-chart th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+.size-chart td:first-child {
+  text-align: center;
+  font-weight: 600;
+  background-color: #f5f5f5;
+}
+
+.fade-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,1) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.accordion-container.open .toggle-button {
+  transform: rotate(180deg);
+}
+
+.accordion-container.open .chart-container {
+  height: auto;
+  padding-bottom: 40px;
+}
+
+.accordion-container.open .size-chart {
+  opacity: 1;
+}
+
+.accordion-container.open .fade-overlay {
+  opacity: 0;
+}
+
+.hidedesktop {
+  display: none;
+}
+
+.measurement-info {
+  margin: 20px 0;
+  padding: 15px;
+  background-color: #f5f5f5;
+  border-radius: 6px;
+}
+
+.measurement-info h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.measurement-info p {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@media screen and (max-width: 768px) {
+  .hidedesktop {
+    display: block;
+  }
+  
+  .size-chart-wrapper {
+    width: 100%;
+    margin-left: 0;
+  }
+  
+  .header-title {
+    font-size: 32px;
+  }
+  
+  .table-labels {
+    overflow-x: auto;
+    padding: 0;
+  }
+  
+  .size-chart {
+    min-width: 600px;
+  }
+  
+  .chart-header {
+    padding: 0 16px;
+  }
+}
+
+@media screen and (max-width: 440px) {
+  .header-title {
+    font-size: 24px;
+  }
+}
+</style>
+
+<section id="size-guide-template--24815514845521__kopstorm_fit_tab_v2_mAVDRh" class="section size-guide-section" >
+  <div class="accordion-container">
+    <div class="accordion-header">
+      <h2 class="header-title">International</h2>
+      <div class="toggle-button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="size-chart-wrapper">
+        <div class="chart-header">
+          
+        </div>
+
+        <!-- International Size Chart -->
+        <div class="table-labels tab-content active" id="international-tab-template--24815514845521__kopstorm_fit_tab_v2_mAVDRh">
+          <div class="table-description">
+            Find your equivalent bra size across different regions
+          </div>
+          
+          <table class="size-chart">
+            <thead>
+              <tr>
+                <th>US</th>
+                <th>Alpha</th>
+                <th>UK</th>
+                <th>EU</th>
+                <th>AUS</th>
+                <th>FR</th>
+                <th>ITLY</th>
+                <th>JP</th>
+              </tr>
+            </thead>
+            <tbody><tr >
+                    <td>30A</td>
+                    <td>XXS</td>
+                    <td>30A</td>
+                    <td>65A</td>
+                    <td>8A</td>
+                    <td>80A</td>
+                    <td>0A</td>
+                    <td>65B</td>
+                  </tr><tr >
+                    <td>30B</td>
+                    <td>XXS</td>
+                    <td>30B</td>
+                    <td>65B</td>
+                    <td>8B</td>
+                    <td>80B</td>
+                    <td>0B</td>
+                    <td>65C</td>
+                  </tr><tr >
+                    <td>32AA</td>
+                    <td>XS</td>
+                    <td>32AA</td>
+                    <td>70AA</td>
+                    <td>10AA</td>
+                    <td>85AA</td>
+                    <td>1AA</td>
+                    <td>70A</td>
+                  </tr><tr >
+                    <td>32A</td>
+                    <td>XS</td>
+                    <td>32A</td>
+                    <td>70A</td>
+                    <td>10A</td>
+                    <td>85A</td>
+                    <td>1A</td>
+                    <td>70B</td>
+                  </tr><tr >
+                    <td>32B</td>
+                    <td>XS</td>
+                    <td>32B</td>
+                    <td>70B</td>
+                    <td>10B</td>
+                    <td>85B</td>
+                    <td>1B</td>
+                    <td>70C</td>
+                  </tr><tr >
+                    <td>34AA</td>
+                    <td>S</td>
+                    <td>34AA</td>
+                    <td>75AA</td>
+                    <td>12AA</td>
+                    <td>90AA</td>
+                    <td>2AA</td>
+                    <td>75A</td>
+                  </tr><tr >
+                    <td>34A</td>
+                    <td>S</td>
+                    <td>34A</td>
+                    <td>75A</td>
+                    <td>12A</td>
+                    <td>90A</td>
+                    <td>2A</td>
+                    <td>75B</td>
+                  </tr><tr >
+                    <td>34B</td>
+                    <td>S</td>
+                    <td>34B</td>
+                    <td>75B</td>
+                    <td>12B</td>
+                    <td>90B</td>
+                    <td>2B</td>
+                    <td>75C</td>
+                  </tr><tr >
+                    <td>36AA</td>
+                    <td>M</td>
+                    <td>36AA</td>
+                    <td>80AA</td>
+                    <td>14AA</td>
+                    <td>95AA</td>
+                    <td>3AA</td>
+                    <td>80A</td>
+                  </tr><tr >
+                    <td>36A</td>
+                    <td>M</td>
+                    <td>36A</td>
+                    <td>80A</td>
+                    <td>14A</td>
+                    <td>95A</td>
+                    <td>3A</td>
+                    <td>80B</td>
+                  </tr><tr >
+                    <td>36B</td>
+                    <td>M</td>
+                    <td>36B</td>
+                    <td>80B</td>
+                    <td>14B</td>
+                    <td>95B</td>
+                    <td>3B</td>
+                    <td>80C</td>
+                  </tr><tr >
+                    <td>38AA</td>
+                    <td>L</td>
+                    <td>38AA</td>
+                    <td>85AA</td>
+                    <td>16AA</td>
+                    <td>100AA</td>
+                    <td>4AA</td>
+                    <td>85A</td>
+                  </tr><tr >
+                    <td>38A</td>
+                    <td>L</td>
+                    <td>38A</td>
+                    <td>85A</td>
+                    <td>16A</td>
+                    <td>100A</td>
+                    <td>4A</td>
+                    <td>85B</td>
+                  </tr><tr >
+                    <td>38B</td>
+                    <td>L</td>
+                    <td>38B</td>
+                    <td>85B</td>
+                    <td>16B</td>
+                    <td>100B</td>
+                    <td>4B</td>
+                    <td>85C</td>
+                  </tr><tr >
+                    <td>40AA</td>
+                    <td>XL</td>
+                    <td>40AA</td>
+                    <td>90AA</td>
+                    <td>18AA</td>
+                    <td>105AA</td>
+                    <td>5AA</td>
+                    <td>90A</td>
+                  </tr><tr >
+                    <td>40A</td>
+                    <td>XL</td>
+                    <td>40A</td>
+                    <td>90A</td>
+                    <td>18A</td>
+                    <td>105A</td>
+                    <td>5A</td>
+                    <td>90B</td>
+                  </tr></tbody>
+          </table>
+          <div class="fade-overlay"></div>
+        </div>
+
+        <!-- Measurement Size Chart -->
+        <div class="table-labels tab-content" id="measurements-tab-template--24815514845521__kopstorm_fit_tab_v2_mAVDRh">
+          <div class="table-description">
+            Find your size based on underbust and bust measurements
+          </div>
+          
+          
+          <div class="measurement-info">
+            <h3>How to measure:</h3>
+            <p>Underbust: Measure directly under your bust where your bra band sits, keeping the tape measure snug and level.</p>
+            <p>Bust: Measure around the fullest part of your bust while wearing a non-padded bra.</p>
+          </div>
+          
+          
+          <table class="size-chart">
+            <thead>
+              <tr>
+                <th></th>
+                <th>76-80cm<br>30-32"</th>
+                <th>81-84cm<br>32-33"</th>
+                <th>84-87cm<br>33-34"</th>
+                <th>87-90cm<br>34-35.5"</th>
+                <th>90-96cm<br>35.5-37.5"</th>
+                <th>96-101cm<br>37.5-40"</th>
+                <th>101-104cm<br>40-41"</th>
+                <th>104-108cm<br>41-42.5"</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="fade-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  // Use a unique section identifier to scope all selectors
+  const sectionId = 'template--24815514845521__kopstorm_fit_tab_v2_mAVDRh';
+  const sectionContainer = document.getElementById('size-guide-' + sectionId);
+  
+  if (!sectionContainer) return;
+  
+  // Scope selectors to this specific section
+  const accordion = sectionContainer.querySelector('.accordion-container');
+  const header = sectionContainer.querySelector('.accordion-header');
+  const container = sectionContainer.querySelector('.chart-container');
+  const tabButtons = sectionContainer.querySelectorAll('.unit-button');
+  const tabContents = sectionContainer.querySelectorAll('.tab-content');
+  
+  // Toggle accordion open/closed
+  header.addEventListener('click', function() {
+    accordion.classList.toggle('open');
+    
+    if (accordion.classList.contains('open')) {
+      const activeTab = sectionContainer.querySelector('.tab-content.active');
+      container.style.height = activeTab.offsetHeight + 80 + 'px';
+    } else {
+      container.style.height = '180px';
+    }
+  });
+
+  // Tab switching
+  tabButtons.forEach(function(button) {
+    button.addEventListener('click', function(e) {
+      // Prevent event from propagating
+      e.stopPropagation();
+      
+      // Update active button
+      tabButtons.forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      button.classList.add('active');
+      
+      // Show correct tab content
+      const tabId = button.dataset.tab + '-tab-' + sectionId;
+      tabContents.forEach(function(tab) {
+        tab.classList.remove('active');
+      });
+      document.getElementById(tabId).classList.add('active');
+      
+      // Update height if accordion is open
+      if (accordion.classList.contains('open')) {
+        const activeTab = sectionContainer.querySelector('.tab-content.active');
+        container.style.height = activeTab.offsetHeight + 80 + 'px';
+      }
+    });
+  });
+
+  // Highlight cells on hover
+  const tableCells = sectionContainer.querySelectorAll('.size-chart td:not(:first-child)');
+  
+  tableCells.forEach(function(cell) {
+    cell.addEventListener('mouseover', function() {
+      const cellText = cell.textContent.trim();
+      if (cellText && cellText !== '') {
+        tableCells.forEach(function(c) {
+          if (c.textContent.trim() === cellText) {
+            c.style.backgroundColor = '#e8f4e8';
+          }
+        });
+      }
+    });
+    
+    cell.addEventListener('mouseout', function() {
+      tableCells.forEach(function(c) {
+        c.style.backgroundColor = '';
+      });
+    });
+  });
+})();
+</script>
+
+</div>8:["$","div","template--24815514845521__kopstorm_fit_tab_v2_mAVDRh",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$19"}}]
+1a:T60c9,<section id="shopify-section-template--24815514845521__featured_collection_W4WP43" class="shopify-section shopify-section--featured-collection"><style>
+    #shopify-section-template--24815514845521__featured_collection_W4WP43 .section {
+    padding-top: 25px;
+    padding-bottom: 75px;
+  }
+  @media screen and (max-width: 1000px) {
+        #shopify-section-template--24815514845521__featured_collection_W4WP43 .section {
+    padding-top: 25px;
+    padding-bottom: 50px;;
+  }
+  }
+</style><style>
+  #shopify-section-template--24815514845521__featured_collection_W4WP43 {
+    --section-background-hash: 0;
+  }
+
+  #shopify-section-template--24815514845521__featured_collection_W4WP43 + * {
+    --previous-section-background-hash: 0;
+  }</style><style>#shopify-section-template--24815514845521__featured_collection_W4WP43 .product-list {
+    --product-list-gap: var(--product-list-row-gap) var(--spacing-2);
+    --product-list-items-per-row: 2;
+    --product-list-carousel-item-width: 74vw;
+    --product-list-grid: auto / repeat(var(--product-list-items-per-row), minmax(0, 1fr));
+  }
+
+  @media screen and (min-width: 700px) {
+    #shopify-section-template--24815514845521__featured_collection_W4WP43 .product-list {
+      --product-list-gap: var(--product-list-row-gap) var(--product-list-column-gap);
+      --product-list-items-per-row: 2;
+      --product-list-carousel-item-width: 36vw;
+    }
+  }
+
+  @media screen and (min-width: 1000px) {
+    #shopify-section-template--24815514845521__featured_collection_W4WP43 .product-list {
+      --product-list-items-per-row: 4;
+      --product-list-carousel-item-width: calc(var(--container-inner-width) / 4 - (var(--product-list-column-gap) / 4 * 3));
+    }
+  }
+</style>
+
+<div class="section   section-blends section-full">
+  <div class="section-stack">
+  <section-header class="center-align  section-header "><div class="prose"><h2 class="h2" >Shop bestsellers</h2></div></section-header><div class="floating-controls-container"><scroll-carousel selector="product-card" id="scroll-area-template--24815514845521__featured_collection_W4WP43" class="scroll-area bleed ">
+        <reveal-items selector=".product-list > *">
+          <product-list class="product-list"><style>
+  .product-card:hover .kopstorm-badge {
+  background: #bfdc28!important;
+  color: #1a1a1a!important;
+}
+</style><product-card handle="lift-up-bra-black"  class="product-card product-card--blends product-card--show-secondary-media  text-custom"style="--text-color: 26 26 26;"><div class="figure_wrap">
+          <div class="badges-kopstorm">      
+
+  
+
+  
+<div class="kopstorm-badge"
+style="background: #bfdc28;
+color: #333333;"
+>
+BUY 1 GET 1 FREE
+</div>
+
+
+</div>
+  
+    <div class="product-card__figure">
+
+<a href="/cherry-demo/products/lift-up-bra-black" data-instant class="floatingtext">SHOP</a>
+      
+      <a href="/cherry-demo/products/lift-up-bra-black" data-instant><img src="/cherry-demo/cdn/shop/files/LiftUpBra-Black4.jpg" alt="Lift Up Bra - Black" srcset="/cherry-demo/cdn/shop/files/LiftUpBra-Black4.jpg 200w, /cherry-demo/cdn/shop/files/LiftUpBra-Black4.jpg 300w, /cherry-demo/cdn/shop/files/LiftUpBra-Black4.jpg 400w, /cherry-demo/cdn/shop/files/LiftUpBra-Black4.jpg 500w, /cherry-demo/cdn/shop/files/LiftUpBra-Black4.jpg 600w, /cherry-demo/cdn/shop/files/LiftUpBra-Black4.jpg 700w, /cherry-demo/cdn/shop/files/LiftUpBra-Black4.jpg 800w, /cherry-demo/cdn/shop/files/LiftUpBra-Black4.jpg 1000w, /cherry-demo/cdn/shop/files/LiftUpBra-Black4.jpg 1200w, /cherry-demo/cdn/shop/files/LiftUpBra-Black4.jpg 1400w, /cherry-demo/cdn/shop/files/LiftUpBra-Black4.jpg 1600w, /cherry-demo/cdn/shop/files/LiftUpBra-Black4.jpg 1800w" width="3000" height="3750" loading="lazy" sizes="(max-width: 699px) calc(100vw / 2 - 40px), (max-width: 1200px) calc(100vw / 3 - 64px), calc((100vw - 96px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary object-fill-safe aspect-square"><img src="/cherry-demo/cdn/shop/files/LiftUpBra-Black5.jpg" alt="Lift Up Bra - Black" srcset="/cherry-demo/cdn/shop/files/LiftUpBra-Black5.jpg 200w, /cherry-demo/cdn/shop/files/LiftUpBra-Black5.jpg 300w, /cherry-demo/cdn/shop/files/LiftUpBra-Black5.jpg 400w, /cherry-demo/cdn/shop/files/LiftUpBra-Black5.jpg 500w, /cherry-demo/cdn/shop/files/LiftUpBra-Black5.jpg 600w, /cherry-demo/cdn/shop/files/LiftUpBra-Black5.jpg 700w, /cherry-demo/cdn/shop/files/LiftUpBra-Black5.jpg 800w, /cherry-demo/cdn/shop/files/LiftUpBra-Black5.jpg 1000w, /cherry-demo/cdn/shop/files/LiftUpBra-Black5.jpg 1200w, /cherry-demo/cdn/shop/files/LiftUpBra-Black5.jpg 1400w, /cherry-demo/cdn/shop/files/LiftUpBra-Black5.jpg 1600w, /cherry-demo/cdn/shop/files/LiftUpBra-Black5.jpg 1800w" width="3000" height="3750" loading="lazy" class="product-card__image product-card__image--secondary object-fill" fetchpriority="low" sizes="(max-width: 699px) calc(100vw / 2 - 40px), (max-width: 1200px) calc(100vw / 3 - 64px), calc((100vw - 96px) / 4 - (24px / 4 * 3))"></a>
+
+   
+    </div>
+
+</div><div class="product-card__info "><div class="v-stack gap-0.5 w-full ">
+<div class="loox-rating" data-id="9978389234001" data-rating="4.6" data-raters="329" title="329 reviews" aria-label="329 reviews" role="figure" data-rating-upgraded="1"><div class="loox-rating-content"><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true" role="presentation"><title>329 reviews</title><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><span class="loox-rating-label" aria-hidden="true">&nbsp;(329)</span></div></div>
+        
+<span class="product-card__title"><a href="/cherry-demo/products/lift-up-bra-black" class="bold" data-instant>Lift Up Bra - Black</a></span><price-list class="price-list  "><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>£39.95</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>£51.00</compare-at-price></price-list><div class="product-card-text">
+        <p>The push up bra reimagined</p>
+      </div>
+    </div><div class="product-card__quick-buy"><div>
+<button type="button" class="button"
+  
+  aria-controls="quick-buy-template--24815514845521__featured_collection_W4WP43-9978389234001" aria-expanded="false"
+  
+  
+  
+  
+  
+  is="custom-button"
+ >+ Quick add<div class="onlyatcdrawer">
+    <span class="buttonprice">-</span>
+               <b class="">£0.00</b>
+      </div>
+    
+  </button></div>
+
+            <quick-buy-drawer id="quick-buy-template--24815514845521__featured_collection_W4WP43-9978389234001" header-bordered open-from="bottom" handle="lift-up-bra-black?variant=50642332713297" role="region" aria-live="polite" class="quick-buy-drawer drawer"></quick-buy-drawer></div></div>
+</product-card><style>
+  .product-card:hover .kopstorm-badge {
+  background: #bfdc28!important;
+  color: #1a1a1a!important;
+}
+</style><product-card handle="lift-up-bra-ecru"  class="product-card product-card--blends product-card--show-secondary-media  text-custom"style="--text-color: 26 26 26;"><div class="figure_wrap">
+          <div class="badges-kopstorm">      
+
+  
+
+  
+<div class="kopstorm-badge"
+style="background: #bfdc28;
+color: #333333;"
+>
+BUY 1 GET 1 FREE
+</div>
+
+
+</div>
+  
+    <div class="product-card__figure">
+
+<a href="/cherry-demo/products/lift-up-bra-ecru" data-instant class="floatingtext">SHOP</a>
+      
+      <a href="/cherry-demo/products/lift-up-bra-ecru" data-instant><img src="/cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru4_c88969a0-3765-4d52-80c0-2040b559519c.jpg" alt="Lift Up Bra - Ecru" srcset="/cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru4_c88969a0-3765-4d52-80c0-2040b559519c.jpg 200w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru4_c88969a0-3765-4d52-80c0-2040b559519c.jpg 300w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru4_c88969a0-3765-4d52-80c0-2040b559519c.jpg 400w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru4_c88969a0-3765-4d52-80c0-2040b559519c.jpg 500w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru4_c88969a0-3765-4d52-80c0-2040b559519c.jpg 600w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru4_c88969a0-3765-4d52-80c0-2040b559519c.jpg 700w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru4_c88969a0-3765-4d52-80c0-2040b559519c.jpg 800w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru4_c88969a0-3765-4d52-80c0-2040b559519c.jpg 1000w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru4_c88969a0-3765-4d52-80c0-2040b559519c.jpg 1200w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru4_c88969a0-3765-4d52-80c0-2040b559519c.jpg 1400w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru4_c88969a0-3765-4d52-80c0-2040b559519c.jpg 1600w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru4_c88969a0-3765-4d52-80c0-2040b559519c.jpg 1800w" width="3000" height="3750" loading="lazy" sizes="(max-width: 699px) calc(100vw / 2 - 40px), (max-width: 1200px) calc(100vw / 3 - 64px), calc((100vw - 96px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary object-fill-safe aspect-square"><img src="/cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru6_5a2afc3e-2206-4a2e-81ab-c889dc17ed8e.jpg" alt="Lift Up Bra - Ecru" srcset="/cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru6_5a2afc3e-2206-4a2e-81ab-c889dc17ed8e.jpg 200w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru6_5a2afc3e-2206-4a2e-81ab-c889dc17ed8e.jpg 300w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru6_5a2afc3e-2206-4a2e-81ab-c889dc17ed8e.jpg 400w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru6_5a2afc3e-2206-4a2e-81ab-c889dc17ed8e.jpg 500w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru6_5a2afc3e-2206-4a2e-81ab-c889dc17ed8e.jpg 600w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru6_5a2afc3e-2206-4a2e-81ab-c889dc17ed8e.jpg 700w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru6_5a2afc3e-2206-4a2e-81ab-c889dc17ed8e.jpg 800w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru6_5a2afc3e-2206-4a2e-81ab-c889dc17ed8e.jpg 1000w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru6_5a2afc3e-2206-4a2e-81ab-c889dc17ed8e.jpg 1200w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru6_5a2afc3e-2206-4a2e-81ab-c889dc17ed8e.jpg 1400w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru6_5a2afc3e-2206-4a2e-81ab-c889dc17ed8e.jpg 1600w, /cherry-demo/cdn/shop/files/MultiwayStrapless-Ecru6_5a2afc3e-2206-4a2e-81ab-c889dc17ed8e.jpg 1800w" width="3000" height="3750" loading="lazy" class="product-card__image product-card__image--secondary object-fill" fetchpriority="low" sizes="(max-width: 699px) calc(100vw / 2 - 40px), (max-width: 1200px) calc(100vw / 3 - 64px), calc((100vw - 96px) / 4 - (24px / 4 * 3))"></a>
+
+   
+    </div>
+
+</div><div class="product-card__info "><div class="v-stack gap-0.5 w-full ">
+<div class="loox-rating" data-id="9979773256017" data-rating="4.6" data-raters="337" title="337 reviews" aria-label="337 reviews" role="figure" data-rating-upgraded="1"><div class="loox-rating-content"><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true" role="presentation"><title>337 reviews</title><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><span class="loox-rating-label" aria-hidden="true">&nbsp;(337)</span></div></div>
+        
+<span class="product-card__title"><a href="/cherry-demo/products/lift-up-bra-ecru" class="bold" data-instant>Lift Up Bra - Ecru</a></span><price-list class="price-list  "><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>£39.95</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>£51.00</compare-at-price></price-list><div class="product-card-text">
+        <p>The push up bra reimagined</p>
+      </div>
+    </div><div class="product-card__quick-buy"><div>
+<button type="button" class="button"
+  
+  aria-controls="quick-buy-template--24815514845521__featured_collection_W4WP43-9979773256017" aria-expanded="false"
+  
+  
+  
+  
+  
+  is="custom-button"
+ >+ Quick add<div class="onlyatcdrawer">
+    <span class="buttonprice">-</span>
+               <b class="">£0.00</b>
+      </div>
+    
+  </button></div>
+
+            <quick-buy-drawer id="quick-buy-template--24815514845521__featured_collection_W4WP43-9979773256017" header-bordered open-from="bottom" handle="lift-up-bra-ecru?variant=50647517888849" role="region" aria-live="polite" class="quick-buy-drawer drawer"></quick-buy-drawer></div></div>
+</product-card><style>
+  .product-card:hover .kopstorm-badge {
+  background: #bfdc28!important;
+  color: #1a1a1a!important;
+}
+</style><product-card handle="lift-up-bra-nude"  class="product-card product-card--blends product-card--show-secondary-media  text-custom"style="--text-color: 26 26 26;"><div class="figure_wrap">
+          <div class="badges-kopstorm">      
+
+  
+
+  
+<div class="kopstorm-badge"
+style="background: #bfdc28;
+color: #333333;"
+>
+BUY 1 GET 1 FREE
+</div>
+
+
+</div>
+  
+    <div class="product-card__figure">
+
+<a href="/cherry-demo/products/lift-up-bra-nude" data-instant class="floatingtext">SHOP</a>
+      
+      <a href="/cherry-demo/products/lift-up-bra-nude" data-instant><img src="/cherry-demo/cdn/shop/files/LiftUpBra-Nude4_ab539cde-d840-4364-b5f2-38c5ed255cb2.jpg" alt="Lift Up Bra - Nude" srcset="/cherry-demo/cdn/shop/files/LiftUpBra-Nude4_ab539cde-d840-4364-b5f2-38c5ed255cb2.jpg 200w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude4_ab539cde-d840-4364-b5f2-38c5ed255cb2.jpg 300w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude4_ab539cde-d840-4364-b5f2-38c5ed255cb2.jpg 400w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude4_ab539cde-d840-4364-b5f2-38c5ed255cb2.jpg 500w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude4_ab539cde-d840-4364-b5f2-38c5ed255cb2.jpg 600w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude4_ab539cde-d840-4364-b5f2-38c5ed255cb2.jpg 700w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude4_ab539cde-d840-4364-b5f2-38c5ed255cb2.jpg 800w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude4_ab539cde-d840-4364-b5f2-38c5ed255cb2.jpg 1000w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude4_ab539cde-d840-4364-b5f2-38c5ed255cb2.jpg 1200w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude4_ab539cde-d840-4364-b5f2-38c5ed255cb2.jpg 1400w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude4_ab539cde-d840-4364-b5f2-38c5ed255cb2.jpg 1600w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude4_ab539cde-d840-4364-b5f2-38c5ed255cb2.jpg 1800w" width="3000" height="3750" loading="lazy" sizes="(max-width: 699px) calc(100vw / 2 - 40px), (max-width: 1200px) calc(100vw / 3 - 64px), calc((100vw - 96px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary object-fill-safe aspect-square"><img src="/cherry-demo/cdn/shop/files/LiftUpBra-Nude2_540124e0-2e49-4cf1-b138-3a156bba3630.jpg" alt="Lift Up Bra - Nude" srcset="/cherry-demo/cdn/shop/files/LiftUpBra-Nude2_540124e0-2e49-4cf1-b138-3a156bba3630.jpg 200w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude2_540124e0-2e49-4cf1-b138-3a156bba3630.jpg 300w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude2_540124e0-2e49-4cf1-b138-3a156bba3630.jpg 400w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude2_540124e0-2e49-4cf1-b138-3a156bba3630.jpg 500w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude2_540124e0-2e49-4cf1-b138-3a156bba3630.jpg 600w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude2_540124e0-2e49-4cf1-b138-3a156bba3630.jpg 700w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude2_540124e0-2e49-4cf1-b138-3a156bba3630.jpg 800w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude2_540124e0-2e49-4cf1-b138-3a156bba3630.jpg 1000w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude2_540124e0-2e49-4cf1-b138-3a156bba3630.jpg 1200w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude2_540124e0-2e49-4cf1-b138-3a156bba3630.jpg 1400w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude2_540124e0-2e49-4cf1-b138-3a156bba3630.jpg 1600w, /cherry-demo/cdn/shop/files/LiftUpBra-Nude2_540124e0-2e49-4cf1-b138-3a156bba3630.jpg 1800w" width="3000" height="3750" loading="lazy" class="product-card__image product-card__image--secondary object-fill" fetchpriority="low" sizes="(max-width: 699px) calc(100vw / 2 - 40px), (max-width: 1200px) calc(100vw / 3 - 64px), calc((100vw - 96px) / 4 - (24px / 4 * 3))"></a>
+
+   
+    </div>
+
+</div><div class="product-card__info "><div class="v-stack gap-0.5 w-full ">
+<div class="loox-rating" data-id="9979818410321" data-rating="4.6" data-raters="304" title="304 reviews" aria-label="304 reviews" role="figure" data-rating-upgraded="1"><div class="loox-rating-content"><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true" role="presentation"><title>304 reviews</title><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><span class="loox-rating-label" aria-hidden="true">&nbsp;(304)</span></div></div>
+        
+<span class="product-card__title"><a href="/cherry-demo/products/lift-up-bra-nude" class="bold" data-instant>Lift Up Bra - Nude</a></span><price-list class="price-list  "><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>£39.95</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>£51.00</compare-at-price></price-list><div class="product-card-text">
+        <p>The push up bra reimagined</p>
+      </div>
+    </div><div class="product-card__quick-buy"><div>
+<button type="button" class="button"
+  
+  aria-controls="quick-buy-template--24815514845521__featured_collection_W4WP43-9979818410321" aria-expanded="false"
+  
+  
+  
+  
+  
+  is="custom-button"
+ >+ Quick add<div class="onlyatcdrawer">
+    <span class="buttonprice">-</span>
+               <b class="">£0.00</b>
+      </div>
+    
+  </button></div>
+
+            <quick-buy-drawer id="quick-buy-template--24815514845521__featured_collection_W4WP43-9979818410321" header-bordered open-from="bottom" handle="lift-up-bra-nude?variant=50647741170001" role="region" aria-live="polite" class="quick-buy-drawer drawer"></quick-buy-drawer></div></div>
+</product-card><style>
+  .product-card:hover .kopstorm-badge {
+  background: #bfdc28!important;
+  color: #1a1a1a!important;
+}
+</style><product-card handle="lift-up-bra-trio-3-pack"  class="product-card product-card--blends product-card--show-secondary-media  text-custom"style="--text-color: 26 26 26;"><div class="figure_wrap">
+          <div class="badges-kopstorm">      
+
+  
+<div class="kopstorm-badge"
+style="background: #bfdc28;
+color: #333333;"
+>
+BUNDLE & SAVE
+</div>
+
+
+</div>
+  
+    <div class="product-card__figure">
+
+<a href="/cherry-demo/products/lift-up-bra-trio-3-pack" data-instant class="floatingtext">SHOP</a>
+      
+      <a href="/cherry-demo/products/lift-up-bra-trio-3-pack" data-instant><img src="/cherry-demo/cdn/shop/files/TrioPack.jpg" alt="Lift Up Bra - Trio (3 Pack)" srcset="/cherry-demo/cdn/shop/files/TrioPack.jpg 200w, /cherry-demo/cdn/shop/files/TrioPack.jpg 300w, /cherry-demo/cdn/shop/files/TrioPack.jpg 400w, /cherry-demo/cdn/shop/files/TrioPack.jpg 500w, /cherry-demo/cdn/shop/files/TrioPack.jpg 600w, /cherry-demo/cdn/shop/files/TrioPack.jpg 700w, /cherry-demo/cdn/shop/files/TrioPack.jpg 800w, /cherry-demo/cdn/shop/files/TrioPack.jpg 1000w, /cherry-demo/cdn/shop/files/TrioPack.jpg 1200w, /cherry-demo/cdn/shop/files/TrioPack.jpg 1400w, /cherry-demo/cdn/shop/files/TrioPack.jpg 1600w, /cherry-demo/cdn/shop/files/TrioPack.jpg 1800w" width="3000" height="3750" loading="lazy" sizes="(max-width: 699px) calc(100vw / 2 - 40px), (max-width: 1200px) calc(100vw / 3 - 64px), calc((100vw - 96px) / 4 - (24px / 4 * 3))" class="product-card__image product-card__image--primary object-fill-safe aspect-square"><img src="/cherry-demo/cdn/shop/files/Bundle_1_-_Black.jpg" alt="Lift Up Bra - Trio (3 Pack)" srcset="/cherry-demo/cdn/shop/files/Bundle_1_-_Black.jpg 200w, /cherry-demo/cdn/shop/files/Bundle_1_-_Black.jpg 300w, /cherry-demo/cdn/shop/files/Bundle_1_-_Black.jpg 400w, /cherry-demo/cdn/shop/files/Bundle_1_-_Black.jpg 500w, /cherry-demo/cdn/shop/files/Bundle_1_-_Black.jpg 600w, /cherry-demo/cdn/shop/files/Bundle_1_-_Black.jpg 700w, /cherry-demo/cdn/shop/files/Bundle_1_-_Black.jpg 800w, /cherry-demo/cdn/shop/files/Bundle_1_-_Black.jpg 1000w, /cherry-demo/cdn/shop/files/Bundle_1_-_Black.jpg 1200w, /cherry-demo/cdn/shop/files/Bundle_1_-_Black.jpg 1400w, /cherry-demo/cdn/shop/files/Bundle_1_-_Black.jpg 1600w, /cherry-demo/cdn/shop/files/Bundle_1_-_Black.jpg 1800w" width="3000" height="3750" loading="lazy" class="product-card__image product-card__image--secondary object-fill" fetchpriority="low" sizes="(max-width: 699px) calc(100vw / 2 - 40px), (max-width: 1200px) calc(100vw / 3 - 64px), calc((100vw - 96px) / 4 - (24px / 4 * 3))"></a>
+
+   
+    </div>
+
+</div><div class="product-card__info "><div class="v-stack gap-0.5 w-full ">
+<div class="loox-rating" data-id="9982237704529" data-rating="4.6" data-raters="96" title="96 reviews" aria-label="96 reviews" role="figure" data-rating-upgraded="1"><div class="loox-rating-content"><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true" role="presentation"><title>96 reviews</title><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><svg class="loox-icon" viewBox="0 0 24 24" data-lx-fill="full" aria-hidden="true"><use href="#looxicons-rating-icon"></use></svg><span class="loox-rating-label" aria-hidden="true">&nbsp;(96)</span></div></div>
+        
+<span class="product-card__title"><a href="/cherry-demo/products/lift-up-bra-trio-3-pack" class="bold" data-instant>Lift Up Bra - Trio (3 Pack)</a></span><price-list class="price-list  "><sale-price class="text-on-sale">
+        <span class="sr-only">Sale price</span>£55.95</sale-price>
+
+      <compare-at-price class="text-subdued line-through">
+        <span class="sr-only">Regular price</span>£102.00</compare-at-price></price-list><div class="product-card-text">
+        <p>The push up bra reimagined - get the bundle & save</p>
+      </div>
+    </div><div class="product-card__quick-buy"><div>
+<button type="button" class="button"
+  
+  aria-controls="quick-buy-template--24815514845521__featured_collection_W4WP43-9982237704529" aria-expanded="false"
+  
+  
+  
+  
+  
+  is="custom-button"
+ >+ Quick add<div class="onlyatcdrawer">
+    <span class="buttonprice">-</span>
+               <b class="">£0.00</b>
+      </div>
+    
+  </button></div>
+
+            <quick-buy-drawer id="quick-buy-template--24815514845521__featured_collection_W4WP43-9982237704529" header-bordered open-from="bottom" handle="lift-up-bra-trio-3-pack?variant=51293824450897" role="region" aria-live="polite" class="quick-buy-drawer drawer"></quick-buy-drawer></div></div>
+</product-card></product-list>
+        </reveal-items>
+      </scroll-carousel></div>
+  </div>
+</div>
+
+</section>9:["$","div","template--24815514845521__featured_collection_W4WP43",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$1a"}}]
+a:["$","$L1b",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]
+d:["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L1f",null,{"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Size Quiz"}],["$","meta","1",{"name":"description","content":"Cherry – push-up bras designed for small cups. Front-end recreation (portfolio demo)."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/cherry-demo/icon.png?icon.1c8fw6zlliqkj.png","sizes":"512x512","type":"image/png"}],["$","$L20","4",{}]]}]}]}],null]}]
+f:["$","$1","c",{"children":[null,["$","$L21",null,{"parallelRouterKey":"children","template":["$","$L22",null,{}]}]]}]
+13:true
+1d:null
+c:300
+c:C
+12:0
+e:"$undefined"
+10:"$undefined"
+b:"$undefined"

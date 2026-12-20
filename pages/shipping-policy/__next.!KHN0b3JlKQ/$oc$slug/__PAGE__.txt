@@ -1,0 +1,59 @@
+1:"$Sreact.fragment"
+2:Teb8,<section id="shopify-section-template--24815514878289__main" class="shopify-section shopify-section--main-page"><style>
+  #shopify-section-template--24815514878289__main {
+    --page-max-width: 80ch;
+  }
+</style>
+
+<div class="container">
+  <div class="page-spacer">
+    <div class="page">
+      <h1 class="h1 text-center">Shipping Policy</h1><div class="prose">
+          <p data-start="197" data-end="366">We know you’re excited to receive your Cherry pieces, and we’re just as excited to ship them out to you! Here’s everything you need to know about our shipping process.</p>
+<h3 data-start="368" data-end="393"><strong data-start="372" data-end="391">Processing Time</strong></h3>
+<p data-start="394" data-end="663">We work quickly to get your order ready! Orders are typically processed and shipped within 1-2 business days, excluding weekends and holidays. During busy seasons or special promotions, processing might take a little longer. But we promise it’ll be worth the wait!</p>
+<h3 data-start="665" data-end="699"><strong data-start="669" data-end="697">Shipping Methods &amp; Costs</strong></h3>
+<p data-start="700" data-end="771">We ship worldwide and offer standard shipping for all orders.</p>
+<ul data-start="772" data-end="983">
+<li data-start="772" data-end="876">Shipping costs for orders under 100 USD may vary and will be calculated at checkout.</li>
+<li data-start="877" data-end="983">Enjoy free shipping on orders over 100 USD (or the equivalent in your local currency).</li>
+</ul>
+<h3 data-start="985" data-end="1008"><strong data-start="989" data-end="1006">Delivery Time</strong></h3>
+<p data-start="1009" data-end="1323">Once your order has been shipped, delivery usually takes 4-7 business days worldwide. While we do our best to ensure fast and reliable shipping, unexpected delays (like weather disruptions or customs processing) may sometimes happen. If that’s the case, we appreciate your patience and will keep you updated!</p>
+<h3 data-start="1325" data-end="1354"><strong data-start="1329" data-end="1352">Tracking Your Order</strong></h3>
+<p data-start="1355" data-end="1548">As soon as your order is on its way, you’ll receive a shipping confirmation email with a tracking number. This way, you can keep an eye on your package and know exactly when to expect it!</p>
+<h3 data-start="1550" data-end="1591"><strong data-start="1554" data-end="1589">Shipping Fees &amp; Address Changes</strong></h3>
+<ul data-start="1592" data-end="1880">
+<li data-start="1592" data-end="1661">Shipping fees are non-refundable, even if you return an item.</li>
+<li data-start="1662" data-end="1880">Need to update your shipping address? Let us know as soon as possible at <a href="mailto:support@wearcherry.com">support@wearcherry.com</a>. We’ll do our best to make the change, but once an order has been processed, we can’t guarantee modifications.</li>
+</ul>
+<h3 data-start="1882" data-end="1924"><strong data-start="1886" data-end="1922">International Shipping &amp; Customs</strong></h3>
+<p data-start="1925" data-end="2178">We love shipping worldwide! Just a heads-up, customs fees, import duties, or taxes may apply depending on your country’s regulations. These are the responsibility of the customer, so be sure to check with your local customs office if you’re unsure.</p>
+<h3 data-start="2180" data-end="2220"><strong data-start="2184" data-end="2218">Questions? We’re Here to Help!</strong></h3>
+<p data-start="2221" data-end="2353">If you have any questions about your order or need assistance, reach out to us at <meta charset="utf-8"><a href="mailto:support@wearcherry.com">support@wearcherry.com</a>. We’re happy to help!</p>
+        </div></div>
+  </div>
+</div>
+
+</section>5:X
+a:X
+a:C
+0:{"buildId":"8-heEzeZkGcBWZ3s5eVH2","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.themeVariables.settings.pageType=\"page\";"}}],[["$","div","template--24815514878289__main",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$2"}}]]],null,"$L3"]}],"isPartial":"$@4","staleTime":"$5","varyParams":null},{"rsc":"$L6","isPartial":"$@7","staleTime":"$5","varyParams":null},{"rsc":"$L8","isPartial":"$@9","staleTime":"$5","varyParams":"$a"}],"isUpgradeableISRFallback":false,"a":"$@b","rootVaryParams":null,"needsRuntimeRequest":"$@c"}
+d:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"OutletBoundary"]
+e:"$Sreact.suspense"
+10:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"ViewportBoundary"]
+11:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"MetadataBoundary"]
+12:I[27201,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"IconMark"]
+13:I[39756,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+14:I[37457,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+3:["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]
+6:["$","$1","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L11",null,{"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Shipping Policy"}],["$","meta","1",{"name":"description","content":"Cherry – push-up bras designed for small cups. Front-end recreation (portfolio demo)."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/cherry-demo/icon.png?icon.1c8fw6zlliqkj.png","sizes":"512x512","type":"image/png"}],["$","$L12","4",{}]]}]}]}],null]}]
+8:["$","$1","c",{"children":[null,["$","$L13",null,{"parallelRouterKey":"children","template":["$","$L14",null,{}]}]]}]
+c:true
+f:null
+5:300
+5:C
+b:0
+7:"$undefined"
+9:"$undefined"
+4:"$undefined"

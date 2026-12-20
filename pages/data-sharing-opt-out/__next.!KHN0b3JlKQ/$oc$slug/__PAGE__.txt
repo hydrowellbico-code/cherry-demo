@@ -1,0 +1,41 @@
+1:"$Sreact.fragment"
+3:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+8:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"ViewportBoundary"]
+2:Tb16,<section id="shopify-section-template--24815514878289__main" class="shopify-section shopify-section--main-page"><style>
+  #shopify-section-template--24815514878289__main {
+    --page-max-width: 80ch;
+  }
+</style>
+
+<div class="container">
+  <div class="page-spacer">
+    <div class="page">
+      <h1 class="h1 text-center">Your Privacy Choices</h1><div class="prose">
+          
+<meta charset="utf-8"> <p>As described in our Privacy Policy, we collect personal information from your interactions with us and our website, including through cookies and similar technologies. We may also share this personal information with third parties, including advertising partners. We do this in order to show you ads on other websites that are more relevant to your interests and for other reasons outlined in our privacy policy.</p> <p>Sharing of personal information for targeted advertising based on your interaction on different websites may be considered &quot;sales&quot;, &quot;sharing&quot;, or &quot;targeted advertising&quot; under certain U.S. state privacy laws. Depending on where you live, you may have the right to opt out of these activities. If you would like to exercise this opt-out right, please follow the instructions below.</p> <p>If you visit our website with the Global Privacy Control opt-out preference signal enabled, depending on where you are, we will treat this as a request to opt-out of activity that may be considered a “sale” or “sharing” of personal information or other uses that may be considered targeted advertising for the device and browser you used to visit our website.</p>
+<div id="pc--optOutFormContainer" data-not-applicable='To opt out of the &quot;sale&quot; or &quot;sharing&quot; of your personal information collected using cookies and other device-based identifiers as described above, you must be browsing from one of the applicable US states referred to above.' data-description='If you would like to opt out of activity that may be considered a &quot;sale&quot; or &quot;share,&quot; or &quot;targeted advertising&quot;, please submit your email.' data-email-label='Email' data-success='Opted-out successfully' data-error='A problem occurred, try submitting your email again' data-form-description='By clicking “opt out“, the browser on this device will be opted out of sharing personal data. If you select the checkbox and enter an email, the related customer account will also be opted out.' data-form-email-label='Email' data-form-opt-out-account-label="Don&#39;t share data from my account (optional)" data-form-button-text='Opt out' data-form-opted-out='The browser on this device is opted out' data-form-success='You have successfully opted out' data-form-error='A problem occurred, please try again' ></div>
+ 
+        </div></div>
+  </div>
+</div>
+
+</section>7:X
+e:X
+e:C
+0:{"buildId":"8-heEzeZkGcBWZ3s5eVH2","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.themeVariables.settings.pageType=\"page\";"}}],[["$","div","template--24815514878289__main",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$2"}}]]],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L8",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],"$L9"]}],"$La",null]}],"isPartial":"$@b","staleTime":"$7","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$7","varyParams":"$e"}],"isUpgradeableISRFallback":false,"a":"$@f","rootVaryParams":null,"needsRuntimeRequest":"$@10"}
+11:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"MetadataBoundary"]
+12:I[27201,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"IconMark"]
+13:I[39756,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+14:I[37457,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+5:null
+9:["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]
+a:["$","div",null,{"hidden":true,"children":["$","$L11",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Your Privacy Choices"}],["$","meta","1",{"name":"description","content":"Cherry – push-up bras designed for small cups. Front-end recreation (portfolio demo)."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/cherry-demo/icon.png?icon.1c8fw6zlliqkj.png","sizes":"512x512","type":"image/png"}],["$","$L12","4",{}]]}]}]}]
+c:["$","$1","c",{"children":[null,["$","$L13",null,{"parallelRouterKey":"children","template":["$","$L14",null,{}]}]]}]
+10:true
+7:300
+7:C
+f:0
+b:"$undefined"
+d:"$undefined"
+6:"$undefined"

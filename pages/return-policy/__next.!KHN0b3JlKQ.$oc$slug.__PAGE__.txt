@@ -1,0 +1,71 @@
+1:"$Sreact.fragment"
+2:Teb9,<section id="shopify-section-template--24815514878289__main" class="shopify-section shopify-section--main-page"><style>
+  #shopify-section-template--24815514878289__main {
+    --page-max-width: 80ch;
+  }
+</style>
+
+<div class="container">
+  <div class="page-spacer">
+    <div class="page">
+      <h1 class="h1 text-center">Return Policy</h1><div class="prose">
+          <p data-start="138" data-end="313">We want you to love your Cherry pieces as much as we do! But if something isn’t quite right, no worries! We’re here to make the return process smooth and easy for you. </p>
+<p data-start="345" data-end="559">You have 14 days from the delivery date to return your item. To keep things fresh and hygienic, the item must be unworn, with all tags attached, and in its original packaging.</p>
+<p data-start="561" data-end="684">Once your return request is approved, simply send your item back within 14 days of receiving the return instructions.</p>
+<h3 data-start="686" data-end="719"><strong data-start="690" data-end="717">How to Request a Return</strong></h3>
+<p>Returning an item is simple! Just email us at <meta charset="utf-8"><a href="mailto:support@wearcherry.com">support@wearcherry.com</a> with:</p>
+<ul>
+<li>Your order number.</li>
+<li>The reason for your return.</li>
+<li>A picture (if needed).</li>
+</ul>
+<p data-start="896" data-end="955">We’ll review your request and send you the next steps! </p>
+<h3 data-start="957" data-end="989"><strong data-start="961" data-end="987">Return Shipping &amp; Fees</strong></h3>
+<ul data-start="990" data-end="1300">
+<li data-start="990" data-end="1102">
+<meta charset="utf-8">Return (international) shipping costs are covered by the customer, unless we made an oops (like sending the wrong item). Import duties or taxes, if applicable, are also the responsibility of the customer.</li>
+<li data-start="1103" data-end="1195">To keep things fair, shipping fees are non-refundable, even if you receive a refund.</li>
+<li data-start="1196" data-end="1300">We recommend using a trackable shipping method to ensure your return makes it back to us safely.</li>
+</ul>
+<h3 data-start="1302" data-end="1335"><strong data-start="1306" data-end="1333">What Can’t Be Returned?</strong></h3>
+<p data-start="1336" data-end="1498">For hygiene reasons, we can’t accept returns for:</p>
+<ul>
+<li data-start="1336" data-end="1498">Items that has been worn, washed, or altered.</li>
+<li data-start="1336" data-end="1498">Items missing their original tags or packaging.</li>
+</ul>
+<p data-start="1500" data-end="1564">We want every Cherry piece to feel brand new, just for you! </p>
+<h3 data-start="1566" data-end="1583"><strong data-start="1570" data-end="1581">Refunds</strong></h3>
+<ul data-start="1584" data-end="1876">
+<li data-start="1584" data-end="1678">Once we receive your return, we’ll give it a quick check and start processing your refund.</li>
+<li data-start="1679" data-end="1775">Your money will be sent back to your original payment method (minus any shipping costs).</li>
+<li data-start="1776" data-end="1876">Refunds may take a few days to appear in your account, depending on your bank’s processing time.</li>
+</ul>
+<h3 data-start="1878" data-end="1905"><strong data-start="1882" data-end="1903">A Little Heads-Up</strong></h3>
+<p data-start="1906" data-end="2054">We may update our Return Policy from time to time to make it even better. Any changes will take effect immediately when posted on our website.</p>
+<p data-start="2056" data-end="2167">If you have any questions, just reach out! Our team is always happy to help at <a href="mailto:support@wearcherry.com">support@wearcherry.com</a>. </p>
+        </div></div>
+  </div>
+</div>
+
+</section>5:X
+a:X
+a:C
+0:{"buildId":"8-heEzeZkGcBWZ3s5eVH2","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.themeVariables.settings.pageType=\"page\";"}}],[["$","div","template--24815514878289__main",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$2"}}]]],null,"$L3"]}],"isPartial":"$@4","staleTime":"$5","varyParams":null},{"rsc":"$L6","isPartial":"$@7","staleTime":"$5","varyParams":null},{"rsc":"$L8","isPartial":"$@9","staleTime":"$5","varyParams":"$a"}],"isUpgradeableISRFallback":false,"a":"$@b","rootVaryParams":null,"needsRuntimeRequest":"$@c"}
+d:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"OutletBoundary"]
+e:"$Sreact.suspense"
+10:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"ViewportBoundary"]
+11:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"MetadataBoundary"]
+12:I[27201,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"IconMark"]
+13:I[39756,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+14:I[37457,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+3:["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]
+6:["$","$1","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L11",null,{"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Return Policy"}],["$","meta","1",{"name":"description","content":"Cherry – push-up bras designed for small cups. Front-end recreation (portfolio demo)."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/cherry-demo/icon.png?icon.1c8fw6zlliqkj.png","sizes":"512x512","type":"image/png"}],["$","$L12","4",{}]]}]}]}],null]}]
+8:["$","$1","c",{"children":[null,["$","$L13",null,{"parallelRouterKey":"children","template":["$","$L14",null,{}]}]]}]
+c:true
+f:null
+5:300
+5:C
+b:0
+7:"$undefined"
+9:"$undefined"
+4:"$undefined"

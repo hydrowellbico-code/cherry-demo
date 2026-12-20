@@ -1,0 +1,91 @@
+1:"$Sreact.fragment"
+2:T1d20,<section id="shopify-section-template--24815514878289__main" class="shopify-section shopify-section--main-page"><style>
+  #shopify-section-template--24815514878289__main {
+    --page-max-width: 80ch;
+  }
+</style>
+
+<div class="container">
+  <div class="page-spacer">
+    <div class="page">
+      <h1 class="h1 text-center">Terms & Conditions</h1><div class="prose">
+          <p data-end="375" data-start="107">Welcome to Cherry! We’re so glad you’re here. Before you shop with us, please take a moment to review our Terms &amp; Conditions. By placing an order on our website, you agree to the following terms. If you have any questions, feel free to reach out. We’re happy to help!</p>
+<h2 data-end="408" data-start="377"><strong data-end="406" data-start="380">1. General Information</strong></h2>
+<p data-end="600" data-start="409">Cherry is a brand dedicated to creating comfortable, high-quality bras for women with smaller busts. Our products are designed with care to ensure the best fit, support, and confidence.</p>
+<p data-end="757" data-start="602">These Terms &amp; Conditions apply to all purchases made through our website. We may update them from time to time, so be sure to check back for any changes.</p>
+<h2 data-end="788" data-start="759"><strong data-end="786" data-start="762">2. Orders &amp; Payments</strong></h2>
+<ul data-end="1248" data-start="789">
+<li data-end="879" data-start="789">All prices are listed in USD, GBP, and EUR (or equivalent based on your location).</li>
+<li data-end="979" data-start="880">We accept Visa, Mastercard, American Express, and other secure payment methods at checkout.</li>
+<li data-end="1075" data-start="980">Once your order is placed, you’ll receive a confirmation email with your order details.</li>
+<li data-end="1248" data-start="1076">If you notice an issue with your order, please contact us immediately at <a href="mailto:support@wearcherry.com">support@wearcherry.com</a>. Once an order is processed, we may not be able to make changes.</li>
+</ul>
+<h2 data-end="1281" data-start="1250"><strong data-end="1279" data-start="1253">3. Shipping &amp; Delivery</strong></h2>
+<ul data-end="1700" data-start="1282">
+<li data-end="1400" data-start="1282">We ship worldwide and offer free shipping on orders over 100 USD or the equivalent in your local currency.</li>
+<li data-end="1509" data-start="1401">Orders are typically processed within 1-2 business days, with delivery taking 4-7 business days.</li>
+<li data-end="1607" data-start="1510">You’ll receive a tracking link once your order has shipped so you can follow its journey.</li>
+<li data-end="1700" data-start="1608">Customs fees &amp; import duties (if applicable) are the responsibility of the customer.</li>
+</ul>
+<p data-end="1761" data-start="1702">For more details, check out our <a href="/cherry-demo/pages/shipping-policy"><strong data-end="1758" data-start="1734">Shipping Policy.</strong></a></p>
+<h2 data-end="1792" data-start="1763"><strong data-end="1790" data-start="1766">4. Returns &amp; Refunds</strong></h2>
+<p data-end="1922" data-start="1793">We hope you love your Cherry pieces, but if something isn’t right, you can return it within 30 days of delivery as long as:</p>
+<ul data-end="2263" data-start="1923">
+<li data-end="2014" data-start="1923">The item is unworn, unwashed, and in its original packaging with all tags attached.</li>
+<li data-end="2111" data-start="2015">You request a return within 30 days, and ship it back within 14 days after approval.</li>
+<li data-end="2263" data-start="2112">Shipping fees are non-refundable, and return shipping costs are the customer’s responsibility unless the return is due to a mistake on our end.</li>
+</ul>
+<p data-end="2322" data-start="2265">For more details, check out our <a href="/cherry-demo/pages/return-policy"><strong data-end="2319" data-start="2297">Return Policy.</strong></a></p>
+<h2 data-end="2366" data-start="2324"><strong data-end="2364" data-start="2327">5. Product Availability &amp; Pricing</strong></h2>
+<ul data-end="2717" data-start="2367">
+<li data-end="2459" data-start="2367">We do our best to keep our website updated with accurate pricing and stock availability.</li>
+<li data-end="2615" data-start="2460">In rare cases, an item may sell out before your order is processed. If this happens, we’ll notify you and issue a full refund for the unavailable item.</li>
+<li data-end="2717" data-start="2616">We reserve the right to adjust prices, introduce promotions, or discontinue products at any time.</li>
+</ul>
+<h2 data-end="2760" data-start="2719"><strong data-end="2758" data-start="2722">6. Cancellations &amp; Order Changes</strong></h2>
+<ul data-end="2991" data-start="2761">
+<li data-end="2865" data-start="2761">Once an order is placed, it cannot be canceled or modified as we start processing it right away.</li>
+<li data-end="2991" data-start="2866">If you made a mistake, contact us as soon as possible at <meta charset="utf-8"> <a href="mailto:support@wearcherry.com">support@wearcherry.com</a>, and we’ll do our best to assist you.</li>
+</ul>
+<h2 data-end="3031" data-start="2993"><strong data-end="3029" data-start="2996">7. Warranty &amp; Product Quality</strong></h2>
+<p data-end="3258" data-start="3032">We stand by the quality of our lingerie and want you to feel confident in your purchase. If you receive an item with a manufacturing defect, reach out to us at <meta charset="utf-8"><a href="mailto:support@wearcherry.com">support@wearcherry.com</a> with photos, and we’ll make it right.</p>
+<h2 data-end="3293" data-start="3260"><strong data-end="3291" data-start="3263">8. Intellectual Property</strong></h2>
+<ul data-end="3433" data-start="3294">
+<li data-end="3433" data-start="3294">All images, text, logos, and designs on our website belong to Cherry and cannot be used, copied, or distributed without our permission.</li>
+</ul>
+<h2 data-end="3470" data-start="3435"><strong data-end="3468" data-start="3438">9. Limitation of Liability</strong></h2>
+<ul data-end="3776" data-start="3471">
+<li data-end="3601" data-start="3471">Cherry is not responsible for delays caused by shipping carriers, customs processing, or other factors beyond our control.</li>
+<li data-end="3776" data-start="3602">We are not liable for any allergic reactions or sensitivities, if you have concerns about materials, please check product descriptions or contact us before purchasing.</li>
+</ul>
+<h2 data-end="3816" data-start="3778"><strong data-end="3814" data-start="3781">10. Privacy &amp; Data Protection</strong></h2>
+<p data-end="3962" data-start="3817">We respect your privacy and protect your personal information. For details on how we handle your data, please read our <a href="/cherry-demo/pages/privacy-policy"><strong data-end="3959" data-start="3936">Privacy Policy</strong>.</a></p>
+<h2 data-end="3999" data-start="3964"><strong data-end="3997" data-start="3967">11. Changes to These Terms</strong></h2>
+<p data-end="4134" data-start="4000">We may update these Terms &amp; Conditions from time to time. Any changes will be posted on our website and take effect immediately.</p>
+<p data-end="4239" data-start="4136">If you have any questions, we’re always happy to help. Reach out to us at <meta charset="utf-8"><a href="mailto:support@wearcherry.com">support@wearcherry.com</a>.</p>
+        </div></div>
+  </div>
+</div>
+
+</section>5:X
+a:X
+a:C
+0:{"buildId":"8-heEzeZkGcBWZ3s5eVH2","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.themeVariables.settings.pageType=\"page\";"}}],[["$","div","template--24815514878289__main",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$2"}}]]],null,"$L3"]}],"isPartial":"$@4","staleTime":"$5","varyParams":null},{"rsc":"$L6","isPartial":"$@7","staleTime":"$5","varyParams":null},{"rsc":"$L8","isPartial":"$@9","staleTime":"$5","varyParams":"$a"}],"isUpgradeableISRFallback":false,"a":"$@b","rootVaryParams":null,"needsRuntimeRequest":"$@c"}
+d:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"OutletBoundary"]
+e:"$Sreact.suspense"
+10:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"ViewportBoundary"]
+11:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"MetadataBoundary"]
+12:I[27201,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"IconMark"]
+13:I[39756,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+14:I[37457,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+3:["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]
+6:["$","$1","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L11",null,{"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Terms & Conditions"}],["$","meta","1",{"name":"description","content":"Cherry – push-up bras designed for small cups. Front-end recreation (portfolio demo)."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/cherry-demo/icon.png?icon.1c8fw6zlliqkj.png","sizes":"512x512","type":"image/png"}],["$","$L12","4",{}]]}]}]}],null]}]
+8:["$","$1","c",{"children":[null,["$","$L13",null,{"parallelRouterKey":"children","template":["$","$L14",null,{}]}]]}]
+c:true
+f:null
+5:300
+5:C
+b:0
+7:"$undefined"
+9:"$undefined"
+4:"$undefined"

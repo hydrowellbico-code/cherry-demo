@@ -1,0 +1,8 @@
+:HL["/cherry-demo/_next/static/chunks/3iji_4jhton-u.css","style"]
+:HL["/cherry-demo/_next/static/chunks/02hmkry1_7_3n.css","style"]
+:HL["https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fustat:wght@200..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap","style"]
+:HL["/cherry-demo/css/theme-settings.css","style"]
+:HL["/cherry-demo/css/theme-impact.css","style"]
+:HL["/cherry-demo/css/theme-kopstorm.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"(store)","param":null,"prefetchHints":4096,"slots":{"children":{"name":"slug","param":{"type":"oc","key":"pages/shipping-policy","siblings":["account","cart","collections","customer_authentication","products","search"]},"prefetchHints":4160,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"8-heEzeZkGcBWZ3s5eVH2"}

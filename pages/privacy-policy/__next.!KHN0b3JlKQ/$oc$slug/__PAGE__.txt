@@ -1,0 +1,102 @@
+1:"$Sreact.fragment"
+2:T1c1a,<section id="shopify-section-template--24815514878289__main" class="shopify-section shopify-section--main-page"><style>
+  #shopify-section-template--24815514878289__main {
+    --page-max-width: 80ch;
+  }
+</style>
+
+<div class="container">
+  <div class="page-spacer">
+    <div class="page">
+      <h1 class="h1 text-center">Privacy Policy</h1><div class="prose">
+          <p data-start="140" data-end="404">At Cherry, we value your privacy and are committed to protecting your personal information. This Privacy Policy explains what data we collect, how we use it, and your rights regarding your information. By using our website, you agree to the terms outlined below.</p>
+<h2 data-start="406" data-end="445"><strong data-start="409" data-end="443">1. What Information We Collect</strong></h2>
+<p data-start="446" data-end="559">When you shop with us or interact with our website, we may collect the following types of personal information:</p>
+<ul data-start="561" data-end="1141">
+<li data-start="561" data-end="660">
+<strong data-start="563" data-end="582">Contact details</strong> – Your name, email address, shipping and billing address, and phone number.</li>
+<li data-start="661" data-end="789">
+<strong data-start="663" data-end="680">Order details</strong> – Information about your purchases, including payment details (handled securely by our payment providers).</li>
+<li data-start="790" data-end="878">
+<strong data-start="792" data-end="815">Account information</strong> – If you create an account, we store your login credentials.</li>
+<li data-start="879" data-end="1007">
+<strong data-start="881" data-end="907">Device &amp; browsing data</strong> – Your IP address, browser type, and how you interact with our site (to improve user experience).</li>
+<li data-start="1008" data-end="1141">
+<strong data-start="1010" data-end="1035">Marketing preferences</strong> – If you subscribe to our newsletter, we collect your email address to send you updates and promotions.</li>
+</ul>
+<h2 data-start="1143" data-end="1182"><strong data-start="1146" data-end="1180">2. How We Use Your Information</strong></h2>
+<p data-start="1183" data-end="1214">We use your personal data to:</p>
+<ul data-start="1216" data-end="1532">
+<li data-start="1216" data-end="1249">Process and ship your orders.</li>
+<li data-start="1250" data-end="1320">Send order confirmations, updates, and customer support responses.</li>
+<li data-start="1321" data-end="1396">Improve our website, products, and services based on browsing behavior.</li>
+<li data-start="1397" data-end="1472">Offer personalized recommendations and promotions (if you’ve opted in).</li>
+<li data-start="1473" data-end="1532">Prevent fraud, security breaches, or policy violations.</li>
+</ul>
+<p data-start="1534" data-end="1596">We <strong data-start="1537" data-end="1559">never sell or rent</strong> your information to third parties.</p>
+<h2 data-start="1598" data-end="1641"><strong data-start="1601" data-end="1639">3. How We Protect Your Information</strong></h2>
+<p data-start="1642" data-end="1933">Your privacy is important to us. We take security seriously and use industry-standard measures to protect your data, including encryption and secure payment processing. However, while we do our best to safeguard your information, no method of transmission over the internet is 100% secure.</p>
+<h2 data-start="1935" data-end="1978"><strong data-start="1938" data-end="1976">4. Cookies &amp; Tracking Technologies</strong></h2>
+<p data-start="1979" data-end="2065">We use cookies to improve your experience on our website. These small files help us:</p>
+<ul data-start="2067" data-end="2246">
+<li data-start="2067" data-end="2138">Remember your preferences (so you don’t have to log in every time).</li>
+<li data-start="2139" data-end="2191">Analyze website traffic and improve performance.</li>
+<li data-start="2192" data-end="2246">Show relevant ads based on your browsing behavior.</li>
+</ul>
+<p data-start="2248" data-end="2319">You can manage your cookie preferences through your browser settings.</p>
+<h2 data-start="2321" data-end="2353"><strong data-start="2324" data-end="2351">5. Third-Party Services</strong></h2>
+<p data-start="2354" data-end="2473">To provide the best shopping experience, we may share limited data with trusted third-party providers, including:</p>
+<ul data-start="2475" data-end="2659">
+<li data-start="2475" data-end="2537">
+<strong data-start="2477" data-end="2499">Payment processors</strong> (to securely process transactions).</li>
+<li data-start="2538" data-end="2588">
+<strong data-start="2540" data-end="2561">Shipping carriers</strong> (to deliver your order).</li>
+<li data-start="2589" data-end="2659">
+<strong data-start="2591" data-end="2614">Marketing platforms</strong> (for email updates, if you’ve subscribed).</li>
+</ul>
+<p data-start="2661" data-end="2767">These providers are only given the data they need to perform their services and must handle it securely.</p>
+<h2 data-start="2769" data-end="2802"><strong data-start="2772" data-end="2800">6. Your Rights &amp; Choices</strong></h2>
+<p data-start="2803" data-end="2827">You have the right to:</p>
+<ul data-start="2829" data-end="3204">
+<li data-start="2829" data-end="2917">
+<strong data-start="2831" data-end="2851">Access your data</strong> – Request a copy of the personal information we have about you.</li>
+<li data-start="2918" data-end="2982">
+<strong data-start="2920" data-end="2941">Correct your data</strong> – Update or fix incorrect information.</li>
+<li data-start="2983" data-end="3092">
+<strong data-start="2985" data-end="3005">Delete your data</strong> – Request that we remove your data, except where we are legally required to keep it.</li>
+<li data-start="3093" data-end="3204">
+<strong data-start="3095" data-end="3110">Unsubscribe</strong> – Opt out of marketing emails at any time by clicking the "unsubscribe" link in our emails.</li>
+</ul>
+<p data-start="3206" data-end="3274">To exercise your rights, contact us at <meta charset="utf-8"><a href="mailto:support@wearcherry.com">support@wearcherry.com</a>.</p>
+<h2 data-start="3276" data-end="3302"><strong data-start="3279" data-end="3300">7. Data Retention</strong></h2>
+<p data-start="3303" data-end="3478">We keep your personal data only as long as necessary for order processing, customer support, and legal obligations. Once data is no longer needed, we securely delete it.</p>
+<h2 data-start="3480" data-end="3522"><strong data-start="3483" data-end="3520">8. Updates to This Privacy Policy</strong></h2>
+<p data-start="3523" data-end="3655">We may update this Privacy Policy as needed. Any changes will be posted here, and the updated policy will take effect immediately.</p>
+<h2 data-start="3657" data-end="3679"><strong data-start="3660" data-end="3677">9. Contact Us</strong></h2>
+<p data-start="3680" data-end="3808">If you have any questions about this Privacy Policy or how we handle your data, reach out to us at <a href="mailto:support@wearcherry.com">support@wearcherry.com</a>.</p>
+        </div></div>
+  </div>
+</div>
+
+</section>5:X
+a:X
+a:C
+0:{"buildId":"8-heEzeZkGcBWZ3s5eVH2","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.themeVariables.settings.pageType=\"page\";"}}],[["$","div","template--24815514878289__main",{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$2"}}]]],null,"$L3"]}],"isPartial":"$@4","staleTime":"$5","varyParams":null},{"rsc":"$L6","isPartial":"$@7","staleTime":"$5","varyParams":null},{"rsc":"$L8","isPartial":"$@9","staleTime":"$5","varyParams":"$a"}],"isUpgradeableISRFallback":false,"a":"$@b","rootVaryParams":null,"needsRuntimeRequest":"$@c"}
+d:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"OutletBoundary"]
+e:"$Sreact.suspense"
+10:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"ViewportBoundary"]
+11:I[97367,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"MetadataBoundary"]
+12:I[27201,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"IconMark"]
+13:I[39756,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+14:I[37457,["/cherry-demo/_next/static/chunks/12d8vrqsnkyd-.js"],"default"]
+3:["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]
+6:["$","$1","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L11",null,{"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Privacy Policy"}],["$","meta","1",{"name":"description","content":"Cherry – push-up bras designed for small cups. Front-end recreation (portfolio demo)."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/cherry-demo/icon.png?icon.1c8fw6zlliqkj.png","sizes":"512x512","type":"image/png"}],["$","$L12","4",{}]]}]}]}],null]}]
+8:["$","$1","c",{"children":[null,["$","$L13",null,{"parallelRouterKey":"children","template":["$","$L14",null,{}]}]]}]
+c:true
+f:null
+5:300
+5:C
+b:0
+7:"$undefined"
+9:"$undefined"
+4:"$undefined"
