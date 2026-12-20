@@ -1,0 +1,38 @@
+{%- comment -%}Impact product grid variables for collection / search pages. Uses section.settings.products_per_row_*{%- endcomment -%}
+<style>#shopify-section-{{ section.id }} {
+    --product-list-gap: var(--product-list-row-gap) var(--spacing-2);
+    --product-list-items-per-row: {{ section.settings.products_per_row_mobile }};
+    --product-list-grid: auto-flow dense / repeat(var(--product-list-items-per-row), minmax(0, 1fr));
+    {%- if with_promo %}
+    --product-list-promo-grid-column: span 2;
+    {%- endif %}
+    --content-over-media-gap: var(--spacing-8);
+  }
+  @media screen and (min-width: 700px) {
+    #shopify-section-{{ section.id }} {
+      --product-list-gap: var(--product-list-row-gap) var(--product-list-column-gap);
+      --product-list-items-per-row: 2;
+      {%- if with_promo %}
+      --product-list-promo-grid-column: span 1;
+      {%- endif %}
+    }
+  }
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} {
+      --product-list-items-per-row: 2;
+      {%- if with_promo %}
+      --product-list-promo-grid-column: span 2;
+      {%- endif %}
+    }
+  }
+  @media screen and (min-width: 1200px) {
+    #shopify-section-{{ section.id }} {
+      --product-list-items-per-row: 3;
+    }
+  }
+  @media screen and (min-width: 1400px) {
+    #shopify-section-{{ section.id }} {
+      --product-list-items-per-row: {{ section.settings.products_per_row_desktop }};
+    }
+  }
+</style>

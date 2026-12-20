@@ -1,0 +1,17 @@
+{%- comment -%}Social links from Theme settings > Social media. - class: extra classes{%- endcomment -%}
+{%- capture social_items -%}
+  {%- assign networks = 'facebook,instagram,tiktok' | split: ',' -%}
+  {%- for network in networks -%}
+    {%- assign setting_key = 'social_' | append: network -%}
+    {%- assign url = settings[setting_key] -%}
+    {%- if url != blank -%}
+      {%- capture label -%}{{ 'general.social.follow_on' | t: social_media: network }}{%- endcapture -%}
+      <li>
+      <a href="{{ url }}" class="tap-area" target="_blank" rel="noopener" aria-label="{{ label | replace: 'tiktok', 'TikTok' | replace: 'facebook', 'Facebook' | replace: 'instagram', 'Instagram' | replace: 'pinterest', 'Pinterest' | replace: 'youtube', 'YouTube' | escape }}">{%- render 'icon', icon: network, width: 27, height: 27 -%}</a>
+    </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if social_items != blank -%}
+<ul class="social-media {{ class }}" role="list">{{ social_items }}</ul>
+{%- endif -%}

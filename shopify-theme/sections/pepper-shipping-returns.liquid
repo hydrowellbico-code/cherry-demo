@@ -1,0 +1,45 @@
+{%- comment -%}
+  Pepper-style product page — Free shipping / easy returns cards.
+{%- endcomment -%}
+{{- 'pepper-pdp.css' | asset_url | stylesheet_tag -}}
+
+<div class="pdp-p" data-pp-root>
+  <section class="pp-sr">
+    <div class="pp-sr-inner">
+      {%- for block in section.blocks -%}
+      <div class="pp-sr-card" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <img src="{{ block.settings.image | image_url: width: 180 }}" alt="" width="90" height="90" loading="lazy">
+        {%- else -%}
+          {%- render 'pepper-icon', icon: block.settings.icon -%}
+        {%- endif -%}
+        <div>
+          <h4>{{ block.settings.title | escape }}</h4>
+          {{ block.settings.text }}
+        </div>
+      </div>
+      {%- endfor -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Shipping cards (Pepper)",
+  "class": "shopify-section--pepper-shipping-returns",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {"type": "select", "id": "icon", "label": "Icon", "options": [{"value": "ship", "label": "Parcel"}, {"value": "return", "label": "Returns"}], "default": "ship"},
+        {"type": "image_picker", "id": "image", "label": "Custom icon", "info": "Replaces the drawn icon (90 x 90)"},
+        {"type": "text", "id": "title", "label": "Title", "default": "Free Shipping"},
+        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Learn more.</p>"}
+      ]
+    }
+  ],
+  "presets": [{"name": "Shipping cards (Pepper)", "blocks": [{"type": "card", "settings": {"icon": "ship"}}, {"type": "card", "settings": {"icon": "return", "title": "Easy Returns"}}]}]
+}
+{% endschema %}

@@ -1,0 +1,422 @@
+<div id="shopify-section-template--24815514845521__kopstorm_fit_tab_QaTmBy" class="shopify-section"><style data-shopify>
+
+  
+    #shopify-section-template--24815514845521__kopstorm_fit_tab_QaTmBy .section {
+    padding-top: 0px;
+    padding-bottom: 100px;
+  }
+  @media screen and (max-width: 1000px) {
+        #shopify-section-template--24815514845521__kopstorm_fit_tab_QaTmBy .section {
+    padding-top: 0px;
+    padding-bottom: 50px;;
+  }
+  }
+
+.size-guide-section {
+  margin: 0 auto;
+
+}
+
+.accordion-container {
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  position: relative;
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0;
+  cursor: pointer;
+}
+
+.header-title {
+  font-size: 48px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.toggle-button {
+  width: 40px;
+  height: 40px;
+  background: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.toggle-button svg {
+  width: 24px;
+  height: 24px;
+  stroke: white;
+}
+
+.chart-container {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  transition: height 0.5s ease;
+}
+
+.size-chart-wrapper {
+  width: 70%;
+  position: relative;
+  margin-left: 80px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 30px;
+}
+
+.unit-switcher {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 20px;
+  padding: 2px;
+}
+
+.unit-button {
+  padding: 4px 12px;
+  border-radius: 16px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: #666;
+  transition: all 0.2s ease;
+}
+
+.unit-button.active {
+  background: #000;
+  color: #fff;
+}
+
+.table-labels {
+  position: relative;
+  width: 100%;
+}
+
+.bust-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -35px;
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.underbust-label {
+  position: absolute;
+  left: -95px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.size-chart {
+  width: 100%;
+  border-collapse: collapse;
+  opacity: 0.3;
+  transition: opacity 0.5s ease;
+}
+
+.size-chart th,
+.size-chart td {
+  padding: 12px!important;
+  text-align: center;
+  border: 1px solid #afafaf;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.size-chart td:first-child {
+  text-align: left;
+}
+
+.fade-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,1) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.accordion-container.open .toggle-button {
+  transform: rotate(180deg);
+}
+
+.accordion-container.open .chart-container {
+  height: auto;
+  padding-bottom: 40px;
+}
+
+.accordion-container.open .size-chart {
+  opacity: 1;
+}
+
+.accordion-container.open .fade-overlay {
+  opacity: 0;
+}
+
+  .hidedesktop {
+    display: none;
+  }
+
+@media screen and (max-width: 768px) {
+  .hidedesktop {
+    display: block;
+  }
+  .underbust-label {
+    display: none;
+  }
+.content-over-media--sm {
+    --content-over-media-height: 275px!important;
+}
+
+  .chart-wrapper {
+   display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .size-chart-wrapper {
+    width: 100%;
+    margin-left: 0;
+  }
+  
+  .header-title {
+    font-size: 32px;
+  }
+  
+  .table-labels {
+    overflow-x: auto;
+    padding: 0 16px;
+    padding-left: 0px;
+  }
+  
+  .size-chart {
+    min-width: 600px;
+  }
+  
+  .bust-label,
+  .underbust-label {
+    position: static;
+    transform: none;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  
+  .chart-header {
+    padding: 0 16px;
+  }
+}
+
+@media screen and (max-width: 440px) {
+  .header-title {
+    font-size: 24px;
+  }
+}
+</style>
+
+<section id="size" class="section size-guide-section" >
+  <div class="accordion-container">
+    <div class="accordion-header">
+      <h2 class="header-title">Bras</h2>
+      <div class="toggle-button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="size-chart-wrapper">
+        <div class="chart-header">
+          <div class="unit-switcher">
+            <button class="unit-button active" data-unit="cm">CM</button>
+            <button class="unit-button" data-unit="in">IN</button>
+          </div>
+        </div>
+
+        <div class="table-labels">
+          <div class="bust-label">Bust</div>
+          <div class="underbust-label">Underbust</div>
+
+<div class="chart-wrapper">
+    <div class="hidedesktop">Underbust</div>
+          
+          <table class="size-chart">
+            <thead>
+              <tr>
+                <th></th>
+                <th>76-80cm</th>
+                <th>81-84cm</th>
+                <th>84-87cm</th>
+                <th>87-90cm</th>
+                <th>90-96cm</th>
+                <th>96-101cm</th>
+                <th>101-104cm</th>
+                <th>104-108cm</th>
+              </tr>
+            </thead>
+            <tbody><tr >
+                    <td>58-62cm</td>
+                    <td>30AA</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr><tr >
+                    <td>63-67cm</td>
+                    <td>30A</td>
+                    <td>30B</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr><tr >
+                    <td>68-72cm</td>
+                    <td>32AA</td>
+                    <td>32A</td>
+                    <td>32B</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr><tr >
+                    <td>73-77cm</td>
+                    <td></td>
+                    <td>34AA</td>
+                    <td>34A</td>
+                    <td>34B</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr><tr >
+                    <td>78-82cm</td>
+                    <td></td>
+                    <td></td>
+                    <td>36AA</td>
+                    <td>36A</td>
+                    <td>36B</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr><tr >
+                    <td>83-87cm</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>38AA</td>
+                    <td>38A</td>
+                    <td>38B</td>
+                    <td></td>
+                    <td></td>
+                  </tr><tr >
+                    <td>88-92cm</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>40AA</td>
+                    <td>40A</td>
+                    <td>40B</td>
+                    <td></td>
+                  </tr><tr >
+                    <td>93-97cm</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>42AA</td>
+                    <td>42A</td>
+                    <td>42B</td>
+                  </tr></tbody>
+          </table>
+</div>
+    
+
+  
+          <div class="fade-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const accordion = document.querySelector('.accordion-container');
+  const header = document.querySelector('.accordion-header');
+  const container = document.querySelector('.chart-container');
+  const wrapper = document.querySelector('.table-labels');
+  const unitButtons = document.querySelectorAll('.unit-button');
+  
+  // Define measurement mappings
+  const measurements = {
+    cm: {
+      headers: ['76-80cm', '81-84cm', '84-87cm', '87-90cm', '90-96cm', '96-101cm', '101-104cm', '104-108cm'],
+      rows: ['58-62cm', '63-67cm', '68-72cm', '73-77cm', '78-82cm', '83-87cm', '88-92cm', '93-97cm']
+    },
+    in: {
+      headers: ['30-32"', '32-33"', '33-34"', '34-35.5"', '35.5-37.5"', '37.5-40"', '40-41"', '41-42.5"'],
+      rows: ['25-26"', '27-28"', '29-30"', '31-32"', '33-34"', '35-36"', '37-38"', '39-40"']
+    }
+  };
+
+  header.addEventListener('click', () => {
+    accordion.classList.toggle('open');
+    
+    if (accordion.classList.contains('open')) {
+      container.style.height = wrapper.offsetHeight + 80 + 'px';
+    } else {
+      container.style.height = '180px';
+    }
+  });
+
+  unitButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      unitButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      
+      const unit = button.dataset.unit;
+      const headers = document.querySelectorAll('.size-chart thead th:not(:first-child)');
+      const firstCells = document.querySelectorAll('.size-chart tbody td:first-child');
+      
+      // Update measurements
+      headers.forEach((header, index) => {
+        header.textContent = measurements[unit].headers[index];
+      });
+      
+      firstCells.forEach((cell, index) => {
+        cell.textContent = measurements[unit].rows[index];
+      });
+    });
+  });
+</script>
+
+</div>

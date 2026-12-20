@@ -1,0 +1,214 @@
+{%- comment -%}
+  Impact cart drawer, Kopstorm layout: header with count bubble + free shipping bar, scrollable line items,
+  "Trending this month" upsell carousel, compare-at "Discount" line, total with struck original price,
+  CHECKOUT - £xx button and payment icons.
+{%- endcomment -%}
+{%- liquid
+  assign threshold_cents = section.settings.free_shipping_threshold | times: 100 | round
+
+  assign compare_total = 0
+  for item in cart.items
+    assign unit_compare = item.original_price
+    if item.variant.compare_at_price > unit_compare
+      assign unit_compare = item.variant.compare_at_price
+    endif
+    assign line_compare = unit_compare | times: item.quantity
+    assign compare_total = compare_total | plus: line_compare
+  endfor
+  assign total_saving = compare_total | minus: cart.total_price
+-%}
+{%- if settings.cart_type == 'drawer' -%}
+<cart-drawer {% if cart.item_count == 0 %}{% endif %} class="cart-drawer drawer drawer--lg" id="cart-drawer">
+  {%- if cart.item_count == 0 -%}
+    <button is="close-button" aria-label="{{ 'general.accessibility.close' | t | escape }}">{%- render 'icon', icon: 'close' -%}</button>
+
+    <div class="empty-state align-self-center">
+      <div class="empty-state__icon-wrapper">
+        {%- render 'icon', icon: 'cart' -%}<span class="count-bubble count-bubble--lg">0</span>
+      </div>
+
+      <div class="prose">
+        <p class="h5">{{ 'cart.general.empty' | t }}</p>
+        {%- if section.settings.empty_button_link != blank -%}
+          {%- capture empty_button_text -%}{{ 'cart.general.continue_shopping' | t }}{%- endcapture -%}
+          {%- render 'button', href: section.settings.empty_button_link, content: empty_button_text, size: 'xl' -%}
+        {%- endif -%}
+      </div>
+    </div>
+  {%- else -%}
+    <div class="cart-drawer__inner">
+      <div class="cart-drawer__top">
+        <div class="carthero h-stack items-center justify-between">
+          <div class="h-stack grow gap-2 sm:gap-2.5">
+            <p class="h5">{{ 'cart.general.title' | t }}</p>
+            <cart-count class="count-bubble count-bubble--md">{{ cart.item_count }}</cart-count>
+          </div>
+
+          <button type="button" is="close-button" class="drawer__close-icon">
+            <span class="sr-only">{{ 'general.accessibility.close' | t }}</span>
+            {%- render 'icon', icon: 'close' -%}
+          </button>
+        </div>
+        {%- if section.settings.show_shipping_bar and threshold_cents > 0 -%}
+          {%- render 'free-shipping-bar', threshold: threshold_cents -%}
+        {%- endif -%}
+      </div>
+
+      <div class="cartscroll v-stack gap-6 sm:gap-8">
+        <div class="cart-drawer__line-items">
+          {%- for line_item in cart.items -%}
+            {%- render 'line-item', line_item: line_item, context: 'drawer' -%}
+          {%- endfor -%}
+
+        {%- assign upsell_collection = section.settings.upsell_collection -%}
+        {%- if section.settings.show_recommendations and upsell_collection.products_count > 0 -%}
+          {%- assign cart_product_ids = cart.items | map: 'product_id' -%}
+          <div class="cart-drawer__recommendations">
+            <div class="v-stack gap-2.5 sm:gap-4"><div class="h-stack justify-between gap-4"><p class="h6">{{ section.settings.recommendations_title | escape }}</p>
+                </div><scroll-carousel selector=".horizontal-product" id="cart-drawer-recommendations" class="horizontal-product-list-carousel scroll-area bleed">
+                  <div class="horizontal-product-list divide-x">
+                  {%- assign shown = 0 -%}
+                  {%- for upsell_product in upsell_collection.products -%}
+                    {%- if cart_product_ids contains upsell_product.id or upsell_product.available == false -%}{%- continue -%}{%- endif -%}
+                    {%- capture quick_buy_prefix -%}quick-buy-horizontal-{{ section.id }}{%- endcapture -%}
+                    {%- render 'horizontal-product', product: upsell_product, quick_buy_prefix: quick_buy_prefix, background: section.settings.recommendations_background -%}
+                    {%- assign shown = shown | plus: 1 -%}
+                    {%- if shown >= section.settings.recommendations_count -%}{%- break -%}{%- endif -%}
+                  {%- endfor -%}
+                  </div>
+                </scroll-carousel></div>
+          </div>
+        {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="v-stack gap-4 sm:gap-6" slot="footer">
+      <div class="v-stack gap-1">
+        {%- for discount_application in cart.cart_level_discount_applications -%}
+          <div class="subtotalrow h-stack gap-4 justify-between bigger-font text-success">
+            <span class="">{{ discount_application.title }}</span>
+            <span class="">-{{ discount_application.total_allocated_amount | money | replace: '$', '£' }}</span>
+          </div>
+        {%- endfor -%}
+
+        {%- if total_saving > 0 -%}
+          <div class="subtotalrow h-stack gap-4 justify-between bigger-font">
+          <span class="">{{ 'cart.general.discount' | t }}</span>
+          <span class="">              {{ total_saving | money | replace: '$', '£' }}</span>
+          </div>
+        {%- endif %}
+
+          <div class="totalcart h-stack gap-4 justify-between bigger-font">
+             <b class="">{{ 'cart.general.total' | t }}</b>
+            <div class="pricewrap">
+              {%- if total_saving > 0 %}
+              <span class="compared">{{ compare_total | money | replace: '$', '£' }}</span>
+              {%- endif %}
+             <b class="">{{ cart.total_price | money | replace: '$', '£' }}</b>
+            </div>
+          </div>
+</div>
+
+      <form action="{{ routes.cart_url }}" method="POST" class="buy-buttons buy-buttons--compact">
+        {%- capture checkout_text -%}{{ 'cart.general.checkout' | t }}{%- endcapture -%}
+        {%- render 'button', type: 'submit', content: checkout_text, size: 'xl', name: 'checkout' -%}
+      </form>
+
+      {%- if section.settings.show_payment_icons -%}
+        <div style="    margin-top: 0px;" class="payment-icons">
+          {%- for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag: class: 'payment-icon' }}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</cart-drawer>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shown when Theme settings > Cart > Cart type is \"Drawer\"."
+    },
+    {
+      "type": "url",
+      "id": "empty_button_link",
+      "label": "Empty cart button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "header",
+      "content": "Free shipping bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping_bar",
+      "label": "Show free shipping bar",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "free_shipping_threshold",
+      "label": "Free shipping threshold",
+      "info": "In store currency (e.g. 79.90). Create the matching free shipping rate in Settings > Shipping.",
+      "default": 79.9
+    },
+    {
+      "type": "header",
+      "content": "Upsell carousel"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_recommendations",
+      "label": "Show upsell products",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "recommendations_title",
+      "label": "Heading",
+      "default": "Trending this month"
+    },
+    {
+      "type": "collection",
+      "id": "upsell_collection",
+      "label": "Products from collection"
+    },
+    {
+      "type": "range",
+      "id": "recommendations_count",
+      "label": "Products to show",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "color",
+      "id": "recommendations_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Footer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "custom.overlay"
+    ]
+  }
+}
+{% endschema %}

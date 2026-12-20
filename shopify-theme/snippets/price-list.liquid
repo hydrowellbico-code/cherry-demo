@@ -1,0 +1,65 @@
+{%- comment -%}
+  Impact price list.
+  - product / variant (one of them required)
+  - size: 'lg' (PDP) | 'sm' (cart drawer upsell) | blank
+  - context: 'card' | 'product' | 'horizontal'
+  - line_item: renders a cart line price instead
+{%- endcomment -%}
+{%- liquid
+  if line_item != blank
+    assign price = line_item.final_price
+    assign compare_at_price = line_item.original_price
+    if line_item.variant.compare_at_price > line_item.original_price
+      assign compare_at_price = line_item.variant.compare_at_price
+    endif
+  else
+    if variant != blank
+      assign price = variant.price
+      assign compare_at_price = variant.compare_at_price
+    else
+      assign price = product.price
+      assign compare_at_price = product.compare_at_price
+      if product.price_varies and context == 'card'
+        assign price_varies = true
+      endif
+    endif
+  endif
+
+  assign on_sale = false
+  if compare_at_price > price
+    assign on_sale = true
+  endif
+
+  assign text_size_class = ''
+  if size == 'lg'
+    assign sale_class = 'text-lg'
+  elsif size == 'sm'
+    assign text_size_class = ' text-sm'
+  endif
+-%}
+{%- if line_item != blank -%}
+<price-list class="price-list  "><sale-price class="text-subdued">
+      <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>{{ price | money | replace: '$', '£' }}</sale-price>
+  {%- if on_sale -%}<compare-at-price class="text-subdued line-through">{{ compare_at_price | money | replace: '$', '£' }}</compare-at-price>{%- endif -%}
+</price-list>
+{%- elsif size == 'lg' -%}
+<price-list class="price-list price-list--lg "><sale-price class="text-lg{% if on_sale %} text-on-sale{% endif %}">
+      <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>{{ price | money | replace: '$', '£' }}</sale-price>
+  {%- if on_sale -%}<compare-at-price class="text-subdued line-through">
+        <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>{{ compare_at_price | money | replace: '$', '£' }}</compare-at-price>{%- endif -%}
+</price-list>
+{%- elsif context == 'card' or context == 'horizontal' -%}
+<price-list class="price-list  "><sale-price class="{% if on_sale %}text-on-sale{% else %}text-subdued{% endif %}{{ text_size_class }}">
+        <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>{% if price_varies %}{%- assign price_money = price | money | replace: '$', '£' -%}{{ 'product.price.from_price_html' | t: price_min: price_money }}{% else %}{{ price | money | replace: '$', '£' }}{% endif %}</sale-price>
+  {%- if on_sale %}
+      <compare-at-price class="text-subdued{{ text_size_class }} line-through">
+        <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>{{ compare_at_price | money | replace: '$', '£' }}</compare-at-price>
+  {%- endif -%}
+</price-list>
+{%- else -%}
+<price-list class="price-list  "><sale-price class="{% if on_sale %}text-on-sale{% endif %}">
+      <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>{{ price | money | replace: '$', '£' }}</sale-price>
+  {%- if on_sale -%}<compare-at-price class="text-subdued line-through">
+        <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>{{ compare_at_price | money | replace: '$', '£' }}</compare-at-price>{%- endif -%}
+</price-list>
+{%- endif -%}

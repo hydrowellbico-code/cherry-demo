@@ -1,0 +1,204 @@
+{%- comment -%}
+  Kopstorm stock status (pulsing dot) for the product page.
+  - variant (required) - in_stock_text - out_of_stock_text - in_stock_initial_text
+{%- endcomment -%}
+<div class="stock-status-container" data-variant-id="{{ variant.id }}">
+  {%- if variant.available %}
+  <div class="flex-div in-stock">
+    <span class="status-dot"></span>
+    <span class="status-text">{{ in_stock_initial_text | default: in_stock_text | escape }}</span>
+  </div>
+  {%- else %}
+  <div class="flex-div out-of-stock">
+    <span class="status-dot"></span>
+    <span class="status-text">{{ out_of_stock_text | escape }}</span>
+  </div>
+  {%- endif %}
+</div>
+<style>
+  .flex-div {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+  }
+  
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 14px;
+    margin-left: 3px;
+  }
+  
+  .in-stock .status-dot {
+    background-color: #2B9814;
+    animation: pulse-green 1.5s infinite;
+  }
+  
+  .in-stock .status-text {
+    color: #2B9814;
+  }
+  
+  .out-of-stock .status-dot {
+    background-color: #FF3B30;
+    animation: pulse-red 1.5s infinite;
+  }
+  
+  .out-of-stock .status-text {
+    color: #FF3B30;
+  }
+  
+  /* Pulsating animations */
+  @keyframes pulse-green {
+    0% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(85, 197, 57, 0.7);
+    }
+    
+    70% {
+      transform: scale(1);
+      box-shadow: 0 0 0 5px rgba(85, 197, 57, 0);
+    }
+    
+    100% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(85, 197, 57, 0);
+    }
+  }
+  
+  @keyframes pulse-red {
+    0% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7);
+    }
+    
+    70% {
+      transform: scale(1);
+      box-shadow: 0 0 0 5px rgba(255, 59, 48, 0);
+    }
+    
+    100% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(255, 59, 48, 0);
+    }
+  }
+</style>
+<script>
+  class StockStatusUpdater extends HTMLElement {
+    constructor() {
+      super();
+      this.stockContainer = document.querySelector('.stock-status-container');
+      this.currentVariantId = this.stockContainer.getAttribute('data-variant-id');
+      
+      // Setup event listeners when the element is attached to the DOM
+      this.setupEventListeners();
+    }
+    
+    setupEventListeners() {
+      // Listen for variant changes on the product form
+      document.addEventListener('variant:change', this.onVariantChange.bind(this));
+      
+      // For backward compatibility with older themes
+      document.addEventListener('variantChange', this.onVariantChange.bind(this));
+      
+      // Find all product variant selectors
+      const selectors = document.querySelectorAll('[name="id"], [data-variant-selector]');
+      selectors.forEach(selector => {
+        selector.addEventListener('change', (event) => {
+          const newVariantId = event.target.value;
+          if (newVariantId && this.currentVariantId !== newVariantId) {
+            this.currentVariantId = newVariantId;
+            this.updateStockStatus(newVariantId);
+          }
+        });
+      });
+      
+      // Watch buy-buttons component for changes
+      const buyButtons = document.querySelector('buy-buttons');
+      if (buyButtons) {
+        const buyButtonsObserver = new MutationObserver(mutations => {
+          for (const mutation of mutations) {
+            if (mutation.attributeName === 'class' || 
+                mutation.target.classList.contains('shopify-payment-button')) {
+              // Button class changed, which might indicate availability change
+              const submitButton = document.querySelector('button[type="submit"]');
+              if (submitButton) {
+                const isDisabled = submitButton.disabled;
+                const isAvailable = !isDisabled || 
+                  !submitButton.textContent.includes('Sold out');
+                
+                this.updateStockDisplay(isAvailable);
+              }
+            }
+          }
+        });
+        
+        buyButtonsObserver.observe(buyButtons, { 
+          attributes: true,
+          childList: true,
+          subtree: true
+        });
+      }
+    }
+    
+    onVariantChange(event) {
+      if (event.detail && event.detail.variant) {
+        // Standard Shopify variant change event
+        const variant = event.detail.variant;
+        this.updateStockDisplay(variant.available);
+      } else if (event.variant) {
+        // Some custom themes use this format
+        this.updateStockDisplay(event.variant.available);
+      }
+    }
+    
+    updateStockStatus(variantId) {
+      // Look for the hidden input with the variant ID to match
+      const variantInput = document.querySelector(`input[name="id"][value="${variantId}"]`);
+      if (variantInput) {
+        // Check if the form containing this variant input has the submit button disabled
+        const form = variantInput.closest('form');
+        if (form) {
+          const submitButton = form.querySelector('button[type="submit"]');
+          if (submitButton) {
+            // Check if sold out or unavailable
+            const isDisabled = submitButton.disabled;
+            const isAvailable = !isDisabled ||
+              !submitButton.textContent.includes('Sold out');
+            
+            this.updateStockDisplay(isAvailable);
+          }
+        }
+      }
+    }
+    
+    updateStockDisplay(isAvailable) {
+      if (isAvailable) {
+        this.stockContainer.innerHTML = `
+          <div class="flex-div in-stock">
+            <span class="status-dot"></span>
+            <span class="status-text">{{ in_stock_text | escape }}</span>
+          </div>
+        `;
+      } else {
+        this.stockContainer.innerHTML = `
+          <div class="flex-div out-of-stock">
+            <span class="status-dot"></span>
+            <span class="status-text">{{ out_of_stock_text | escape }}</span>
+          </div>
+        `;
+      }
+    }
+  }
+  
+  // Register the custom element
+  if (!customElements.get('stock-status-updater')) {
+    customElements.define('stock-status-updater', StockStatusUpdater);
+  }
+  
+  // Initialize the component when the DOM is ready
+  document.addEventListener('DOMContentLoaded', () => {
+    const stockUpdater = document.createElement('stock-status-updater');
+    document.body.appendChild(stockUpdater);
+  });
+</script>

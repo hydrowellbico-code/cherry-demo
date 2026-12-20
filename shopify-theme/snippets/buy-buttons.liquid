@@ -1,0 +1,24 @@
+{%- comment -%}
+  Impact product form + buy buttons (Kopstorm price inside the button).
+  - product (required) - form_id (required)
+  - size: 'xl' (main) | 'lg' (quick buy)
+  - show_payment_button (boolean)
+{%- endcomment -%}
+{%- assign selected_variant = product.selected_or_first_available_variant -%}
+{%- form 'product', product, id: form_id, class: 'shopify-product-form', is: 'product-form' -%}
+<input type="hidden" {% if selected_variant.available == false %}{% endif %}disabled name="id" value="{{ selected_variant.id }}"><div class="v-stack gap-4"><buy-buttons class="buy-buttons {% if show_payment_button %}buy-buttons--multiple{% endif %}" template="{{ product.template_suffix }}" form="{{ form_id }}">
+  {%- liquid
+    if selected_variant.available
+      assign button_label = 'product.general.add_to_cart_button' | t
+      assign button_disabled = false
+    else
+      assign button_label = 'product.general.sold_out_button' | t
+      assign button_disabled = true
+    endif
+    assign show_price = selected_variant.price | money | replace: '$', '£'
+  -%}
+  {%- render 'button', type: 'submit', content: button_label, size: size, disabled: button_disabled, show_price: show_price -%}
+  {%- if show_payment_button -%}{{ form | payment_button }}{%- endif -%}
+</buy-buttons>
+  </div>
+{%- endform -%}

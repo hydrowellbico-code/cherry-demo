@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "main": {
+      "type": "pepper-bundle",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "Lift Up Bra",
+            "products": [
+              "lift-up-bra-black",
+              "lift-up-bra-ecru",
+              "lift-up-bra-nude"
+            ],
+            "free": false,
+            "description": "Get the perfect amount of boost in this ultra-soft, all-day bra."
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "Lift Up Bra - 2nd bra FREE",
+            "products": [
+              "lift-up-bra-black",
+              "lift-up-bra-ecru",
+              "lift-up-bra-nude"
+            ],
+            "free": true
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2"
+      ],
+      "settings": {
+        "intro": "Two Lift Up Bras, one price: pick your colours, the second one is on us.",
+        "image_1": "shopify://shop_images/bundle-1-trio-pack.jpg",
+        "image_2": "shopify://shop_images/bundle-2-lift-up-black.jpg",
+        "image_3": "shopify://shop_images/bundle-3-lift-up-nude.jpg",
+        "image_4": "shopify://shop_images/bundle-4-lift-up-ecru.jpg",
+        "image_5": "shopify://shop_images/bundle-5-trio-pack.jpg",
+        "rating_fallback": "4.8",
+        "rating_count_fallback": "173"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

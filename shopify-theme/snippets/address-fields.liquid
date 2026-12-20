@@ -1,0 +1,27 @@
+{%- comment -%}Address form fields. - form (required) - prefix (string){%- endcomment -%}
+<div class="fieldset">
+  {%- assign fields = 'first_name:given-name,last_name:family-name,company:organization,address1:address-line1,address2:address-line2,city:address-level2,zip:postal-code' | split: ',' -%}
+  {%- for field in fields -%}
+    {%- liquid
+      assign parts = field | split: ':'
+      assign key = parts[0]
+      assign autocomplete = parts[1]
+      assign label_key = 'customer.addresses.' | append: key
+      assign field_label = label_key | t
+      assign field_value = form[key]
+    -%}
+    {%- capture field_id -%}address-{{ key }}-{{ prefix }}{%- endcapture -%}
+    {%- capture field_name -%}address[{{ key }}]{%- endcapture -%}
+    {%- render 'form-field', id: field_id, name: field_name, label: field_label, value: field_value, autocomplete: autocomplete -%}
+  {%- endfor -%}
+  <div class="form-control">
+    <select id="address-country-{{ prefix }}" name="address[country]" class="select" data-default="{{ form.country }}" autocomplete="country">{{ all_country_option_tags }}</select>
+  </div>
+  <div class="form-control">
+    <select id="address-province-{{ prefix }}" name="address[province]" class="select" data-default="{{ form.province }}" autocomplete="address-level1"></select>
+  </div>
+  {%- capture phone_id -%}address-phone-{{ prefix }}{%- endcapture -%}
+  {%- assign phone_label = 'customer.addresses.phone' | t -%}
+  {%- render 'form-field', id: phone_id, type: 'tel', name: 'address[phone]', label: phone_label, value: form.phone, autocomplete: 'tel' -%}
+  <label class="h-stack gap-2 text-sm"><input type="checkbox" class="checkbox" name="address[default]" value="1" {% if form.set_as_default_checkbox %}checked{% endif %}>{{ 'customer.addresses.set_default' | t }}</label>
+</div>

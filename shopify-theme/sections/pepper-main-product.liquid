@@ -1,0 +1,866 @@
+{%- comment -%}
+  Pepper-style product page (layout / scroll behaviour of wearpepper.com, Cherry content) — main section.
+  Markup identical to the Next.js clone (src/components/pdp/PepperPdp.tsx), styles in pepper-pdp.css (scoped to .pdp-p),
+  behaviour in pepper-pdp.js (gallery swiper, carousels, sticky add to cart, accordions, variant picker, quick add).
+
+  Data:
+  - product.metafields.custom.subtitle (or custom.card_text) ... line under the price
+  - product.metafields.custom.swatch_color / custom.color_name ... colour swatches to sibling products (same "group" tag)
+  - product.metafields.custom.what_is_it / custom.fit_note ...... per-product overrides of the "What Is It?" text / fit note
+  - product.metafields.loox.avg_rating / loox.num_reviews ....... stars + count (fallback: section settings)
+  Blocks: "Style" options (product lines), "Feature tile" (What Is It? tiles), "Accordion" (description / text).
+{%- endcomment -%}
+{{- 'pepper-pdp.css' | asset_url | stylesheet_tag -}}
+<script src="{{ 'pepper-pdp.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign is_sale = false
+  if current_variant.compare_at_price > current_variant.price
+    assign is_sale = true
+  endif
+
+  # Rating: Loox metafields, then Shopify standard reviews metafields, then the section fallback
+  assign rating_value = product.metafields.loox.avg_rating | default: product.metafields.reviews.rating.value.rating | default: section.settings.rating_fallback
+  assign rating_count = product.metafields.loox.num_reviews | default: product.metafields.reviews.rating_count | default: section.settings.rating_count_fallback
+
+  # Colour name: custom.color_name, else the part of the title after " - " ("Lift Up Bra - Black" -> "Black")
+  assign title_parts = product.title | split: ' - '
+  assign color_name = ''
+  if title_parts.size > 1
+    assign color_name = product.title | remove_first: title_parts.first | remove_first: ' - ' | strip
+  endif
+  assign color_name = product.metafields.custom.color_name | default: color_name
+  assign color_key = color_name | downcase
+
+  # Style (product line) blocks: the active line is the block whose product is this product, else the first block whose
+  # collection contains this product
+  assign style_blocks = section.blocks | where: 'type', 'style'
+  assign active_style_id = ''
+  for block in style_blocks
+    if block.settings.product != blank and block.settings.product.id == product.id
+      assign active_style_id = block.id
+      break
+    endif
+  endfor
+  if active_style_id == ''
+    for block in style_blocks
+      if block.settings.product == blank and block.settings.collection != blank
+        for c in product.collections
+          if c.id == block.settings.collection.id
+            assign active_style_id = block.id
+            break
+          endif
+        endfor
+        if active_style_id != ''
+          break
+        endif
+      endif
+    endfor
+  endif
+
+  assign crumb_collection = collection | default: product.collections.first
+  for block in style_blocks
+    if block.id == active_style_id and block.settings.collection != blank
+      assign crumb_collection = block.settings.collection
+    endif
+  endfor
+
+  # Sibling colours: products of the swatch collection sharing this product's group tag
+  assign group_tag = blank
+  assign prefix = section.settings.swatch_group_prefix | default: 'group'
+  for tag in product.tags
+    assign tag_start = tag | slice: 0, prefix.size
+    if tag_start == prefix
+      assign group_tag = tag
+      break
+    endif
+  endfor
+  assign swatch_source = section.settings.swatch_collection | default: collections.all
+
+  assign fit_note = product.metafields.custom.fit_note | default: section.settings.fit_note
+  assign what_is_it = product.metafields.custom.what_is_it | default: section.settings.what_is_it_text
+  assign subtitle = product.metafields.custom.subtitle | default: product.metafields.custom.card_text
+-%}
+
+{%- capture price_html -%}
+<div class="pp-price" data-pp-price><span{% if is_sale %} class="is-sale"{% endif %}>{{ current_variant.price | money | replace: '$', '£' }}</span>{% if is_sale %}<s>{{ current_variant.compare_at_price | money | replace: '$', '£' }}</s>{% endif %}</div>
+{%- endcapture -%}
+
+{%- capture title_block -%}
+  {%- if section.settings.show_breadcrumb -%}
+  <nav class="pp-crumbs" aria-label="Breadcrumb">
+    <span><a href="{{ routes.root_url }}">{{ section.settings.breadcrumb_home_label | escape }}</a>{% if section.settings.breadcrumb_collection != blank or crumb_collection != blank %}<span aria-hidden="true">/</span>{% endif %}</span>
+    {%- if section.settings.breadcrumb_collection != blank -%}
+    <span><a href="{{ section.settings.breadcrumb_collection.url }}">{{ section.settings.breadcrumb_collection_label | default: section.settings.breadcrumb_collection.title | escape }}</a>{% if crumb_collection != blank %}<span aria-hidden="true">/</span>{% endif %}</span>
+    {%- endif -%}
+    {%- if crumb_collection != blank -%}
+    <span><a href="{{ crumb_collection.url }}">{{ crumb_collection.title | escape }}</a></span>
+    {%- endif -%}
+  </nav>
+  {%- endif -%}
+  <div class="pp-title"><h1>{{ product.title | escape }}</h1></div>
+  <div class="pp-price-row">
+    <div class="pp-price-wrap">
+      {{ price_html }}
+      {%- if rating_value != blank -%}
+      <a class="pp-badge-stars" href="{{ section.settings.rating_link | default: '#pp-reviews' }}">{% render 'pepper-stars', rating: rating_value %}<span>{% render 'pepper-rating-value', rating: rating_value %} ({{ rating_count }})</span></a>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if subtitle != blank -%}
+  <div class="pp-headline"><p>{{ subtitle | escape }}</p></div>
+  {%- endif -%}
+{%- endcapture -%}
+
+<div class="pdp-p" data-pp-root>
+  {%- render 'pepper-icon', icon: 'star-defs' -%}
+  <section class="pp-main" id="pp-main">
+    <div class="pp-product">
+      <div class="pp-mobile-top">{{ title_block }}</div>
+
+      <div class="pp-media">
+        {%- liquid
+          assign srcs = ''
+          for media in product.media
+            if media.preview_image != blank
+              assign src = media.preview_image | image_url: width: 1500
+              if srcs == ''
+                assign srcs = src
+              else
+                assign srcs = srcs | append: '|||' | append: src
+              endif
+            endif
+          endfor
+          assign srcs = srcs | split: '|||'
+        -%}
+        {%- render 'pepper-gallery', srcs: srcs, alt: product.title, fav: section.settings.show_wishlist -%}
+      </div>
+
+      <div class="pp-info">
+        <div class="pp-info-inner">
+          <div class="pp-desktop-only">{{ title_block }}</div>
+
+          <div class="pp-options" data-pp-options>
+            {%- capture style_row -%}
+            {%- if style_blocks.size > 0 -%}
+            <div class="pp-style">
+              <span class="pp-label">{{ section.settings.style_label | escape }}</span>
+              <div class="pp-style-options">
+                {%- for block in style_blocks -%}
+                  {%- liquid
+                    assign style_url = '#'
+                    if block.settings.product != blank
+                      assign style_url = block.settings.product.url
+                    elsif block.id == active_style_id
+                      assign style_url = product.url
+                    elsif block.settings.collection != blank
+                      # same colour in the other line, else its first product
+                      assign style_url = ''
+                      assign style_first = ''
+                      for p in block.settings.collection.products limit: 50
+                        if p.id == product.id
+                          continue
+                        endif
+                        if style_first == ''
+                          assign style_first = p.url
+                        endif
+                        assign p_parts = p.title | split: ' - '
+                        assign p_color = ''
+                        if p_parts.size > 1
+                          assign p_color = p.title | remove_first: p_parts.first | remove_first: ' - ' | strip
+                        endif
+                        assign p_color = p.metafields.custom.color_name | default: p_color | downcase
+                        if color_key != blank and p_color == color_key
+                          assign style_url = p.url
+                          break
+                        endif
+                      endfor
+                      if style_url == ''
+                        assign style_url = style_first | default: block.settings.collection.url
+                      endif
+                    endif
+                  -%}
+                  <a href="{{ style_url }}"{% if block.id == active_style_id %} class="is-active" aria-current="true"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+                {%- endfor -%}
+              </div>
+            </div>
+            {%- endif -%}
+            {%- endcapture -%}
+
+            {%- comment -%}
+              Variant picker like Pepper's variant-radios (same markup as the Next.js clone, behaviour: pepper-pdp.js
+              VariantPicker): "Size" summary of the final selection, Style, Color swatches, Band Size pills, Cup Size
+              pills, then any other option. Handles separate Band / Cup options, one combined "Size" option (32AA ->
+              Band + Cup pills), a Color option (round swatches) or colours as sibling products (swatch links).
+            {%- endcomment -%}
+            {%- liquid
+              assign color_pos = -1
+              assign band_pos = -1
+              assign cup_pos = -1
+              assign size_pos = -1
+              unless product.has_only_default_variant
+                for option in product.options_with_values
+                  assign o_name = option.name | downcase
+                  if o_name contains 'color' or o_name contains 'colour'
+                    if color_pos == -1
+                      assign color_pos = forloop.index0
+                    endif
+                  elsif o_name contains 'band'
+                    if band_pos == -1
+                      assign band_pos = forloop.index0
+                    endif
+                  elsif o_name contains 'cup'
+                    if cup_pos == -1
+                      assign cup_pos = forloop.index0
+                    endif
+                  elsif o_name contains 'size'
+                    if size_pos == -1
+                      assign size_pos = forloop.index0
+                    endif
+                  endif
+                endfor
+              endunless
+
+              # one combined "Size" option (e.g. 32AA): split each value into band (digits) + cup (letters)
+              assign split_size = false
+              assign split_bands = ''
+              assign split_cups = ''
+              if size_pos >= 0 and band_pos == -1 and cup_pos == -1
+                assign split_size = true
+                assign size_option = product.options_with_values[size_pos]
+                for value in size_option.values
+                  assign v_band = ''
+                  assign v_cup = ''
+                  assign v_chars = value.name | default: value | upcase | remove: ' ' | split: ''
+                  for ch in v_chars
+                    if '0123456789' contains ch
+                      if v_cup != ''
+                        assign v_band = 'x'
+                      endif
+                      assign v_band = v_band | append: ch
+                    else
+                      assign v_cup = v_cup | append: ch
+                    endif
+                  endfor
+                  if v_band == '' or v_cup == '' or v_band contains 'x'
+                    assign split_size = false
+                    break
+                  endif
+                  assign band_key = '|' | append: v_band | append: '|'
+                  unless split_bands contains band_key
+                    assign split_bands = split_bands | append: band_key
+                  endunless
+                  assign cup_key = '|' | append: v_cup | append: '|'
+                  unless split_cups contains cup_key
+                    assign split_cups = split_cups | append: cup_key
+                  endunless
+                endfor
+              endif
+              if split_size
+                assign split_bands = split_bands | replace: '||', ',' | remove: '|' | split: ','
+                # Pepper lists AA before A
+                if split_cups contains '|AA|' and split_cups contains '|A|'
+                  assign split_cups = split_cups | remove: '|AA|' | prepend: '|AA|'
+                endif
+                assign split_cups = split_cups | replace: '||', ',' | remove: '|' | split: ','
+                assign cur_size = current_variant.options[size_pos] | upcase | remove: ' '
+                assign cur_band = ''
+                assign cur_cup = ''
+                assign c_chars = cur_size | split: ''
+                for ch in c_chars
+                  if '0123456789' contains ch
+                    assign cur_band = cur_band | append: ch
+                  else
+                    assign cur_cup = cur_cup | append: ch
+                  endif
+                endfor
+              endif
+
+              # a Color option gives the colour to match ("Complete Your Collection": matching underwear first)
+              if color_pos >= 0
+                assign color_name = current_variant.options[color_pos]
+                assign color_key = color_name | downcase
+              endif
+
+              assign size_summary = ''
+              if band_pos >= 0 and cup_pos >= 0
+                assign size_summary = current_variant.options[band_pos] | append: current_variant.options[cup_pos]
+              elsif size_pos >= 0
+                assign size_summary = current_variant.options[size_pos]
+              endif
+            -%}
+
+            {%- if size_summary != blank and section.settings.size_summary_label != blank -%}
+            <div class="pp-size-summary">
+              <span class="pp-label">{{ section.settings.size_summary_label | escape }}<span class="pp-val" data-pp-summary>{{ size_summary | escape }}</span></span>
+            </div>
+            {%- endif -%}
+
+            {{ style_row }}
+
+            {%- if section.settings.show_swatches -%}
+              {%- if color_pos >= 0 -%}
+                {%- comment -%} colour is a product option: round swatches (Shopify swatch, theme colour list, or the colour name) {%- endcomment -%}
+                {%- assign color_option = product.options_with_values[color_pos] -%}
+                {%- assign swatch_lines = section.settings.swatch_colors | newline_to_br | split: '<br />' -%}
+                <div class="pp-color">
+                  <span class="pp-label">{{ section.settings.swatch_label | escape }}<span class="pp-val" data-pp-groupval="{{ color_pos }}">{{ current_variant.options[color_pos] | escape }}</span></span>
+                  <div class="pp-swatches" role="radiogroup" aria-label="{{ color_option.name | escape }}">
+                    {%- for value in color_option.values -%}
+                      {%- liquid
+                        assign value_name = value.name | default: value
+                        assign value_key = value_name | strip | downcase
+                        assign swatch_bg = ''
+                        if value.swatch.image
+                          assign swatch_src = value.swatch.image | image_url: width: 80
+                          assign swatch_bg = 'url(' | append: swatch_src | append: ') center / cover'
+                        elsif value.swatch.color
+                          assign swatch_bg = value.swatch.color
+                        endif
+                        if swatch_bg == ''
+                          for line in swatch_lines
+                            assign line_parts = line | strip | split: ':'
+                            assign line_key = line_parts.first | strip | downcase
+                            if line_parts.size > 1 and line_key == value_key
+                              assign swatch_bg = line_parts.last | strip
+                              break
+                            endif
+                          endfor
+                        endif
+                        if swatch_bg == ''
+                          assign swatch_bg = value_key | remove: ' '
+                        endif
+                        assign value_checked = false
+                        if current_variant.options[color_pos] == value_name
+                          assign value_checked = true
+                        endif
+                      -%}
+                      <span class="pp-swatch-opt{% if value_checked %} is-checked{% endif %}"><input type="radio" id="pp-pp-opt{{ color_pos }}-{{ value_name | handleize }}" name="pp-opt{{ color_pos }}" value="{{ value_name | escape }}"{% if value_checked %} checked{% endif %}><label for="pp-pp-opt{{ color_pos }}-{{ value_name | handleize }}" class="pp-swatch" title="{{ value_name | escape }}"><span style="background:{{ swatch_bg | escape }}"></span><span class="pp-sr-only">{{ value_name | escape }}</span></label></span>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- elsif group_tag != blank -%}
+                {%- capture swatches -%}
+                  {%- for sibling in swatch_source.products limit: 50 -%}
+                    {%- if sibling.tags contains group_tag -%}
+                      {%- liquid
+                        assign s_parts = sibling.title | split: ' - '
+                        assign s_name = ''
+                        if s_parts.size > 1
+                          assign s_name = sibling.title | remove_first: s_parts.first | remove_first: ' - ' | strip
+                        endif
+                        assign s_name = sibling.metafields.custom.color_name | default: s_name | default: sibling.title
+                      -%}
+                      <a href="{{ sibling.url }}" class="pp-swatch{% if sibling.id == product.id %} is-active{% endif %}" title="{{ s_name | escape }}" aria-label="{{ s_name | escape }}"><span style="background:{{ sibling.metafields.custom.swatch_color | default: '#dddddd' }}"></span></a>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endcapture -%}
+                {%- if swatches != blank -%}
+                <div class="pp-color">
+                  <span class="pp-label">{{ section.settings.swatch_label | escape }}<span class="pp-val">{{ color_name | escape }}</span></span>
+                  <div class="pp-swatches">{{ swatches }}</div>
+                </div>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endif -%}
+
+            {%- capture find_size -%}{%- if section.settings.find_size_link != blank -%}<a class="pp-findsize" href="{{ section.settings.find_size_link }}">{% render 'pepper-icon', icon: 'ruler' %}<span>{{ section.settings.find_size_label | escape }}</span></a>{%- endif -%}{%- endcapture -%}
+
+            {%- if split_size -%}
+              {%- comment -%} combined Size option shown as Band + Cup pills (pp-band / pp-cup) {%- endcomment -%}
+              {%- for group in (1..2) -%}
+                {%- liquid
+                  if group == 1
+                    assign g_name = 'pp-band'
+                    assign g_label = section.settings.band_label
+                    assign g_values = split_bands
+                    assign g_current = cur_band
+                    assign g_key = 'band'
+                  else
+                    assign g_name = 'pp-cup'
+                    assign g_label = section.settings.cup_label
+                    assign g_values = split_cups
+                    assign g_current = cur_cup
+                    assign g_key = 'cup'
+                  endif
+                -%}
+                <div class="pp-size" role="radiogroup" aria-labelledby="pp-lbl-{{ g_key }}">
+                  <div class="pp-label" id="pp-lbl-{{ g_key }}"><span>{{ g_label | escape }} <span class="pp-val" data-pp-groupval="{{ g_key }}">{{ g_current | escape }}</span></span>{% if group == 1 %}{{ find_size }}{% endif %}</div>
+                  <div class="pp-pills">
+                    {%- for g_value in g_values -%}
+                      {%- liquid
+                        assign value_ok = false
+                        for v in product.variants
+                          if v.available
+                            assign v_size = v.options[size_pos] | upcase | remove: ' '
+                            if group == 1
+                              assign v_start = v_size | slice: 0, g_value.size
+                              assign v_next = v_size | slice: g_value.size
+                              if v_start == g_value and v_next != blank
+                                unless '0123456789' contains v_next
+                                  assign value_ok = true
+                                  break
+                                endunless
+                              endif
+                            else
+                              assign v_want = cur_band | append: g_value
+                              if v_size == v_want
+                                assign value_ok = true
+                                break
+                              endif
+                            endif
+                          endif
+                        endfor
+                      -%}
+                      <span class="pp-pill{% unless value_ok %} is-soldout{% endunless %}{% if g_value == g_current %} is-checked{% endif %}"><input type="radio" id="pp-{{ g_name }}-{{ g_value | escape }}" name="{{ g_name }}" value="{{ g_value | escape }}"{% if g_value == g_current %} checked{% endif %}><label for="pp-{{ g_name }}-{{ g_value | escape }}">{{ g_value | escape }}{% unless value_ok %}<span class="pp-sr-only">Variant sold out or unavailable</span>{% endunless %}</label></span>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endfor -%}
+            {%- endif -%}
+
+            {%- unless product.has_only_default_variant -%}
+              {%- comment -%} Band, then Cup, then every other option (Pepper's order) {%- endcomment -%}
+              {%- assign find_size_done = false -%}
+              {%- if split_size -%}{%- assign find_size_done = true -%}{%- endif -%}
+              {%- for pass in (1..3) -%}
+                {%- for option in product.options_with_values -%}
+                  {%- liquid
+                    assign pos = forloop.index0
+                    assign show = false
+                    if pass == 1 and pos == band_pos
+                      assign show = true
+                    elsif pass == 2 and pos == cup_pos
+                      assign show = true
+                    elsif pass == 3 and pos != band_pos and pos != cup_pos and pos != color_pos
+                      assign show = true
+                      if split_size and pos == size_pos
+                        assign show = false
+                      endif
+                    endif
+                    if pos == color_pos and section.settings.show_swatches == false and pass == 3
+                      assign show = true
+                    endif
+                    assign group_key = pos
+                    if pos == band_pos
+                      assign group_key = 'band'
+                    elsif pos == cup_pos
+                      assign group_key = 'cup'
+                    endif
+                  -%}
+                  {%- if show -%}
+                  <div class="pp-size" role="radiogroup" aria-labelledby="pp-lbl-opt{{ pos }}">
+                    <div class="pp-label" id="pp-lbl-opt{{ pos }}"><span>{{ option.name | escape }}: <span class="pp-val" data-pp-groupval="{{ group_key }}">{{ current_variant.options[pos] | escape }}</span></span>{% unless find_size_done %}{{ find_size }}{% assign find_size_done = true %}{% endunless %}</div>
+                    <div class="pp-pills">
+                      {%- for value in option.values -%}
+                        {%- liquid
+                          assign value_name = value.name | default: value
+                          assign value_ok = false
+                          for v in product.variants
+                            if v.available and v.options[pos] == value_name
+                              assign value_ok = true
+                              for j in (0..pos)
+                                if j < pos and v.options[j] != current_variant.options[j]
+                                  assign value_ok = false
+                                endif
+                              endfor
+                              if value_ok
+                                break
+                              endif
+                            endif
+                          endfor
+                          assign value_checked = false
+                          if current_variant.options[pos] == value_name
+                            assign value_checked = true
+                          endif
+                        -%}
+                        <span class="pp-pill{% unless value_ok %} is-soldout{% endunless %}{% if value_checked %} is-checked{% endif %}"><input type="radio" id="pp-pp-opt{{ pos }}-{{ value_name | escape }}" name="pp-opt{{ pos }}" value="{{ value_name | escape }}"{% if value_checked %} checked{% endif %}><label for="pp-pp-opt{{ pos }}-{{ value_name | escape }}">{{ value_name | escape }}{% unless value_ok %}<span class="pp-sr-only">Variant sold out or unavailable</span>{% endunless %}</label></span>
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endfor -%}
+            {%- endunless -%}
+
+          </div>
+
+          <div class="pp-form-container">
+            {%- if fit_note != blank -%}<div class="pp-fit">{{ fit_note }}</div>{%- endif -%}
+
+            <form class="pp-form" data-pp-form action="{{ routes.cart_add_url }}" method="post">
+              <input type="hidden" name="id" value="{{ current_variant.id }}" data-pp-id>
+              {%- if section.settings.returns_text != blank -%}
+              <div class="pp-icon-line">{% render 'pepper-icon', icon: 'return-box' %}<p>{% if section.settings.returns_link != blank %}<a href="{{ section.settings.returns_link }}">{{ section.settings.returns_text | escape }}</a>{% else %}{{ section.settings.returns_text | escape }}{% endif %}</p></div>
+              {%- endif -%}
+              <div class="pp-form-gap"></div>
+              <button type="submit" class="pp-atc" data-pp-atc{% unless current_variant.available %} disabled{% endunless %}><span data-pp-atc-label>{% if current_variant.available %}{{ section.settings.atc_label | escape }}{% else %}{{ section.settings.sold_out_label | escape }}{% endif %}</span><span data-pp-atc-price>{% if current_variant.available %}- {{ current_variant.price | money | replace: '$', '£' }}{% endif %}</span></button>
+            </form>
+
+            <div class="pp-messages">
+              <div class="pp-stock{% unless current_variant.available %} is-out{% endunless %}" data-pp-stock><i></i><span>{% if current_variant.available %}{{ section.settings.in_stock_text | escape }}{% else %}{{ section.settings.out_of_stock_text | escape }}{% endif %}</span></div>
+            </div>
+
+            {%- comment -%}
+              "Complete Your Collection" = Pepper's "Goes Great With" (Rebuy widget 284944, custom data source 286752,
+              rules in reference/pepper/rebuy-goes-great-with.json). Same chain, the Shopify way — every source adds
+              products until the limit, the product itself and sold out products are skipped:
+              1. manual list: metafield custom.product_upsells (Pepper rule 0), then Shopify Search & Discovery
+                 complementary products (shopify--discovery--product_recommendation.complementary_products, the list
+                 behind recommendations intent=complementary)
+              2. the product title contains "Bra" (setting) -> the complementary collection (e.g. Knickers / Thongs),
+                 matching colour first (Pepper rule 5: bra -> underwear collection)
+              3. fallback (Pepper rule 11, recommendations): the product list below in smart order — same colour in
+                 another style, then packs, then the other colours of this style, then the rest
+            {%- endcomment -%}
+            {%- liquid
+              assign pack_ids = ','
+              assign line_collection = blank
+              for block in style_blocks
+                if block.settings.product != blank
+                  assign pack_ids = pack_ids | append: block.settings.product.id | append: ','
+                endif
+                if block.id == active_style_id
+                  assign line_collection = block.settings.collection
+                endif
+              endfor
+              assign line_ids = ','
+              if line_collection != blank
+                for p in line_collection.products limit: 50
+                  assign line_ids = line_ids | append: p.id | append: ','
+                endfor
+              endif
+              assign ggw_match = section.settings.ggw_complementary_match | strip | downcase
+              assign title_key = product.title | downcase
+              assign is_match = false
+              if section.settings.ggw_complementary_collection != blank
+                if ggw_match == blank or title_key contains ggw_match
+                  assign is_match = true
+                endif
+              endif
+              assign ggw_manual = product.metafields.custom.product_upsells.value
+              assign ggw_discovery = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
+              assign ggw_count = 0
+              assign ggw_used = ',' | append: product.id | append: ','
+            -%}
+            {%- capture ggw_cells -%}
+              {%- for source in (1..8) -%}
+                {%- liquid
+                  assign list = blank
+                  case source
+                    when 1
+                      assign list = ggw_manual
+                    when 2
+                      assign list = ggw_discovery
+                    when 3, 4
+                      if is_match
+                        assign list = section.settings.ggw_complementary_collection.products
+                      endif
+                    else
+                      assign list = section.settings.ggw_products
+                  endcase
+                -%}
+                {%- if list != blank -%}
+                  {%- for p in list limit: 50 -%}
+                    {%- liquid
+                      if ggw_count >= section.settings.ggw_limit
+                        break
+                      endif
+                      assign p_key = ',' | append: p.id | append: ','
+                      assign p_parts = p.title | split: ' - '
+                      assign p_color = ''
+                      if p_parts.size > 1
+                        assign p_color = p.title | remove_first: p_parts.first | remove_first: ' - ' | strip
+                      endif
+                      assign p_color = p.metafields.custom.color_name | default: p_color | downcase
+                      assign same_color = false
+                      if color_key != blank and p_color == color_key
+                        assign same_color = true
+                      endif
+                      if color_key != blank and same_color == false
+                        for p_option in p.options_with_values
+                          assign p_option_name = p_option.name | downcase
+                          if p_option_name contains 'color' or p_option_name contains 'colour'
+                            for p_value in p_option.values
+                              assign p_value_key = p_value.name | default: p_value | downcase
+                              if p_value_key == color_key
+                                assign same_color = true
+                                break
+                              endif
+                            endfor
+                          endif
+                        endfor
+                      endif
+                      # which pass of its source this product belongs to
+                      assign take = true
+                      case source
+                        when 3
+                          assign take = same_color
+                        when 4
+                          if same_color
+                            assign take = false
+                          endif
+                        when 5
+                          assign take = false
+                          if section.settings.ggw_smart_order == false
+                            assign take = true
+                          elsif same_color and line_ids contains p_key
+                          elsif same_color and pack_ids contains p_key
+                          elsif same_color
+                            assign take = true
+                          endif
+                        when 6
+                          assign take = false
+                          if section.settings.ggw_smart_order and pack_ids contains p_key
+                            assign take = true
+                          endif
+                        when 7
+                          assign take = false
+                          if section.settings.ggw_smart_order and line_ids contains p_key
+                            assign take = true
+                          endif
+                        when 8
+                          assign take = section.settings.ggw_smart_order
+                      endcase
+                    -%}
+                    {%- if take and p.available -%}
+                      {%- unless ggw_used contains p_key -%}
+                        {%- assign ggw_count = ggw_count | plus: 1 -%}
+                        {%- assign ggw_used = ggw_used | append: p.id | append: ',' -%}
+                        {%- render 'pepper-card', card_product: p, style: 'ggw', button_label: section.settings.ggw_button_label, sold_out_label: section.settings.sold_out_label, prefer_color: color_key -%}
+                      {%- endunless -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endcapture -%}
+            {%- if ggw_cells != blank -%}
+            <div class="pp-ggw">
+              <h4>{{ section.settings.ggw_title | escape }}</h4>
+              {%- render 'pepper-carousel', cells: ggw_cells, options: '{"cellAlign":"left","wrapAround":true,"groupCells":true,"mobileOnly":true,"prevNextButtons":false}' -%}
+            </div>
+            {%- endif -%}
+
+            {%- if section.settings.show_bundle -%}
+              {%- liquid
+                assign bundle_ref = section.settings.bundle_reference_product | default: product
+                assign bundle_unit = bundle_ref.selected_or_first_available_variant.price
+                assign bundle_paid = section.settings.bundle_quantity | minus: section.settings.bundle_free_quantity
+                assign bundle_compare = bundle_unit | times: section.settings.bundle_quantity
+                assign bundle_price = bundle_unit | times: bundle_paid
+                assign bundle_save = 0
+                if bundle_compare > 0
+                  assign bundle_save = bundle_compare | minus: bundle_price | times: 100.0 | divided_by: bundle_compare | round
+                endif
+                assign bundle_url = section.settings.bundle_link | default: '#'
+              -%}
+              <div class="pp-bundle" data-pp-bundle>
+                <div class="pp-bundle-head">
+                  <h3 class="pp-bundle-title"><a href="{{ bundle_url }}">{{ section.settings.bundle_title | escape }}</a></h3>
+                  <div class="pp-bundle-badge">{{ section.settings.bundle_badge | replace: '[percent]', bundle_save | escape }}</div>
+                </div>
+                <div class="pp-bundle-body">
+                  <a class="pp-bundle-img" href="{{ bundle_url }}" tabindex="-1" aria-hidden="true">{%- if section.settings.bundle_image != blank -%}<img src="{{ section.settings.bundle_image | image_url: width: 300 }}" alt="" loading="lazy">{%- endif -%}</a>
+                  <div class="pp-bundle-main">
+                    <div class="pp-bundle-price"><span>{{ bundle_price | money | replace: '$', '£' }}</span><s>{{ bundle_compare | money | replace: '$', '£' }}</s></div>
+                    <a class="pp-btn pp-btn-sm" href="{{ bundle_url }}">{{ section.settings.bundle_button_label | escape }}</a>
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="pp-acc-wrap" data-pp-accordions>
+            {%- if what_is_it != blank -%}
+            <div class="pp-acc-item{% if section.settings.what_is_it_open %} is-open{% endif %}">
+              <button type="button" class="pp-acc-head" aria-expanded="{{ section.settings.what_is_it_open }}">{{ section.settings.what_is_it_title | escape }}<span class="pp-acc-chev">{% render 'pepper-icon', icon: 'chevron' %}</span></button>
+              <div class="pp-acc-more"{% if section.settings.what_is_it_open %} style="height:auto"{% endif %}>
+                <div class="pp-acc-body">
+                  <p class="pp-wii-desc">{{ what_is_it | escape }}</p>
+                  <div class="pp-tiles">
+                    {%- for block in section.blocks -%}
+                      {%- if block.type == 'feature_tile' -%}
+                      <div class="pp-tile" {{ block.shopify_attributes }}>{% if block.settings.icon != blank %}<img src="{{ block.settings.icon | image_url: width: 200 }}" alt="">{% endif %}<span>{{ block.settings.label | escape }}</span></div>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              </div>
+            </div>
+            {%- endif -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'accordion' -%}
+                {%- liquid
+                  if block.settings.source == 'description'
+                    assign acc_content = product.description
+                  else
+                    assign acc_content = block.settings.content
+                  endif
+                -%}
+                {%- if acc_content != blank -%}
+                <div class="pp-acc-item{% if block.settings.open %} is-open{% endif %}" {{ block.shopify_attributes }}>
+                  <button type="button" class="pp-acc-head" aria-expanded="{{ block.settings.open }}">{{ block.settings.title | escape }}<span class="pp-acc-chev">{% render 'pepper-icon', icon: 'chevron' %}</span></button>
+                  <div class="pp-acc-more"{% if block.settings.open %} style="height:auto"{% endif %}>
+                    <div class="pp-acc-body">{{ acc_content }}</div>
+                  </div>
+                </div>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {%- if section.settings.show_sticky_atc -%}
+    <div class="pp-sticky is-hidden" data-pp-sticky>
+      <div class="pp-sticky-inner">
+        <div class="pp-sticky-details">
+          <h2>{{ product.title | escape }}</h2>
+          <div class="pp-price" data-pp-price><span>{{ current_variant.price | money | replace: '$', '£' }}</span></div>
+        </div>
+        <div class="pp-sticky-controls">
+          <div class="pp-sticky-msg"><p>{{ section.settings.sticky_message | escape }}</p></div>
+          <a class="pp-btn" href="#pp-main" data-pp-sticky-atc><span>{{ section.settings.sticky_button_label | escape }}</span></a>
+        </div>
+      </div>
+    </div>
+    {%- endif -%}
+  </section>
+
+  {%- liquid
+    assign card_media = product.featured_media.preview_image | default: product.featured_image
+    assign card_image = card_media | image_url: width: 800
+  -%}
+  <script type="application/json" id="pp-data">
+    {
+      "handle": {{ product.handle | json }},
+      "title": {{ product.title | json }},
+      "variant": {{ current_variant.id | json }},
+      "optionNames": {{ product.options | json }},
+      "variants": [
+        {%- for v in product.variants -%}
+          {%- liquid
+            # index of the variant image in the gallery (media with a preview image, in order)
+            assign v_media = 'null'
+            if v.featured_media
+              assign m_index = 0
+              for media in product.media
+                if media.preview_image != blank
+                  if media.id == v.featured_media.id
+                    assign v_media = m_index
+                    break
+                  endif
+                  assign m_index = m_index | plus: 1
+                endif
+              endfor
+            endif
+          -%}
+        {"id": {{ v.id | json }}, "options": {{ v.options | json }}, "available": {{ v.available | json }}, "price": {{ v.price | json }}, "compareAt": {{ v.compare_at_price | default: 'null' }}, "media": {{ v_media }}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "card": {"handle": {{ product.handle | json }}, "title": {{ product.title | json }}, "url": {{ product.url | json }}, "image": {{ card_image | json }}, "price": {{ product.price_min | money | replace: '$', '£' | json }}},
+      "labels": {"addToCart": {{ section.settings.atc_label | json }}, "soldOut": {{ section.settings.sold_out_label | json }}, "inStock": {{ section.settings.in_stock_text | json }}, "outOfStock": {{ section.settings.out_of_stock_text | json }}}
+    }
+  </script>
+  <span hidden data-pp-check-icon>{% render 'pepper-icon', icon: 'check' %}</span>
+</div>
+
+{%- comment -%} product cards' quick buy drawers read this template from the product page {%- endcomment -%}
+{%- render 'quick-buy-template', product: product, section_id: section.id, size_chart_link: section.settings.find_size_link, size_chart_label: section.settings.find_size_label -%}
+
+{% schema %}
+{
+  "name": "Product page (Pepper)",
+  "class": "shopify-section--pepper-main-product",
+  "settings": [
+    {"type": "header", "content": "Title"},
+    {"type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true},
+    {"type": "text", "id": "breadcrumb_home_label", "label": "Breadcrumb home label", "default": "Home"},
+    {"type": "collection", "id": "breadcrumb_collection", "label": "Breadcrumb collection", "info": "Middle link (e.g. Shop All). The last link is the active style's collection."},
+    {"type": "text", "id": "breadcrumb_collection_label", "label": "Breadcrumb collection label", "default": "Shop All"},
+    {"type": "text", "id": "rating_fallback", "label": "Fallback rating", "default": "4.8", "info": "Used when the product has no Loox / reviews metafields"},
+    {"type": "text", "id": "rating_count_fallback", "label": "Fallback review count", "default": "173"},
+    {"type": "text", "id": "rating_link", "label": "Stars link", "default": "#pp-reviews"},
+    {"type": "checkbox", "id": "show_wishlist", "label": "Show wishlist heart on the gallery", "default": true},
+    {"type": "header", "content": "Options"},
+    {"type": "text", "id": "style_label", "label": "Style label", "default": "Style:", "info": "Add Style blocks to link the product lines"},
+    {"type": "checkbox", "id": "show_swatches", "label": "Show colour swatches", "default": true},
+    {"type": "text", "id": "size_summary_label", "label": "Size summary label", "default": "Size:", "info": "Row above the selectors showing the selected size (e.g. Size: 32A). Empty to hide."},
+    {"type": "text", "id": "swatch_label", "label": "Colour label", "default": "Color:"},
+    {"type": "textarea", "id": "swatch_colors", "label": "Colour option swatches", "default": "Black: #000000\nBuff: #d3b49d\nEcru: #f2eae2\nNude: #dcc5b7\nSand: #c9a98d\nEspresso: #4a3229\nFawn: #b08f78\nNavy: #1f2a44\nScarlet: #a3172c\nSienna Rose: #c47a6a\nMarbled Sky: #a9bfd6\nPowder Blue: #b9cde3\nLa Vie: #c9a2b4\nBallet: #f1d3d0\nHeather Grey: #b5b5b5\nWhite: #ffffff\nCherie: #9e2a4b\nPink: #f2b8c6", "info": "One 'Name: colour' per line, for a Color product option without Shopify swatches"},
+    {"type": "text", "id": "band_label", "label": "Band label (combined Size option)", "default": "Band Size:"},
+    {"type": "text", "id": "cup_label", "label": "Cup label (combined Size option)", "default": "Cup Size:"},
+    {"type": "text", "id": "swatch_group_prefix", "label": "Sibling group tag prefix", "default": "group", "info": "Products sharing the same tag (e.g. group1) are linked by the swatches"},
+    {"type": "collection", "id": "swatch_collection", "label": "Swatch source collection", "info": "Defaults to all products (order of the swatches)"},
+    {"type": "text", "id": "find_size_label", "label": "Size guide label", "default": "Find My Size"},
+    {"type": "url", "id": "find_size_link", "label": "Size guide link"},
+    {"type": "inline_richtext", "id": "fit_note", "label": "Fit note", "default": "Fits true to size. We recommend your usual bra size.", "info": "Overridden by the metafield custom.fit_note"},
+    {"type": "header", "content": "Add to cart"},
+    {"type": "text", "id": "returns_text", "label": "Returns line", "default": "Easy returns within 14 days."},
+    {"type": "url", "id": "returns_link", "label": "Returns link"},
+    {"type": "text", "id": "atc_label", "label": "Add to cart label", "default": "Add to cart"},
+    {"type": "text", "id": "sold_out_label", "label": "Sold out label", "default": "Sold out"},
+    {"type": "text", "id": "in_stock_text", "label": "In stock text", "default": "In stock, ready for shipping"},
+    {"type": "text", "id": "out_of_stock_text", "label": "Out of stock text", "default": "Sold out"},
+    {"type": "checkbox", "id": "show_sticky_atc", "label": "Show sticky add to cart", "default": true},
+    {"type": "text", "id": "sticky_message", "label": "Sticky bar message", "default": "FREE shipping on all orders above £80,-"},
+    {"type": "text", "id": "sticky_button_label", "label": "Sticky bar button", "default": "Add to cart"},
+    {"type": "header", "content": "Complete Your Collection"},
+    {"type": "text", "id": "ggw_title", "label": "Heading", "default": "Complete Your Collection"},
+    {"type": "paragraph", "content": "Order (like Pepper's Rebuy rules): metafield custom.product_upsells, Search & Discovery complementary products, the complementary collection for matching products, then the fallback list."},
+    {"type": "collection", "id": "ggw_complementary_collection", "label": "Complementary collection", "info": "E.g. Knickers / Thongs: shown first, matching colour first"},
+    {"type": "text", "id": "ggw_complementary_match", "label": "Use it when the title contains", "default": "Bra"},
+    {"type": "product_list", "id": "ggw_products", "label": "Fallback products", "limit": 12, "info": "The current product and sold out products are skipped"},
+    {"type": "checkbox", "id": "ggw_smart_order", "label": "Smart order", "default": true, "info": "Same colour in another style, then packs (Style blocks with a single product), then the other colours of this style, then the rest"},
+    {"type": "range", "id": "ggw_limit", "label": "Maximum products", "min": 1, "max": 8, "step": 1, "default": 4},
+    {"type": "text", "id": "ggw_button_label", "label": "Quick add label", "default": "Quick Add"},
+    {"type": "header", "content": "Bundle card"},
+    {"type": "checkbox", "id": "show_bundle", "label": "Show bundle card", "default": true},
+    {"type": "text", "id": "bundle_title", "label": "Title", "default": "Buy 1 Get 1 Free Bundle"},
+    {"type": "text", "id": "bundle_badge", "label": "Badge", "default": "Bundle & Save [percent]%", "info": "[percent] = saving of the bundle"},
+    {"type": "image_picker", "id": "bundle_image", "label": "Image"},
+    {"type": "url", "id": "bundle_link", "label": "Bundle builder link", "info": "Product using the template product.bundle"},
+    {"type": "product", "id": "bundle_reference_product", "label": "Price reference product", "info": "Bundle price = its price x paid items. Defaults to the current product"},
+    {"type": "range", "id": "bundle_quantity", "label": "Items in the bundle", "min": 2, "max": 6, "step": 1, "default": 2},
+    {"type": "range", "id": "bundle_free_quantity", "label": "Free items", "min": 0, "max": 5, "step": 1, "default": 1},
+    {"type": "text", "id": "bundle_button_label", "label": "Button label", "default": "Customize This Bundle"},
+    {"type": "header", "content": "What Is It?"},
+    {"type": "text", "id": "what_is_it_title", "label": "Heading", "default": "What Is It?"},
+    {"type": "textarea", "id": "what_is_it_text", "label": "Text", "info": "Overridden by the metafield custom.what_is_it. Tiles: Feature tile blocks"},
+    {"type": "checkbox", "id": "what_is_it_open", "label": "Open by default", "default": true}
+  ],
+  "blocks": [
+    {
+      "type": "style",
+      "name": "Style",
+      "limit": 6,
+      "settings": [
+        {"type": "text", "id": "label", "label": "Label", "default": "Lift Up Bra"},
+        {"type": "collection", "id": "collection", "label": "Product line collection", "info": "Links to the product of the same colour in this collection; also the breadcrumb"},
+        {"type": "product", "id": "product", "label": "Single product", "info": "Optional: link to this product instead (e.g. a pack)"}
+      ]
+    },
+    {
+      "type": "feature_tile",
+      "name": "Feature tile",
+      "limit": 8,
+      "settings": [
+        {"type": "image_picker", "id": "icon", "label": "Icon"},
+        {"type": "text", "id": "label", "label": "Label", "default": "Feature"}
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        {"type": "text", "id": "title", "label": "Title", "default": "Description"},
+        {"type": "select", "id": "source", "label": "Content", "options": [{"value": "description", "label": "Product description"}, {"value": "content", "label": "Text below"}], "default": "content"},
+        {"type": "richtext", "id": "content", "label": "Text"},
+        {"type": "checkbox", "id": "open", "label": "Open by default", "default": false}
+      ]
+    }
+  ]
+}
+{% endschema %}

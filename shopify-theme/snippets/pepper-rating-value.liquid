@@ -1,0 +1,13 @@
+{%- comment -%}
+  Prints a rating with 2 decimals ("4.6" -> "4.60").
+  - rating (required)
+{%- endcomment -%}
+{%- liquid
+  assign pp_r100 = rating | default: 0 | times: 100 | round
+  assign pp_whole = pp_r100 | divided_by: 100
+  assign pp_frac = pp_r100 | modulo: 100
+  if pp_frac < 10
+    assign pp_frac = '0' | append: pp_frac
+  endif
+  echo pp_whole | append: '.' | append: pp_frac
+-%}

@@ -1,0 +1,439 @@
+{%- liquid
+  assign full_width = section.settings.full_width
+  case section.settings.slide_height
+    when 'auto'
+      assign height_class = 'content-over-media--auto'
+    when 'small'
+      assign height_class = 'content-over-media--sm'
+    when 'medium'
+      assign height_class = 'content-over-media--md'
+    when 'large'
+      assign height_class = 'content-over-media--lg'
+    else
+      assign height_class = 'content-over-media--fill'
+  endcase
+  if full_width
+    assign image_sizes = '100vw'
+  else
+    assign image_sizes = 'min(1440px, 100vw)'
+  endif
+  assign controls_color = section.settings.controls_color
+-%}
+{%- render 'kopstorm-spacing', selector: ' .slideshow' -%}
+<style>
+  #shopify-section-{{ section.id }} {
+    --slideshow-background: {{ section.settings.background }};
+    --slideshow-controls-background: ;
+    --slideshow-controls-color: {{ controls_color.red }} {{ controls_color.green }} {{ controls_color.blue }};
+    {%- if full_width -%}margin-block-start: calc(-1 * var(--header-height) * var(--section-is-first));{%- endif -%}
+  }
+  {%- for block in section.blocks -%}
+    #block-{{ block.id }} {--slideshow-slide-background: {{ block.settings.background | default: section.settings.background }};
+      --slideshow-slide-controls-background: ;
+      --slideshow-slide-controls-color: {{ controls_color.red }} {{ controls_color.green }} {{ controls_color.blue }};
+    }
+  {%- endfor -%}
+</style>
+
+{%- if section.blocks.size > 0 -%}
+<x-slideshow class="slideshow {% unless full_width %}slideshow--boxed{% endunless %} " {% if full_width %}allow-transparent-header{% endif %}>
+  {%- unless full_width -%}<span class="slideshow__slide-background"></span>{%- endunless -%}
+  <slideshow-carousel id="slideshow-{{ section.id }}" class="slideshow__carousel" {% if section.settings.autoplay and section.blocks.size > 1 %}autoplay="{{ section.settings.cycle_speed }}"{% endif %} selector=".slideshow__slide" transition="{{ section.settings.transition_type }}"  role="region">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign text_color = block.settings.text_color
+        assign overlay = block.settings.overlay_color
+        assign overlay_opacity = block.settings.overlay_opacity | divided_by: 100.0
+        if forloop.first
+          assign loading = 'eager'
+          assign priority = 'high'
+        else
+          assign loading = 'lazy'
+          assign priority = 'low'
+        endif
+      -%}
+      <div id="block-{{ block.id }}" class="slideshow__slide {% if forloop.first %}is-selected{% endif %}" data-slide-type="image" role="group" {% unless forloop.first %}reveal-on-scroll="false"{% endunless %} {{ block.shopify_attributes }}><div class="content-over-media {{ height_class }} {% unless full_width %}rounded{% endunless %}" style="--content-over-media-content-max-width: {{ block.settings.content_max_width }}px; --content-over-media-overlay: {{ overlay.red | default: 0 }} {{ overlay.green | default: 0 }} {{ overlay.blue | default: 0 }} / {{ overlay_opacity }}">
+        {%- if block.settings.image != blank -%}
+          <picture>
+            {%- if block.settings.mobile_image != blank -%}<source
+                    media="(max-width: 699px)"
+                    srcset="{%- render 'image-srcset', image: block.settings.mobile_image, widths: '400,500,600,700,800,900,1000,1100,1200,1300' -%}"
+                    width="{{ block.settings.mobile_image.width }}"
+                    height="{{ block.settings.mobile_image.height }}"
+                  >{%- endif -%}
+            {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: loading, fetchpriority: priority, sizes: image_sizes, widths: '200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600,1700,1800,1900,2000', alt: block.settings.image.alt -}}
+          </picture>
+        {%- else -%}
+          {{- 'lifestyle-1' | placeholder_svg_tag: 'placeholder' -}}
+        {%- endif -%}
+        <div class="{{ block.settings.text_position }} {{ block.settings.text_alignment }} sm:{{ block.settings.text_position }} sm:{{ block.settings.text_alignment }}  text-custom"style="--text-color: {{ text_color.red }} {{ text_color.green }} {{ text_color.blue }};">
+            <div class="prose">
+              {%- if block.settings.subheading != blank -%}<p class="bold" data-sequence="subheading">{{ block.settings.subheading | escape }}</p>{%- endif -%}
+              {%- if block.settings.title != blank -%}<p class="{{ block.settings.heading_tag }}" data-sequence="heading">{{ block.settings.title | escape }}</p>{%- endif -%}
+              {%- if block.settings.content != blank -%}<p class="" data-sequence="subheading">{{ block.settings.content }}</p>{%- endif -%}
+              {%- if block.settings.button_1_text != blank or block.settings.button_2_text != blank -%}
+                <div class="button-group" data-sequence="button">
+                  {%- if block.settings.button_1_text != blank -%}
+                    {%- render 'button', href: block.settings.button_1_link, content: block.settings.button_1_text, size: 'xl', background: block.settings.button_1_background, text_color: block.settings.button_1_text_color -%}
+                  {%- endif -%}
+                  {%- if block.settings.button_2_text != blank -%}
+                    {%- render 'button', href: block.settings.button_2_link, content: block.settings.button_2_text, size: 'xl', background: block.settings.button_2_background, text_color: block.settings.button_2_text_color -%}
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div></div>
+    {%- endfor -%}
+  </slideshow-carousel>
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="slideshow__controls">
+      <page-dots class="page-dots page-dots--blurred" aria-controls="slideshow-{{ section.id }}">
+        {%- for block in section.blocks -%}
+          <button type="button" class="tap-area" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"><span class="sr-only">{{ 'general.accessibility.go_to_item' | t: index: forloop.index }}</span></button>
+        {%- endfor -%}
+      </page-dots>
+    </div>
+  {%- endif -%}
+</x-slideshow>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Slideshow",
+  "class": "shopify-section--slideshow",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "slide_height",
+      "label": "Height",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "fill",
+          "label": "Fit screen"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "transition_type",
+      "label": "Transition",
+      "options": [
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade_with_text",
+          "label": "Fade with text"
+        },
+        {
+          "value": "reveal",
+          "label": "Reveal"
+        }
+      ],
+      "default": "fade_with_text"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto rotate slides",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "cycle_speed",
+      "label": "Change slides every",
+      "min": 3,
+      "max": 20,
+      "step": 1,
+      "unit": "sec",
+      "default": 6
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#f2f2f2"
+    },
+    {
+      "type": "color",
+      "id": "controls_color",
+      "label": "Controls",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 75
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "2048 x 1024px recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image",
+          "info": "1300 x 1500px recommended"
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Slide background"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Subheading"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading size",
+          "options": [
+            {
+              "value": "h0",
+              "label": "H0"
+            },
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "content",
+          "label": "Text"
+        },
+        {
+          "type": "range",
+          "id": "content_max_width",
+          "label": "Text max width",
+          "min": 300,
+          "max": 1200,
+          "step": 20,
+          "unit": "px",
+          "default": 780
+        },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Text position",
+          "options": [
+            {
+              "value": "place-self-start",
+              "label": "Top left"
+            },
+            {
+              "value": "place-self-start-center",
+              "label": "Top center"
+            },
+            {
+              "value": "place-self-center-start",
+              "label": "Middle left"
+            },
+            {
+              "value": "place-self-center",
+              "label": "Middle center"
+            },
+            {
+              "value": "place-self-end-start",
+              "label": "Bottom left"
+            },
+            {
+              "value": "place-self-end-center",
+              "label": "Bottom center"
+            }
+          ],
+          "default": "place-self-center"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment",
+          "label": "Text alignment",
+          "options": [
+            {
+              "value": "text-start",
+              "label": "Left"
+            },
+            {
+              "value": "text-center",
+              "label": "Center"
+            },
+            {
+              "value": "text-end",
+              "label": "Right"
+            }
+          ],
+          "default": "text-center"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Overlay",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "Overlay opacity",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Buttons"
+        },
+        {
+          "type": "text",
+          "id": "button_1_text",
+          "label": "Button 1 text"
+        },
+        {
+          "type": "url",
+          "id": "button_1_link",
+          "label": "Button 1 link"
+        },
+        {
+          "type": "color",
+          "id": "button_1_background",
+          "label": "Button 1 background"
+        },
+        {
+          "type": "color",
+          "id": "button_1_text_color",
+          "label": "Button 1 text"
+        },
+        {
+          "type": "text",
+          "id": "button_2_text",
+          "label": "Button 2 text"
+        },
+        {
+          "type": "url",
+          "id": "button_2_link",
+          "label": "Button 2 link"
+        },
+        {
+          "type": "color",
+          "id": "button_2_background",
+          "label": "Button 2 background"
+        },
+        {
+          "type": "color",
+          "id": "button_2_text_color",
+          "label": "Button 2 text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slideshow",
+      "blocks": [
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

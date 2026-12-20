@@ -1,0 +1,12 @@
+{%- comment -%}
+  Impact floating label input.
+  - name, type (default text), id, label, value, autocomplete, required (bool), multiline (bool)
+{%- endcomment -%}
+<div class="form-control">
+  {%- if multiline -%}
+    <textarea id="{{ id }}" class="input is-floating" name="{{ name }}" rows="5" placeholder=" " {% if is_required %}required{% endif %}>{{ value }}</textarea>
+  {%- else -%}
+    <input id="{{ id }}" class="input is-floating" type="{{ type | default: 'text' }}" name="{{ name }}" placeholder=" " {% if value != blank %}value="{{ value | escape }}"{% endif %} {% if autocomplete != blank %}autocomplete="{{ autocomplete }}"{% endif %} {% if is_required %}required{% endif %}>
+  {%- endif -%}
+  <label for="{{ id }}" class="floating-label">{{ label }}</label>
+</div>

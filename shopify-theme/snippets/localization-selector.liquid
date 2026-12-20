@@ -1,0 +1,43 @@
+{%- comment -%}
+  Impact localization popover (language or country).
+  - type: 'locale' | 'country'
+  - position: suffix for the ids ('end' in the header, blank in drawer / footer)
+  - anchor_vertical: 'start' | 'end'
+  - show_flag (boolean, country only)
+  - show_country_name (boolean, country only)
+{%- endcomment -%}
+{%- liquid
+  assign form_id = 'localization-form-' | append: type | append: '-' | append: position | append: '-' | append: section.id
+  assign popover_id = 'popover-' | append: form_id
+-%}
+<div class="relative">
+      <button type="button" class="text-with-icon gap-2.5 group" aria-label="{% if type == 'country' %}{{ 'general.localization.country_label' | t | escape }}{% else %}{{ 'general.localization.language_label' | t | escape }}{% endif %}" aria-controls="{{ popover_id }}" aria-expanded="false">
+        {%- if type == 'country' -%}
+        <div class="h-stack gap-2">
+          {%- if show_flag -%}<span class="country-flags country-flags--{{ localization.country.iso_code }}"></span>{%- endif -%}
+          {%- if show_country_name -%}<span class="bold text-sm">{{ localization.country.name }} ({{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }})</span>{%- endif %}
+        </div>
+        {%- else -%}
+        <span class="bold text-sm">{{ localization.language.endonym_name | capitalize }}</span>
+        {%- endif -%}
+        {%- render 'icon', icon: 'chevron-bottom' -%}
+      </button>
+
+      <x-popover id="{{ popover_id }}" initial-focus="[aria-selected='true']" anchor-horizontal="end" anchor-vertical="{{ anchor_vertical | default: 'start' }}" class="popover">
+        <p class="h5" slot="title">{% if type == 'country' %}{{ 'general.localization.country' | t }}{% else %}{{ 'general.localization.language' | t }}{% endif %}</p>
+        {%- form 'localization', id: form_id, class: 'shopify-localization-form' -%}
+          <x-listbox class="popover-listbox popover-listbox--sm" role="listbox">
+          {%- if type == 'country' -%}
+            {%- for country in localization.available_countries -%}<button type="submit" class="popover-listbox__option" name="country_code" role="option" value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}aria-selected="true"{% endif %}>
+                <span class="country-flags country-flags--{{ country.iso_code }}"></span>
+                <span>{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</span>
+              </button>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for language in localization.available_languages -%}<button type="submit" class="popover-listbox__option" name="locale_code" role="option" value="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}aria-selected="true"{% endif %}>{{ language.endonym_name | capitalize }}</button>
+            {%- endfor -%}
+          {%- endif -%}
+          </x-listbox>
+        {%- endform -%}
+      </x-popover>
+    </div>

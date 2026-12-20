@@ -1,0 +1,131 @@
+{%- comment -%}Impact cart page (Kopstorm totals: compare-at "Discount" + struck original total).{%- endcomment -%}
+{%- liquid
+  assign compare_total = 0
+  for item in cart.items
+    assign unit_compare = item.original_price
+    if item.variant.compare_at_price > unit_compare
+      assign unit_compare = item.variant.compare_at_price
+    endif
+    assign line_compare = unit_compare | times: item.quantity
+    assign compare_total = compare_total | plus: line_compare
+  endfor
+  assign total_saving = compare_total | minus: cart.total_price
+-%}
+<div class="container">
+{%- if cart.item_count == 0 -%}
+  <div class="empty-state">
+      <div class="empty-state__icon-wrapper">{%- render 'icon', icon: 'cart' -%}<span class="count-bubble count-bubble--lg">0</span>
+      </div>
+      <div class="prose">
+        <p class="h4">{{ 'cart.general.empty' | t }}</p>
+        {%- capture continue_label -%}{{ 'cart.general.continue_shopping' | t }}{%- endcapture -%}
+        {%- render 'button', href: section.settings.empty_button_link, content: continue_label, size: 'xl' -%}
+      </div>
+    </div>
+{%- else -%}
+  <div class="page-spacer">
+    <div class="cart">
+      <div class="v-stack gap-8">
+        <div class="h-stack gap-4 justify-center align-center">
+          <h1 class="h2">{{ 'cart.general.title' | t }}</h1>
+          <cart-count class="count-bubble count-bubble--lg">{{ cart.item_count }}</cart-count>
+        </div>
+        {%- if section.settings.show_shipping_bar and section.settings.free_shipping_threshold > 0 -%}
+          {%- assign threshold_cents = section.settings.free_shipping_threshold | times: 100 | round -%}
+          {%- render 'free-shipping-bar', threshold: threshold_cents -%}
+        {%- endif -%}
+      </div>
+      <div class="cart__wrapper">
+        <div class="cart__line-items">
+          <div class="cart-order">
+            {%- for line_item in cart.items -%}
+              {%- render 'line-item', line_item: line_item, context: 'page' -%}
+            {%- endfor -%}
+          </div>
+        </div>
+        <safe-sticky class="cart__recap">
+          <form action="{{ routes.cart_url }}" method="POST" class="cart-form rounded">
+            <div class="v-stack gap-4">
+              {%- if section.settings.show_order_note -%}
+                <div class="v-stack gap-2">
+                  <label for="cart-note" class="bold">{{ 'cart.general.order_note' | t }}</label>
+                  <textarea id="cart-note" name="note" class="input" rows="3" is="cart-note">{{ cart.note }}</textarea>
+                </div>
+              {%- endif -%}
+              <div class="v-stack gap-1">
+                {%- for discount_application in cart.cart_level_discount_applications -%}
+                  <div class="subtotalrow h-stack gap-4 justify-between bigger-font text-success">
+                    <span>{{ discount_application.title }}</span><span>-{{ discount_application.total_allocated_amount | money | replace: '$', '£' }}</span>
+                  </div>
+                {%- endfor -%}
+                {%- if total_saving > 0 -%}
+                  <div class="subtotalrow h-stack gap-4 justify-between bigger-font">
+                    <span class="">{{ 'cart.general.discount' | t }}</span>
+                    <span class="">{{ total_saving | money | replace: '$', '£' }}</span>
+                  </div>
+                {%- endif -%}
+                <div class="totalcart h-stack gap-4 justify-between bigger-font">
+                  <b class="">{{ 'cart.general.total' | t }}</b>
+                  <div class="pricewrap">
+                    {%- if total_saving > 0 -%}<span class="compared">{{ compare_total | money | replace: '$', '£' }}</span>{%- endif %}
+                    <b class="">{{ cart.total_price | money | replace: '$', '£' }}</b>
+                  </div>
+                </div>
+              </div>
+              <p class="text-sm text-subdued">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
+              <div class="buy-buttons buy-buttons--compact">
+                {%- capture checkout_text -%}{{ 'cart.general.checkout' | t }}{%- endcapture -%}
+                {%- render 'button', type: 'submit', content: checkout_text, size: 'xl', name: 'checkout', stretch: true -%}
+                {%- if additional_checkout_buttons and section.settings.show_accelerated_checkout -%}<div class="additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+              </div>
+              <div class="payment-icons">
+                {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'payment-icon' }}{%- endfor -%}
+              </div>
+            </div>
+          </form>
+        </safe-sticky>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart page",
+  "class": "shopify-section--main-cart",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "url",
+      "id": "empty_button_link",
+      "label": "Empty cart button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping_bar",
+      "label": "Show free shipping bar",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "free_shipping_threshold",
+      "label": "Free shipping threshold",
+      "default": 79.9
+    },
+    {
+      "type": "checkbox",
+      "id": "show_order_note",
+      "label": "Show order note",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_accelerated_checkout",
+      "label": "Show accelerated checkout buttons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

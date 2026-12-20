@@ -1,0 +1,416 @@
+{
+  "sections": {
+    "slideshow_FMrHge": {
+      "type": "slideshow",
+      "blocks": {
+        "image_TiDnhR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design.jpg",
+            "title": "The Cherry Size & Fit Guide",
+            "heading_tag": "h2",
+            "content": "Online shopping can be tricky—especially when it comes to bras. That’s why we created this quick guide to help you find your perfect Cherry fit. It only takes a few seconds and might save you a return later.",
+            "text_color": "#000000",
+            "text_position": "place-self-center",
+            "text_alignment": "text-center"
+          }
+        }
+      },
+      "block_order": [
+        "image_TiDnhR"
+      ],
+      "settings": {
+        "padding_top": 25,
+        "padding_bottom": 25,
+        "padding_top_mobile": 25,
+        "padding_bottom_mobile": 25,
+        "full_width": false,
+        "slide_height": "small",
+        "transition_type": "fade_with_text",
+        "background": "#f2f2f2",
+        "controls_color": "#000000"
+      }
+    },
+    "kopstorm_nav_yXHYh6": {
+      "type": "kopstorm_nav",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "label": "The Cherry Fit",
+            "link": "#compare"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "label": "How to Measure",
+            "link": "#measure"
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "label": "Size Calculator",
+            "link": "#calculator"
+          }
+        },
+        "tab_4": {
+          "type": "tab",
+          "settings": {
+            "label": "Size Charts",
+            "link": "#size"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3",
+        "tab_4"
+      ],
+      "settings": {
+        "padding_top": 10,
+        "padding_bottom": 10,
+        "padding_top_mobile": 10,
+        "padding_bottom_mobile": 10
+      }
+    },
+    "kopstorm_usp_before_after_mxMAVc": {
+      "type": "kopstorm_usp_before_after",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/Detail_5.jpg",
+            "text": "Shallower cups, designed to hug your chest for a perfect fit."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/Detail_2.jpg",
+            "text": "Our signature mesh lifts from the bottom up, creating a naturally flattering fit."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/Detail_3.jpg",
+            "text": "Underwires with an optimized curve for all-day comfort—or no wires at all."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "image": "shopify://shop_images/Detail_1.jpg",
+            "text": "A sleek band to keep your bra in place—no more riding up."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ],
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "padding_top_mobile": 30,
+        "padding_bottom_mobile": 30,
+        "title": "Bras, The Cherry Way",
+        "subtitle": "Your old bras don’t fit because they weren’t designed for you. Cherry bras are.",
+        "before_image": "shopify://shop_images/2.jpg",
+        "after_image": "shopify://shop_images/1.jpg",
+        "label_background": "#ff0000"
+      }
+    },
+    "kopstorm_fit_overlay_NLWzTi": {
+      "type": "kopstorm_fit_overlay",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Lift_Up_Bra_75_A_Nude_11.jpg",
+            "instructions": "Wrap the measuring tape around your ribcage, just below your bust. Ensure it’s straight across your back and parallel to the floor.\nExhale fully, then take your measurement.\nEnter your measurement below where it says “Underbust Size.”"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Lift_Up_Bra_75_A_Nude_12.jpg",
+            "instructions": "Now, measure around the fullest part of your bust. Just like in step one, keep the tape parallel to the floor and straight across your back.\nEnsure the tape is snug but not too tight—it should rest comfortably against your skin.\nEnter this measurement below your ribcage measurement, where it says “Bust Size.” Then, click “Get My Size.”"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2"
+      ],
+      "settings": {
+        "padding_top": 25,
+        "padding_bottom": 25,
+        "padding_top_mobile": 25,
+        "padding_bottom_mobile": 0,
+        "title": "How Do I Measure?",
+        "intro": "Before you start, put on a lightly lined bra — no push-ups or compression sports bras — and grab a soft measuring tape.",
+        "alternative": "If you don't have a measuring tape, it's no big deal. A string and a ruler work too.",
+        "number_background": "#c7f54c"
+      }
+    },
+    "kopstorm_calculator_cGJGde": {
+      "type": "kopstorm_calculator",
+      "settings": {
+        "padding_top": 75,
+        "padding_bottom": 75,
+        "padding_top_mobile": 35,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "kopstorm_fit_tab_QaTmBy": {
+      "type": "kopstorm_fit_tab",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label_cm": "58-62cm",
+            "label_in": "25-26\"",
+            "cells": "30AA,-,-,-,-,-,-,-"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label_cm": "63-67cm",
+            "label_in": "27-28\"",
+            "cells": "30A,30B,-,-,-,-,-,-"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label_cm": "68-72cm",
+            "label_in": "29-30\"",
+            "cells": "32AA,32A,32B,-,-,-,-,-"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label_cm": "73-77cm",
+            "label_in": "31-32\"",
+            "cells": "-,34AA,34A,34B,-,-,-,-"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label_cm": "78-82cm",
+            "label_in": "33-34\"",
+            "cells": "-,-,36AA,36A,36B,-,-,-"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label_cm": "83-87cm",
+            "label_in": "35-36\"",
+            "cells": "-,-,-,38AA,38A,38B,-,-"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "label_cm": "88-92cm",
+            "label_in": "37-38\"",
+            "cells": "-,-,-,-,40AA,40A,40B,-"
+          }
+        },
+        "row_8": {
+          "type": "row",
+          "settings": {
+            "label_cm": "93-97cm",
+            "label_in": "39-40\"",
+            "cells": "-,-,-,-,-,42AA,42A,42B"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7",
+        "row_8"
+      ],
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 50,
+        "title": "Bras",
+        "bust_label": "Bust",
+        "underbust_label": "Underbust",
+        "headers_cm": "76-80cm,81-84cm,84-87cm,87-90cm,90-96cm,96-101cm,101-104cm,104-108cm",
+        "headers_in": "30-32\",32-33\",33-34\",34-35.5\",35.5-37.5\",37.5-40\",40-41\",41-42.5\""
+      }
+    },
+    "kopstorm_fit_tab_v2_mAVDRh": {
+      "type": "kopstorm_fit_tab_v2",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "cells": "30A,XXS,30A,65A,8A,80A,0A,65B"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "cells": "30B,XXS,30B,65B,8B,80B,0B,65C"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "cells": "32AA,XS,32AA,70AA,10AA,85AA,1AA,70A"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "cells": "32A,XS,32A,70A,10A,85A,1A,70B"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "cells": "32B,XS,32B,70B,10B,85B,1B,70C"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "cells": "34AA,S,34AA,75AA,12AA,90AA,2AA,75A"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "cells": "34A,S,34A,75A,12A,90A,2A,75B"
+          }
+        },
+        "row_8": {
+          "type": "row",
+          "settings": {
+            "cells": "34B,S,34B,75B,12B,90B,2B,75C"
+          }
+        },
+        "row_9": {
+          "type": "row",
+          "settings": {
+            "cells": "36AA,M,36AA,80AA,14AA,95AA,3AA,80A"
+          }
+        },
+        "row_10": {
+          "type": "row",
+          "settings": {
+            "cells": "36A,M,36A,80A,14A,95A,3A,80B"
+          }
+        },
+        "row_11": {
+          "type": "row",
+          "settings": {
+            "cells": "36B,M,36B,80B,14B,95B,3B,80C"
+          }
+        },
+        "row_12": {
+          "type": "row",
+          "settings": {
+            "cells": "38AA,L,38AA,85AA,16AA,100AA,4AA,85A"
+          }
+        },
+        "row_13": {
+          "type": "row",
+          "settings": {
+            "cells": "38A,L,38A,85A,16A,100A,4A,85B"
+          }
+        },
+        "row_14": {
+          "type": "row",
+          "settings": {
+            "cells": "38B,L,38B,85B,16B,100B,4B,85C"
+          }
+        },
+        "row_15": {
+          "type": "row",
+          "settings": {
+            "cells": "40AA,XL,40AA,90AA,18AA,105AA,5AA,90A"
+          }
+        },
+        "row_16": {
+          "type": "row",
+          "settings": {
+            "cells": "40A,XL,40A,90A,18A,105A,5A,90B"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7",
+        "row_8",
+        "row_9",
+        "row_10",
+        "row_11",
+        "row_12",
+        "row_13",
+        "row_14",
+        "row_15",
+        "row_16"
+      ],
+      "settings": {
+        "padding_top": 75,
+        "padding_bottom": 75,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 50,
+        "title": "International",
+        "description": "Find your equivalent bra size across different regions",
+        "headers": "US,Alpha,UK,EU,AUS,FR,ITLY,JP"
+      }
+    },
+    "featured_collection_w4wp43": {
+      "type": "featured-collection",
+      "settings": {
+        "padding_top": 25,
+        "padding_bottom": 75,
+        "padding_top_mobile": 25,
+        "padding_bottom_mobile": 50,
+        "collection": "cherry-bestsellers",
+        "products_count": 4,
+        "title": "Shop bestsellers",
+        "heading_tag": "h2",
+        "products_per_row_desktop": 4,
+        "products_per_row_mobile": "2",
+        "text_alignment": "center"
+      }
+    }
+  },
+  "order": [
+    "slideshow_FMrHge",
+    "kopstorm_nav_yXHYh6",
+    "kopstorm_usp_before_after_mxMAVc",
+    "kopstorm_fit_overlay_NLWzTi",
+    "kopstorm_calculator_cGJGde",
+    "kopstorm_fit_tab_QaTmBy",
+    "kopstorm_fit_tab_v2_mAVDRh",
+    "featured_collection_w4wp43"
+  ]
+}

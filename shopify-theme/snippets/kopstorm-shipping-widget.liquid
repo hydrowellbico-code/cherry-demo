@@ -1,0 +1,178 @@
+{%- comment -%}
+  Kopstorm "Fast shipping to <country>" widget (flag via ipinfo.io + flagcdn.com). Uses block settings.
+{%- endcomment -%}
+<div id="shipping-widget-{{ section.id }}" class="cherry-shipping-widget invisible" data-country-shipping-widget style="display: none;">
+    <div class="country-flag-placeholder"></div>
+    <span class="shipping-text">{{ block.settings.placeholder_text | escape }}</span>
+    <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+  </div>
+<style>
+
+
+.cherry-shipping-widget {
+
+  background-color: {{ block.settings.background }};
+  border: {{ block.settings.border_width }}px solid {{ block.settings.border_color }};
+  border-radius: 8px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top:-15px;
+  opacity: 1;
+  max-height: 100px;
+  transition: opacity 0.4s ease, max-height 0.4s ease, margin 0.4s ease, padding 0.4s ease, border 0.4s ease;
+}
+
+.cherry-shipping-widget.invisible {
+  opacity: 0;
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.cherry-shipping-widget:hover {
+  background-color: #FFFFFF;
+}
+
+.country-flag-placeholder {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #e8e0dd;
+}
+
+.cherry-shipping-widget .country-flag {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.cherry-shipping-widget .shipping-text {
+  font-size: 14px;
+  color: #333333;
+  text-align: center;
+}
+
+.cherry-shipping-widget .shipping-text strong {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.cherry-shipping-widget .heart-icon {
+  width: auto;
+  height: 18px;
+  color: {{ block.settings.icon_color }};
+}
+</style>
+   <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Define supported countries
+      const supportedCountries = {
+        'be': 'Belgium',
+        'nl': 'Netherlands',
+        'de': 'Germany',
+        'fr': 'France',
+        'gb': 'United Kingdom',
+        'us': 'United States',
+        'es': 'Spain',
+        'it': 'Italy',
+        'pt': 'Portugal'
+      };
+      
+      // Get widget element
+      const widget = document.getElementById('shipping-widget-{{ section.id }}');
+      if (!widget) return;
+      
+      // Make the widget visible but still invisible (needed for smooth transitions)
+      widget.style.display = 'flex';
+      
+      // Function to get user's country using IP geolocation
+      async function getUserCountry() {
+        try {
+          // Using ipinfo.io as a free geolocation service
+          const ipinfoToken = {{ block.settings.ipinfo_token | json }};
+          const endpoint = ipinfoToken ? `https://ipinfo.io/json?token=${ipinfoToken}` : 'https://ipinfo.io/json';
+          const response = await fetch(endpoint);
+          const data = await response.json();
+          
+          // Get the country code (lowercase for flag API)
+          const countryCode = (data.country || 'nl').toLowerCase();
+          
+          // Check if country is supported, otherwise default to Netherlands
+          if (supportedCountries[countryCode]) {
+            return {
+              code: countryCode,
+              name: supportedCountries[countryCode]
+            };
+          } else {
+            // Fallback to browser language detection if country not supported
+            return getBrowserCountry();
+          }
+        } catch (error) {
+          console.error('Error detecting country:', error);
+          // Fallback to browser language if IP detection fails
+          return getBrowserCountry();
+        }
+      }
+      
+      // Fallback function to get country from browser language
+      function getBrowserCountry() {
+        const browserLanguage = navigator.language || navigator.userLanguage || '';
+        let countryCode = 'nl'; // Default fallback to Netherlands
+        
+        if (browserLanguage.includes('-')) {
+          const detectedCode = browserLanguage.split('-')[1].toLowerCase();
+          if (supportedCountries[detectedCode]) {
+            countryCode = detectedCode;
+          }
+        }
+        
+        return {
+          code: countryCode,
+          name: supportedCountries[countryCode]
+        };
+      }
+      
+      // Update the shipping widget based on detected country
+      async function updateShippingWidget() {
+        // Get user's country
+        const userCountry = await getUserCountry();
+        
+        const flagPlaceholder = widget.querySelector('.country-flag-placeholder');
+        const textElement = widget.querySelector('.shipping-text');
+        
+        if (flagPlaceholder && textElement) {
+          // Create flag image element once we know the country
+          const flagImg = document.createElement('img');
+          flagImg.src = `https://flagcdn.com/w80/${userCountry.code}.png`;
+          flagImg.alt = `${userCountry.name} flag`;
+          flagImg.className = 'country-flag';
+          
+          // Replace placeholder with actual flag
+          flagPlaceholder.parentNode.replaceChild(flagImg, flagPlaceholder);
+          
+          // Use the shipping text from settings and replace the country placeholder
+          const shippingText = {{ block.settings.shipping_text | json }};
+          textElement.innerHTML = shippingText.replace(/\{country\}/g, `<strong>${userCountry.name}</strong>`);
+          
+          // Remove the invisible class to trigger the CSS transition
+          setTimeout(() => {
+            widget.classList.remove('invisible');
+          }, 100);
+        }
+      }
+      
+      // Initialize the widget
+      updateShippingWidget();
+    });
+  </script>

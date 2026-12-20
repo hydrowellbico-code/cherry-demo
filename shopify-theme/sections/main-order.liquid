@@ -1,0 +1,58 @@
+{%- comment -%}Classic customer accounts: order detail.{%- endcomment -%}
+<div class="container">
+  <div class="page-spacer">
+    <div class="v-stack gap-10">
+      <div class="v-stack gap-2">
+        <a href="{{ routes.account_url }}" class="link text-subdued">{{ 'customer.order.back' | t }}</a>
+        <h1 class="h2">{{ 'customer.order.title' | t: name: order.name }}</h1>
+        <p class="text-subdued">{{ order.created_at | time_tag: format: 'date_at_time' }}</p>
+        {%- if order.cancelled -%}<p class="text-error">{{ 'customer.order.cancelled' | t: date: order.cancelled_at }} ({{ order.cancel_reason_label }})</p>{%- endif -%}
+      </div>
+      <div class="table-wrapper">
+        <table class="order-table">
+          <thead><tr><th>{{ 'customer.order.product' | t }}</th><th>{{ 'customer.order.quantity' | t }}</th><th class="text-end">{{ 'customer.order.total' | t }}</th></tr></thead>
+          <tbody>
+            {%- for line_item in order.line_items -%}
+              <tr>
+                <td><div class="h-stack gap-4 align-center">
+                  {%- if line_item.image -%}{{ line_item.image | image_url: width: 160 | image_tag: loading: 'lazy', class: 'rounded-xs', style: 'max-width: 80px' }}{%- endif -%}
+                  <div class="v-stack"><a href="{{ line_item.url }}" class="bold link-faded">{{ line_item.product.title | default: line_item.title }}</a>
+                    {%- unless line_item.product.has_only_default_variant -%}<span class="text-sm text-subdued">{{ line_item.variant.title }}</span>{%- endunless -%}
+                    {%- if line_item.fulfillment -%}<span class="text-sm text-subdued">{{ 'customer.order.fulfilled_at' | t: date: line_item.fulfillment.created_at }}{% if line_item.fulfillment.tracking_url %} &mdash; <a href="{{ line_item.fulfillment.tracking_url }}" class="link">{{ line_item.fulfillment.tracking_company }} {{ line_item.fulfillment.tracking_number }}</a>{% endif %}</span>{%- endif -%}
+                  </div></div></td>
+                <td>{{ line_item.quantity }}</td>
+                <td class="text-end">{{ line_item.final_line_price | money | replace: '$', '£' }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2">{{ 'customer.order.subtotal' | t }}</td><td class="text-end">{{ order.line_items_subtotal_price | money | replace: '$', '£' }}</td></tr>
+            {%- for discount_application in order.cart_level_discount_applications -%}
+              <tr><td colspan="2">{{ discount_application.title }}</td><td class="text-end">-{{ discount_application.total_allocated_amount | money | replace: '$', '£' }}</td></tr>
+            {%- endfor -%}
+            {%- for shipping_method in order.shipping_methods -%}
+              <tr><td colspan="2">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title }})</td><td class="text-end">{{ shipping_method.price | money | replace: '$', '£' }}</td></tr>
+            {%- endfor -%}
+            {%- for tax_line in order.tax_lines -%}
+              <tr><td colspan="2">{{ tax_line.title }} ({{ tax_line.rate_percentage }}%)</td><td class="text-end">{{ tax_line.price | money | replace: '$', '£' }}</td></tr>
+            {%- endfor -%}
+            <tr><td colspan="2" class="bold">{{ 'customer.order.total' | t }}</td><td class="text-end bold">{{ order.total_price | money_with_currency | replace: '$', '£' | replace: 'USD', 'GBP' }}</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="h-stack gap-10 wrap">
+        <div class="v-stack gap-2"><p class="bold">{{ 'customer.order.billing_address' | t }}</p><p class="text-subdued">{{ order.billing_address | format_address }}</p><p class="text-sm">{{ order.financial_status_label }}</p></div>
+        {%- if order.shipping_address -%}<div class="v-stack gap-2"><p class="bold">{{ 'customer.order.shipping_address' | t }}</p><p class="text-subdued">{{ order.shipping_address | format_address }}</p><p class="text-sm">{{ order.fulfillment_status_label }}</p></div>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer order",
+  "class": "shopify-section--main-order",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

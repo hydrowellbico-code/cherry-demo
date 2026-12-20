@@ -1,0 +1,75 @@
+{%- comment -%}
+  Impact "button" snippet with the Kopstorm additions (live cart total in ".onlyatcdrawer", product price in ".onlyatc").
+
+  Parameters:
+  - content (string, required): button label (HTML allowed)
+  - href (string): renders an <a> instead of a <button>
+  - type (string): button type (default "button")
+  - size (string): sm | lg | xl
+  - style (string): extra inline style
+  - secondary (boolean), subdued (boolean), stretch (boolean)
+  - background (color) / text_color (color): custom colors
+  - class (string): extra classes
+  - is (string): custom element ("custom-button" by default for <button>)
+  - form (string): form id
+  - name (string): name attribute
+  - aria_controls (string), aria_expanded (boolean)
+  - disabled (boolean)
+  - show_price (money string): Kopstorm product price shown on ATC buttons (".onlyatc")
+  - external (boolean): opens link in a new tab
+{%- endcomment -%}
+{%- liquid
+  assign classes = 'button'
+  if size != blank
+    assign classes = classes | append: ' button--' | append: size
+  endif
+  if secondary
+    assign classes = classes | append: ' button--secondary'
+  endif
+  if subdued
+    assign classes = classes | append: ' button--subdued'
+  endif
+  if stretch
+    assign classes = classes | append: ' w-full'
+  endif
+  if class != blank
+    assign classes = classes | append: ' ' | append: class
+  endif
+
+  if background != blank and background.alpha != 0.0
+    capture custom_style
+      echo '--button-background: ' | append: background.red | append: ' ' | append: background.green | append: ' ' | append: background.blue | append: ' / var(--button-background-opacity, 1);'
+      echo '--button-outline-color: ' | append: background.red | append: ' ' | append: background.green | append: ' ' | append: background.blue | append: ';'
+      if text_color != blank
+        echo '--button-text-color: ' | append: text_color.red | append: ' ' | append: text_color.green | append: ' ' | append: text_color.blue | append: ';'
+      endif
+    endcapture
+  endif
+-%}
+{%- if href != blank -%}
+<a class="{{ classes }}"
+  {% if style != blank or custom_style != blank %}style="{{ custom_style }}{{ style }}"{% endif %}
+  href="{{ href }}"
+  {% if external %}target="_blank" rel="noopener"{% endif %}
+  {% if aria_controls != blank %}aria-controls="{{ aria_controls }}"{% endif %}
+ >{{ content }}</a>
+{%- else -%}
+<button type="{{ type | default: 'button' }}" class="{{ classes }}"
+  {% if style != blank or custom_style != blank %}style="{{ custom_style }}{{ style }}"{% endif %}
+  {% if form != blank %}form="{{ form }}"{% endif %}
+  {% if name != blank %}name="{{ name }}"{% endif %}
+  {% if aria_controls != blank %}aria-controls="{{ aria_controls }}" aria-expanded="{{ aria_expanded | default: false }}"{% endif %}
+  {% if disabled %}disabled{% endif %}
+  is="{{ is | default: 'custom-button' }}"
+ >{{ content }}<div class="onlyatcdrawer">
+    <span class="buttonprice">-</span>
+               <b class="">{{ cart.total_price | money | replace: '$', '£' }}</b>
+      </div>
+  {%- if show_price != blank %}
+      <div class="onlyatc">
+    <span class="buttonprice">-</span>
+    {{ show_price }}
+      </div>
+  {%- endif %}
+  </button>
+{%- endif -%}

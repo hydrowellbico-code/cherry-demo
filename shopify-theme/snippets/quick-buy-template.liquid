@@ -1,0 +1,22 @@
+{%- comment -%}
+  Impact's quick buy template: the product cards' <quick-buy-drawer> fetch /products/<handle> and read
+  <template id="quick-buy-content"> from it. Rendered by main-product and by the Pepper product page.
+  Params: product, section_id, size_chart_link, size_chart_label
+{%- endcomment -%}
+{%- liquid
+  assign selected_variant = product.selected_or_first_available_variant
+  assign quick_buy_form_id = 'quick-buy-form-' | append: product.id | append: '-' | append: section_id
+-%}
+<template id="quick-buy-content"><product-rerender id="quick-buy-modal-content" observe-form="{{ quick_buy_form_id }}">
+    <div class="quick-buy-drawer__variant text-start h-stack gap-6" slot="header"><variant-media widths="80,160" form="{{ quick_buy_form_id }}">
+      {%- assign quick_media = selected_variant.featured_media | default: product.featured_media -%}
+      {%- if quick_media -%}{{ quick_media | image_url: width: quick_media.width | image_tag: loading: 'lazy', sizes: '80px', widths: '80,160', class: 'quick-buy-drawer__media rounded-xs' }}{%- endif -%}
+    </variant-media><div class="v-stack gap-0.5">
+        <a href="{{ product.url }}" class="bold justify-self-start">{{ product.title }}</a>{%- render 'price-list', product: product, variant: selected_variant -%}</div>
+    </div>
+    <div class="quick-buy-drawer__info">
+      {%- render 'variant-picker', product: product, form_id: quick_buy_form_id, size_chart_link: size_chart_link, size_chart_label: size_chart_label -%}
+      {%- render 'buy-buttons', product: product, form_id: quick_buy_form_id, size: 'lg' -%}
+    </div>
+  </product-rerender>
+</template>

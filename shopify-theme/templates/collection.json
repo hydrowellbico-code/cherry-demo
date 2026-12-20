@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "image_with_text_overlay_qXitMF": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "image": "shopify://shop_images/Black_Elegant_New_Collection_Fashion_Brand_Website_Homepage_Banner_2048_x_1024_px_59c47705-1661-4b64-8f37-974a890d850d.png",
+        "mobile_image": "shopify://shop_images/Black_Elegant_New_Collection_Fashion_Brand_Website_Homepage_Banner_2048_x_1024_px_1300_x_1500_px_3c748280-acdb-4e38-919f-bb74ace726e9.jpg",
+        "full_width": true,
+        "image_height": "auto",
+        "heading_tag": "h1",
+        "text_position": "place-self-center",
+        "text_alignment": "text-center",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
+    },
+    "scrolling_text_pFxzKn": {
+      "type": "scrolling-text",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "text": "No more cup gaps, ever"
+          }
+        }
+      },
+      "block_order": [
+        "item_1"
+      ],
+      "settings": {
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "scrolling_mode": "auto",
+        "scrolling_speed": 20,
+        "direction": "left",
+        "font_size_mobile": 18,
+        "font_size_desktop": 24,
+        "background": "#fdebd0"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "products_per_page": 24,
+        "show_filters": true,
+        "show_sort_by": true
+      }
+    }
+  },
+  "order": [
+    "image_with_text_overlay_qXitMF",
+    "scrolling_text_pFxzKn",
+    "main"
+  ]
+}

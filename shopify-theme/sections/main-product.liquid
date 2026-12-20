@@ -1,0 +1,809 @@
+{%- comment -%}
+  Impact 6.5 main product section with the Kopstorm blocks of wearcherry.com:
+  badges, Loox-style rating link, USP icons, sibling color swatches, stock status, shipping widget,
+  payment icons, USP icon grid, accordions, sticky quick add and quick buy template.
+{%- endcomment -%}
+{%- liquid
+  assign selected_variant = product.selected_or_first_available_variant
+  assign form_id = 'product-form-' | append: product.id | append: '-' | append: section.id
+  assign quick_buy_form_id = 'quick-buy-form-' | append: product.id | append: '-' | append: section.id
+  assign size_chart_block = section.blocks | where: 'type', 'variant_picker' | first
+  assign gallery_media_size = section.settings.desktop_media_width
+  assign info_size = 100 | minus: gallery_media_size
+  assign media_fr = gallery_media_size | divided_by: 50.0
+  assign info_fr = info_size | divided_by: 50.0
+-%}
+{%- render 'section-background-hash', background: blank -%}
+<style>
+  #shopify-section-{{ section.id }} {
+    --product-grid: auto / minmax(0, 1fr);
+    --product-gallery-media-list-grid: auto / auto-flow 100%;
+    --product-gallery-media-list-gap: var(--spacing-0-5);
+  }
+  @media screen and (max-width: 999px) {
+    #shopify-section-{{ section.id }} {
+      --section-spacing-block-start: 0px;
+    }
+  }
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} {--product-grid: auto / minmax(0, {{ media_fr }}fr) minmax(0, {{ info_fr }}fr);
+      --product-gallery-media-list-grid: auto / auto-flow 100%;
+      --product-gallery-media-list-gap: calc(var(--grid-gutter) / 2);
+    }}
+  @media screen and (min-width: 1400px) {
+    #shopify-section-{{ section.id }} {
+      --product-gallery-media-list-gap: var(--grid-gutter);
+    }
+  }
+</style><div class="section section--tight  section-blends section-full">
+  <product-rerender id="product-info-{{ product.id }}-{{ section.id }}" observe-form="{{ form_id }}" allow-partial-rerender>
+    <div class="product">
+      {%- render 'product-gallery', product: product, form_id: form_id -%}
+      <safe-sticky class="product-info">
+      {%- assign in_accordion_group = false -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign is_accordion = false
+          if block.type == 'description' or block.type == 'collapsible_text'
+            assign is_accordion = true
+          endif
+          if is_accordion and in_accordion_group == false
+            echo '<div class="product-info__block-group accordion-group" data-group-type="accordion-group">'
+            assign in_accordion_group = true
+          elsif is_accordion == false and in_accordion_group
+            echo '</div>'
+            assign in_accordion_group = false
+          endif
+          assign block_type_attr = block.type | replace: '_', '-'
+          if block.type == 'productbadges' or block.type == 'stock' or block.type == 'swatches'
+            assign block_type_attr = block.type
+          endif
+        -%}
+        {%- if block.type == '@app' -%}
+          <div class="product-info__block-item" data-block-id="{{ block.id }}" data-block-type="@app" {{ block.shopify_attributes }}>{%- render block -%}</div>
+          {%- continue -%}
+        {%- endif -%}
+        <div class="product-info__block-item" data-block-id="{{ block.id }}" data-block-type="{{ block_type_attr }}" {{ block.shopify_attributes }}>
+        {%- case block.type -%}
+          {%- when 'productbadges' %}
+{% render 'kopstorm-badges', product: product, context: 'product' -%}
+
+          {%- when 'liquid' -%}
+            <div class="product-info__liquid">
+              {{ block.settings.liquid }}
+            </div>
+
+          {%- when 'rating' -%}
+            <div class="product-info__liquid">
+              <a href="{{ block.settings.link | default: '#looxReviews' }}" class="rating-kopstorm">
+  <div class="rating-stars">
+    {%- for i in (1..5) %}
+    <i class="fa-solid fa-star"></i>
+    {%- endfor %}
+  </div>
+  {%- liquid
+    assign rating_value = product.metafields.loox.avg_rating | default: block.settings.fallback_rating
+    assign rating_count = product.metafields.loox.num_reviews | default: block.settings.fallback_count
+    if block.settings.use_fixed_text
+      assign rating_value = block.settings.fallback_rating
+      assign rating_count = block.settings.fallback_count
+    endif
+  -%}
+  <span>{{ block.settings.text | replace: '[rating]', rating_value | replace: '[count]', rating_count }}</span>
+</a>
+            </div>
+
+          {%- when 'title' -%}
+            <h1 class="product-info__title {{ block.settings.heading_tag }}">{{ product.title }}</h1>
+
+          {%- when 'price' -%}
+            <div class="product-title"><div class="product-info__price">
+              <div class="rating-with-text">{%- render 'price-list', product: product, variant: selected_variant, size: 'lg' -%}</div></div></div>
+
+          {%- when 'code_icons_with_text' -%}
+            {%- render 'kopstorm-icons-with-text-style' %}
+      <div class="sales-points">
+        {%- for i in (1..4) -%}
+          {%- assign icon_key = 'icon_' | append: i -%}
+          {%- assign text_key = 'text_' | append: i -%}
+          {%- if block.settings[text_key] != blank %}
+        <div class="code-points">
+          {%- if block.settings[icon_key] != blank %}
+          <img class="code-icon-image" src="{{ block.settings[icon_key] | image_url: width: 100 }}" height="" width="" alt="icon">
+          {%- endif %}
+          <div style="color:{{ block.settings.text_color }}" class="code-text-container">
+            <span>{{ block.settings[text_key] }}</span>
+          </div>
+        </div>
+          {%- endif -%}
+        {%- endfor %}
+      </div>
+
+          {%- when 'swatches' -%}
+            {%- render 'kopstorm-swatches', product: product, block: block -%}
+
+          {%- when 'variant_picker' -%}
+            <div class="product-info__variant-picker">
+              {%- render 'variant-picker', product: product, form_id: form_id, update_url: true, size_chart_link: block.settings.size_chart_link, size_chart_label: block.settings.size_chart_label -%}
+            </div>
+
+          {%- when 'stock' %}
+{% render 'kopstorm-stock-status', variant: selected_variant, in_stock_text: block.settings.in_stock_text, in_stock_initial_text: block.settings.in_stock_initial_text, out_of_stock_text: block.settings.out_of_stock_text -%}
+
+          {%- when 'notification' -%}
+            <div class="product-info__liquid">
+              <div class="custom-notification">
+  {% if block.settings.label != blank %}<strong>{{ block.settings.label | escape }}</strong> {% endif %}<span>{{ block.settings.text }}</span>
+</div>
+              {%- render 'kopstorm-notification-style', background: block.settings.background -%}
+            </div>
+
+          {%- when 'offer_box' -%}
+            <div class="product-info__liquid">
+              <div style="border: 2px solid {{ block.settings.border_color }}; background-color: {{ block.settings.background }}; padding: 16px; border-radius: 6px; width: 100%; max-width: 1000px; margin: 20px auto; font-family: 'Inter', sans-serif; text-align: left;">
+    <h2 style="font-size: 18px; font-weight: 700; font-family: 'Inter', sans-serif; margin-bottom: 20px; color: #222; letter-spacing: 0.2px;">
+        {{ block.settings.title | escape }}
+    </h2>
+    <div style="font-size: 15px; line-height: 1.5; color: #333; font-weight: 400;">
+        {{ block.settings.text }}
+    </div>
+</div>
+            </div>
+
+          {%- when 'buy_buttons' -%}
+            <div class="product-info__buy-buttons">
+              {%- render 'buy-buttons', product: product, form_id: form_id, size: 'xl', show_payment_button: block.settings.show_payment_button -%}
+            </div>
+
+          {%- when 'shipping_widget' -%}
+            {%- render 'kopstorm-shipping-widget', block: block -%}
+
+          {%- when 'payment' %}
+        <p class="klarna-notice">{{ block.settings.notice }}</p>
+<div class="payment-icons">
+  {%- for type in shop.enabled_payment_types %}
+  {{ type | payment_type_svg_tag: class: 'payment-icon' }}
+  {%- endfor %}
+</div>
+
+          {%- when 'separator' -%}
+            <hr class="product-info__separator">
+
+          {%- when 'associated_products' -%}
+            <product-recommendations class="block" product="{{ product.id }}" limit="{{ block.settings.products_count }}" intent="complementary"></product-recommendations>
+
+          {%- when 'usps' %}
+        {%- if block.settings.title != blank %}
+        <h6>{{ block.settings.title | escape }}</h6>
+        {%- endif -%}
+        {%- if block.settings.text != blank %}
+<p class="usps-text">{{ block.settings.text | escape }}</p>
+        {%- endif %}
+<div class="usps-kopstorm">
+  {%- for i in (1..4) -%}
+    {%- assign icon_key = 'icon_' | append: i -%}
+    {%- assign label_key = 'label_' | append: i -%}
+    {%- if block.settings[label_key] != blank %}
+<div class="usp-cell">
+{% if block.settings[icon_key] != blank %}<img loading="eager" src="{{ block.settings[icon_key] | image_url: width: 750 }}">{% endif %}
+<p>{{ block.settings[label_key] | escape }}</p>
+</div>
+    {%- endif -%}
+  {%- endfor %}
+</div>
+
+          {%- when 'description' -%}
+            {%- if product.description != blank -%}
+              {%- capture accordion_content -%}<div class="prose">{{ product.description }}</div>{%- endcapture -%}
+              {%- render 'accordion', title: block.settings.title, content: accordion_content, class: 'product-info__accordion', with_icon_wrapper: true, open: block.settings.open -%}
+            {%- endif -%}
+
+          {%- when 'collapsible_text' -%}
+            {%- liquid
+              assign accordion_body = block.settings.content
+              if block.settings.page != blank
+                assign accordion_body = block.settings.page.content
+              endif
+            -%}
+            {%- capture accordion_content -%}<div class="prose">{{ accordion_body }}</div>{%- endcapture -%}
+            {%- render 'accordion', title: block.settings.title, content: accordion_content, class: 'product-info__accordion', with_icon_wrapper: true, open: block.settings.open -%}
+
+          {%- when 'ss_placeholder' -%}
+            <div class="product-info__liquid">
+              <div id='{{ block.settings.target_id }}'></div>
+            </div>
+        {%- endcase -%}
+        </div>
+        {%- if forloop.last and in_accordion_group -%}</div>{%- endif -%}
+      {%- endfor -%}
+      </safe-sticky>
+    </div>
+  </product-rerender>
+</div>
+
+{%- if section.settings.show_sticky_add_to_cart and product.available -%}
+<product-rerender id="{{ form_id }}-sticky-bar" observe-form="{{ form_id }}"><product-quick-add form="{{ form_id }}" class="product-quick-add">
+  {%- liquid
+    assign sticky_price = selected_variant.price | money | replace: '$', '£'
+    if selected_variant.available
+      assign sticky_label = 'product.general.add_short' | t
+    else
+      assign sticky_label = 'product.general.sold_out_button' | t
+    endif
+  -%}
+  <buy-buttons template="{{ product.template_suffix }}" form="{{ form_id }}" class="sm:hidden">
+{%- render 'button', type: 'submit', form: form_id, content: sticky_label, size: 'lg', secondary: true, stretch: true, show_price: sticky_price -%}
+</buy-buttons><div class="product-quick-add__variant  hidden sm:grid"><variant-media widths="80,160" form="{{ form_id }}">
+    {%- assign sticky_media = selected_variant.featured_media | default: product.featured_media -%}
+    {%- if sticky_media -%}{{ sticky_media | image_url: width: sticky_media.width | image_tag: loading: 'lazy', sizes: '80px', widths: '80,160', class: 'rounded-xs' }}{%- endif -%}
+  </variant-media><div class="v-stack gap-0.5"><a href="{{ product.url }}" class="bold truncate-text">{{ product.title }}</a>{%- render 'price-list', product: product, variant: selected_variant -%}</div>
+          <buy-buttons template="{{ product.template_suffix }}" form="{{ form_id }}" force-secondary-button>
+{%- render 'button', type: 'submit', form: form_id, content: sticky_label, secondary: true, show_price: sticky_price -%}
+</buy-buttons>
+        </div>
+      </product-quick-add></product-rerender>
+{%- endif -%}
+
+{%- render 'quick-buy-template', product: product, section_id: section.id, size_chart_link: size_chart_block.settings.size_chart_link, size_chart_label: size_chart_block.settings.size_chart_label -%}
+
+{% schema %}
+{
+  "name": "Product page",
+  "class": "shopify-section--main-product",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "desktop_media_width",
+      "label": "Desktop media width",
+      "min": 40,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "default": 55
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_media_zoom",
+      "label": "Enable image zoom",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "max_zoom_level",
+      "label": "Max zoom level",
+      "min": 1,
+      "max": 4,
+      "step": 0.5,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky_add_to_cart",
+      "label": "Show sticky add to cart",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "productbadges",
+      "name": "Badges",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shows product.metafields.custom.pdp_badges then custom.badges. Colors: Theme settings > Kopstorm badges."
+        }
+      ]
+    },
+    {
+      "type": "liquid",
+      "name": "Custom Liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "liquid",
+          "label": "Liquid"
+        }
+      ]
+    },
+    {
+      "type": "rating",
+      "name": "Rating link",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Rated [rating] / 5 based on [count]+ reviews",
+          "info": "[rating] and [count] come from the Loox metafields"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_fixed_text",
+          "label": "Always use the fallback values",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "fallback_rating",
+          "label": "Fallback rating",
+          "default": "4.8"
+        },
+        {
+          "type": "text",
+          "id": "fallback_count",
+          "label": "Fallback review count",
+          "default": "173"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Anchor",
+          "default": "#looxReviews"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Size",
+          "options": [
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            }
+          ],
+          "default": "h3"
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "code_icons_with_text",
+      "name": "Icons with text",
+      "settings": [
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text",
+          "default": "#000000"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_1",
+          "label": "Icon 1"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text_1",
+          "label": "Text 1",
+          "default": "No more cup gaps, <strong>ever</strong>"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_2",
+          "label": "Icon 2"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text_2",
+          "label": "Text 2",
+          "default": "<strong>Specially</strong> designed for AA, A, B cups"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_3",
+          "label": "Icon 3"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text_3",
+          "label": "Text 3",
+          "default": "Instant <strong>confidence</strong> boost"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_4",
+          "label": "Icon 4"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text_4",
+          "label": "Text 4"
+        }
+      ]
+    },
+    {
+      "type": "swatches",
+      "name": "Color swatches",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Links products sharing the same group tag (group1, group2...). Color: metafield custom.swatch_color, name: custom.color_name."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Color:"
+        },
+        {
+          "type": "text",
+          "id": "group_tag_prefix",
+          "label": "Group tag prefix",
+          "default": "group"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Look for siblings in",
+          "info": "Defaults to all products"
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "url",
+          "id": "size_chart_link",
+          "label": "Fit guide link"
+        },
+        {
+          "type": "text",
+          "id": "size_chart_label",
+          "label": "Fit guide label",
+          "default": "Fit Guide"
+        }
+      ]
+    },
+    {
+      "type": "stock",
+      "name": "Stock status",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "in_stock_initial_text",
+          "label": "In stock (page load)",
+          "default": "In stock, ready for shipping"
+        },
+        {
+          "type": "text",
+          "id": "in_stock_text",
+          "label": "In stock (after variant change)",
+          "default": "In stock, ready to ship."
+        },
+        {
+          "type": "text",
+          "id": "out_of_stock_text",
+          "label": "Out of stock",
+          "default": "Out of stock"
+        }
+      ]
+    },
+    {
+      "type": "notification",
+      "name": "Notice box",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "UPDATE:"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Due to high demand during our Summer Sale, stock is limited. Our buy 1, get 1 free offer is valid while stock lasts."
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Background",
+          "default": "#fef0f3"
+        }
+      ]
+    },
+    {
+      "type": "offer_box",
+      "name": "Offer box",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "BUY 1 GET 1 FREE!"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Add at least <strong>2 items</strong> to your cart and the discount will be applied automatically, you can mix & match products.</p>"
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Border",
+          "default": "#eec8cc"
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Background",
+          "default": "#f9f8f7"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_payment_button",
+          "label": "Show dynamic checkout button",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "shipping_widget",
+      "name": "Shipping widget",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "placeholder_text",
+          "label": "Text before detection",
+          "default": "Free shipping to your country"
+        },
+        {
+          "type": "text",
+          "id": "shipping_text",
+          "label": "Text",
+          "default": "| Fast shipping to {country}",
+          "info": "{country} is replaced by the visitor country"
+        },
+        {
+          "type": "text",
+          "id": "ipinfo_token",
+          "label": "ipinfo.io token (optional)"
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Background",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "border_color",
+          "label": "Border",
+          "default": "#e8e0dd"
+        },
+        {
+          "type": "range",
+          "id": "border_width",
+          "label": "Border width",
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "color",
+          "id": "icon_color",
+          "label": "Heart icon",
+          "default": "#c99098"
+        }
+      ]
+    },
+    {
+      "type": "payment",
+      "name": "Payment icons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "notice",
+          "label": "Notice above icons"
+        }
+      ]
+    },
+    {
+      "type": "separator",
+      "name": "Separator",
+      "settings": []
+    },
+    {
+      "type": "associated_products",
+      "name": "Complementary products",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Uses the Search & Discovery app complementary products."
+        },
+        {
+          "type": "range",
+          "id": "products_count",
+          "label": "Products count",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "type": "usps",
+      "name": "USP icons",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "What is it"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Get the perfect amount of boost in this ultra-soft, all-day bra."
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_1",
+          "label": "Icon 1"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "Label 1",
+          "default": "Underwire"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_2",
+          "label": "Icon 2"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "Label 2",
+          "default": "Gradual padded cup"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_3",
+          "label": "Icon 3"
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "Label 3",
+          "default": "Body hugging fit"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_4",
+          "label": "Icon 4"
+        },
+        {
+          "type": "text",
+          "id": "label_4",
+          "label": "Label 4",
+          "default": "Smooth under tops"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Description"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "collapsible_text",
+      "name": "Collapsible tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Shipping and returns"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Or show a page"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "ss_placeholder",
+      "name": "Reviews/videos slot",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Placeholder where the Product reviews slider / Product videos sections inject their content."
+        },
+        {
+          "type": "select",
+          "id": "target_id",
+          "label": "Slot",
+          "options": [
+            {
+              "value": "ss-reviews",
+              "label": "Product reviews slider"
+            },
+            {
+              "value": "ss-product-videos",
+              "label": "Product videos"
+            }
+          ],
+          "default": "ss-reviews"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

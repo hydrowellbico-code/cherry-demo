@@ -1,0 +1,94 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "message_1": {
+          "type": "message",
+          "settings": {
+            "text": "SUMMER SALE: BUY 1, GET 1 FREE!"
+          }
+        },
+        "message_2": {
+          "type": "message",
+          "settings": {
+            "text": "FREE shipping on all orders above £80,-"
+          }
+        }
+      },
+      "block_order": [
+        "message_1",
+        "message_2"
+      ],
+      "settings": {
+        "enable_sticky_bar": false,
+        "autoplay": true,
+        "cycle_speed": 6,
+        "background": "#ca9199",
+        "text_color": "#ffffff"
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "mega_menu_i36cxT": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Shop",
+            "image_1": "shopify://shop_images/Multiway_Bra_menu.jpg",
+            "image_1_heading": "Multiway Strapless Bra",
+            "image_1_text": "A strapless bra with lightly linedbalconette cups for a reliable, snug fit. No slips, ever.",
+            "image_1_link": "shopify://collections/multiway-strapless-bra",
+            "image_2": "shopify://shop_images/Lift_Up_Bra_menu.jpg",
+            "image_2_heading": "Lift Up Bra",
+            "image_2_text": "The push up bra reimagined",
+            "image_2_link": "shopify://collections/lift-up-bra"
+          }
+        },
+        "mega_menu_gfDDeW": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Best Sellers",
+            "image_1": "shopify://shop_images/Best_seller_menu_5.jpg",
+            "image_1_heading": "Lift Up Bra - Ecru",
+            "image_1_text": "The push up bra reimagined",
+            "image_1_link": "shopify://products/lift-up-bra-ecru",
+            "image_2": "shopify://shop_images/Best_seller_menu_6.jpg",
+            "image_2_heading": "Lift Up Bra - Black",
+            "image_2_text": "The push up bra reimagined",
+            "image_2_link": "shopify://products/lift-up-bra-black",
+            "image_3": "shopify://shop_images/Lift_Up_Bra_-_Nude_4.jpg",
+            "image_3_heading": "Lift Up Bra - Nude",
+            "image_3_text": "The push-up bra reimagined",
+            "image_3_link": "shopify://products/lift-up-bra-nude"
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_i36cxT",
+        "mega_menu_gfDDeW"
+      ],
+      "settings": {
+        "logo": "shopify://shop_images/CHERRY_Transparant.png",
+        "logo_max_width": 120,
+        "mobile_logo_max_width": 100,
+        "desktop_logo_position": "left",
+        "navigation_menu": "cherry-main-menu",
+        "open_dropdown_on": "hover",
+        "enable_sticky_header": true,
+        "enable_transparent_header": false,
+        "background_opacity": 100,
+        "background_blur_radius": 0,
+        "transparent_header_text_color": "#333333",
+        "show_locale_selector": true,
+        "show_country_selector": false
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

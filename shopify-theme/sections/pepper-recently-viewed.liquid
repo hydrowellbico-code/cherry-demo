@@ -1,0 +1,25 @@
+{%- comment -%}
+  Pepper-style product page — "Recently Viewed" carousel. Filled by pepper-pdp.js from localStorage (each product page
+  visited with the Pepper main section stores its card); hidden until there is something to show.
+{%- endcomment -%}
+{{- 'pepper-pdp.css' | asset_url | stylesheet_tag -}}
+<script src="{{ 'pepper-pdp.js' | asset_url }}" defer></script>
+
+<div class="pdp-p" data-pp-root>
+  <section class="pp-rv" data-pp-recent data-pp-limit="{{ section.settings.products_count }}" hidden>
+    <h2 class="pp-serif-title">{{ section.settings.title | escape }}</h2>
+    {%- render 'pepper-carousel', cells: '', options: '{"cellAlign":"left","wrapAround":true,"groupCells":true}' -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Recently viewed (Pepper)",
+  "class": "shopify-section--pepper-recently-viewed",
+  "settings": [
+    {"type": "text", "id": "title", "label": "Heading", "default": "Recently Viewed"},
+    {"type": "range", "id": "products_count", "label": "Products", "min": 2, "max": 12, "step": 1, "default": 10}
+  ],
+  "presets": [{"name": "Recently viewed (Pepper)"}]
+}
+{% endschema %}

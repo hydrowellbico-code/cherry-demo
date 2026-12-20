@@ -1,0 +1,156 @@
+{%- comment -%}
+  Pepper-style product page — Customer Reviews (Judge.me "minimal header" layout).
+  Source:
+  - Loox: when the Loox app has written the product's reviews (metafield loox.reviews) and "Source" allows it, the Loox
+    widget markup is printed in the layout (the Loox app embed styles / paginates it). Loox app blocks added to this
+    section are rendered instead of the list too.
+  - Otherwise the "Review" blocks: summary, photo strip, search / filter / sort, list and pagination (pepper-pdp.js).
+  Average / count: loox.avg_rating / loox.num_reviews, else the section fallback.
+{%- endcomment -%}
+{{- 'pepper-pdp.css' | asset_url | stylesheet_tag -}}
+<script src="{{ 'pepper-pdp.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign average = product.metafields.loox.avg_rating | default: product.metafields.reviews.rating.value.rating | default: section.settings.average_fallback
+  assign count = product.metafields.loox.num_reviews | default: product.metafields.reviews.rating_count | default: section.settings.count_fallback
+  assign review_blocks = section.blocks | where: 'type', 'review'
+  assign app_blocks = section.blocks | where: 'type', '@app'
+  assign use_loox = false
+  if section.settings.source == 'loox'
+    assign use_loox = true
+  elsif section.settings.source == 'auto' and product.metafields.loox.reviews != blank
+    assign use_loox = true
+  endif
+  assign per_page = section.settings.per_page
+  assign use_blocks = true
+  if use_loox or app_blocks.size > 0
+    assign use_blocks = false
+  endif
+-%}
+
+<div class="pdp-p" data-pp-root>
+  {%- render 'pepper-icon', icon: 'star-defs' -%}
+  <section class="pp-reviews" id="pp-reviews">
+    <div class="pp-page">
+      <div class="pp-rev"{% if use_blocks %} data-pp-reviews{% endif %}>
+        <h2 class="pp-serif-title">{{ section.settings.title | escape }}</h2>
+        <div class="pp-rev-top">
+          <div class="pp-rev-avg">{% render 'pepper-stars', rating: average %}<p class="pp-rev-count">{{ section.settings.count_text | replace: '[count]', count | escape }}</p></div>
+          <button type="button" class="pp-rev-write" data-pp-write{% if section.settings.write_link != blank %} data-pp-write-link="{{ section.settings.write_link }}"{% endif %}>{{ section.settings.write_label | escape }}</button>
+        </div>
+
+        {%- if app_blocks.size > 0 -%}
+          {%- for block in app_blocks -%}{% render block %}{%- endfor -%}
+        {%- elsif use_loox -%}
+          <div id="looxReviews" data-product-id="{{ product.id }}" class="loox-reviews-default">{{ product.metafields.loox.reviews }}</div>
+        {%- else -%}
+          {%- capture strip -%}
+            {%- for block in review_blocks -%}
+              {%- if block.settings.image != blank -%}
+              <button type="button" data-pp-review-img="{{ block.id }}" aria-label="Review photo by {{ block.settings.name | escape }}"><img src="{{ block.settings.image | image_url: width: 300 }}" alt="" loading="lazy"></button>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if strip != blank -%}
+          <div class="pp-rev-media">
+            <div class="pp-rev-strip">{{ strip }}</div>
+            <button type="button" class="pp-rev-arrow is-prev" aria-label="Previous photos" data-pp-strip="-1" hidden>{% render 'pepper-icon', icon: 'arrow-left' %}</button>
+            <button type="button" class="pp-rev-arrow" aria-label="Next photos" data-pp-strip="1">{% render 'pepper-icon', icon: 'arrow-right' %}</button>
+          </div>
+          {%- endif -%}
+          <div class="pp-rev-tools">
+            <button type="button" class="pp-rev-tool" aria-label="Search reviews" data-pp-tool="search">{% render 'pepper-icon', icon: 'search' %}</button>
+            <button type="button" class="pp-rev-tool" aria-label="Filter reviews" data-pp-tool="filter">{% render 'pepper-icon', icon: 'filter' %}</button>
+            <select class="pp-select pp-rev-sort" aria-label="Sort reviews" data-pp-sort>
+              <option value="relevant" selected>Most Relevant</option>
+              <option value="recent">Most Recent</option>
+              <option value="highest">Highest Rating</option>
+              <option value="lowest">Lowest Rating</option>
+              <option value="photos">Only Pictures</option>
+            </select>
+          </div>
+          <div class="pp-rev-search" data-pp-panel="search"><input type="search" placeholder="Search reviews" aria-label="Search reviews" data-pp-search></div>
+          <div class="pp-rev-filter" data-pp-panel="filter">
+            {%- for n in (1..5) reversed -%}<button type="button" data-pp-rating="{{ n }}">{{ n }} ★</button>{%- endfor -%}
+          </div>
+          <div class="pp-rev-list" data-pp-list>
+            {%- for block in review_blocks limit: per_page -%}
+            <div class="pp-rev-item" {{ block.shopify_attributes }}>
+              {%- render 'pepper-stars', rating: block.settings.rating -%}
+              <div class="pp-rev-who">
+                <div class="pp-rev-name">{{ block.settings.name | escape }}{% if block.settings.verified %}<span class="pp-rev-verified">Verified</span>{% endif %}</div>
+                <div class="pp-rev-date">{{ block.settings.date | date: '%m/%d/%y' }}</div>
+              </div>
+              <div class="pp-rev-body">{{ block.settings.text | escape }}</div>
+              {%- if block.settings.variant != blank -%}<div class="pp-rev-variant">Size: {{ block.settings.variant | escape }}</div>{%- endif -%}
+              {%- if block.settings.image != blank -%}
+              <button type="button" class="pp-rev-img" data-pp-review-img="{{ block.id }}"><img src="{{ block.settings.image | image_url: width: 300 }}" alt="Review photo by {{ block.settings.name | escape }}" loading="lazy"></button>
+              {%- endif -%}
+            </div>
+            {%- endfor -%}
+          </div>
+          {%- liquid
+            assign pages = review_blocks.size | plus: per_page | minus: 1 | divided_by: per_page
+            if pages < 1
+              assign pages = 1
+            endif
+          -%}
+          <nav class="pp-pager" aria-label="Reviews pages" data-pp-pager>
+            <button type="button" class="is-nav" disabled aria-label="Previous page">‹</button>
+            {%- for i in (1..pages) limit: 4 -%}<button type="button"{% if forloop.first %} class="is-active"{% endif %}>{{ i }}</button>{%- endfor -%}
+            <button type="button" class="is-nav"{% if pages < 2 %} disabled{% endif %} aria-label="Next page">›</button>
+          </nav>
+          <script type="application/json" data-pp-reviews-data>
+            {"perPage": {{ per_page }}, "reviews": [
+              {%- for block in review_blocks -%}
+                {%- liquid
+                  assign img = ''
+                  if block.settings.image != blank
+                    assign img = block.settings.image | image_url: width: 1200
+                  endif
+                  assign review_time = block.settings.date | date: '%s' | times: 1000
+                -%}
+              {"id": {{ block.id | json }}, "rating": {{ block.settings.rating }}, "time": {{ review_time | default: 0 }}, "date": {{ block.settings.date | date: '%m/%d/%y' | json }}, "name": {{ block.settings.name | json }}, "text": {{ block.settings.text | json }}, "verified": {{ block.settings.verified | json }}, "itemType": {{ block.settings.variant | json }}, "image": {% if img != '' %}{{ img | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]}
+          </script>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Reviews (Pepper)",
+  "class": "shopify-section--pepper-reviews",
+  "max_blocks": 50,
+  "settings": [
+    {"type": "text", "id": "title", "label": "Heading", "default": "Customer Reviews"},
+    {"type": "select", "id": "source", "label": "Source", "options": [{"value": "auto", "label": "Loox when available, else review blocks"}, {"value": "loox", "label": "Loox widget"}, {"value": "blocks", "label": "Review blocks"}], "default": "auto"},
+    {"type": "text", "id": "average_fallback", "label": "Fallback average", "default": "4.8", "info": "Used without Loox / reviews metafields"},
+    {"type": "text", "id": "count_fallback", "label": "Fallback review count", "default": "173"},
+    {"type": "text", "id": "count_text", "label": "Count text", "default": "Based on ([count] reviews)"},
+    {"type": "text", "id": "write_label", "label": "Write button label", "default": "Write a review"},
+    {"type": "url", "id": "write_link", "label": "Write button link", "info": "Optional (e.g. the Loox review form). Default: a review form popup"},
+    {"type": "range", "id": "per_page", "label": "Reviews per page", "min": 3, "max": 20, "step": 1, "default": 5}
+  ],
+  "blocks": [
+    {"type": "@app"},
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {"type": "text", "id": "name", "label": "Name", "default": "Customer"},
+        {"type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5},
+        {"type": "text", "id": "date", "label": "Date", "default": "2025-08-15", "info": "YYYY-MM-DD"},
+        {"type": "textarea", "id": "text", "label": "Review", "default": "Most comfortable and flattering bra I've had."},
+        {"type": "text", "id": "variant", "label": "Size", "default": "34 / A"},
+        {"type": "checkbox", "id": "verified", "label": "Verified buyer", "default": true},
+        {"type": "image_picker", "id": "image", "label": "Photo"}
+      ]
+    }
+  ],
+  "presets": [{"name": "Reviews (Pepper)", "blocks": [{"type": "review"}, {"type": "review"}]}]
+}
+{% endschema %}

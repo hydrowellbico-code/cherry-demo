@@ -1,0 +1,92 @@
+{%- comment -%}Impact main collection: filters sidebar (desktop) + filters drawer (mobile), sort, product grid, pagination.{%- endcomment -%}
+{%- render 'section-background-hash', background: blank -%}
+{%- render 'product-grid-css', with_promo: true -%}
+{%- paginate collection.products by section.settings.products_per_page -%}
+<div class="container"><div class="collection {% if section.settings.show_filters %}collection--filters-sidebar{% endif %}">
+  {%- if section.settings.show_filters or section.settings.show_sort_by -%}
+  <facet-drawer header-bordered id="facets-drawer" class="facets-drawer drawer" open-from="left">
+            <p class="h5" slot="header">{{ 'collection.faceting.filters' | t }}</p>
+            {%- render 'facets-form', results: collection, context: 'drawer', url: collection.url -%}
+  </facet-drawer>
+  {%- render 'facets-toolbar', results: collection -%}
+  {%- endif -%}
+  {%- if section.settings.show_filters and collection.filters.size > 0 -%}<div class="collection__facets">
+            <safe-sticky class="collection__facets-scroller">{%- render 'facets-form', results: collection, context: 'sidebar', url: collection.url -%}</safe-sticky>
+          </div>{%- endif -%}<div class="collection__results"><div class="v-stack gap-6">
+              <div class="v-stack gap-4 md:hidden"><p class="text-center">{{ 'collection.general.products_count' | t: count: collection.products_count }}</p></div>
+              {%- if collection.products_count == 0 -%}
+                <div class="empty-state">
+                  <div class="prose">
+                    <p class="h5">{{ 'collection.general.no_results_title' | t }}</p>
+                    <p>{{ 'collection.general.no_results_text' | t }}</p>
+                  </div>
+                </div>
+              {%- else -%}
+              <reveal-items selector=".product-list > *">
+                <product-list class="product-list" role="region" aria-live="polite">
+                  {%- for product in collection.products -%}
+                    {%- render 'product-card', product: product, section_id: section.id -%}
+                  {%- endfor -%}
+                </product-list>
+              </reveal-items>
+              {%- render 'pagination', paginate: paginate -%}
+              {%- endif -%}
+            </div></div></div></div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection page",
+  "class": "shopify-section--main-collection",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "products_per_row_mobile",
+      "label": "Products per row (mobile)",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "products_per_row_desktop",
+      "label": "Products per row (large screens)",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show filters",
+      "default": true,
+      "info": "Configure filters with the Search & Discovery app"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort_by",
+      "label": "Show sort by",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

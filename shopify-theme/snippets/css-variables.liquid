@@ -1,0 +1,358 @@
+{%- comment -%}
+  :root CSS variables, generated from Theme settings. Same output as the live Impact 6.5 theme
+  (spacing scale, typography, colors, radii), so theme.css / kopstorm.css render identically.
+{%- endcomment -%}
+{%- liquid
+  assign heading_font = settings.heading_font
+  assign text_font = settings.text_font
+  assign text_font_bold = text_font | font_modify: 'weight', 'bolder'
+  assign text_font_italic = text_font | font_modify: 'style', 'italic'
+  assign text_font_bold_italic = text_font_bold | font_modify: 'style', 'italic'
+  assign heading_font_italic = heading_font | font_modify: 'style', 'italic'
+
+  assign heading_letter_spacing = settings.heading_letter_spacing | divided_by: 100.0
+  assign text_letter_spacing = settings.text_letter_spacing | divided_by: 100.0
+
+  assign button_radius = settings.button_border_radius | divided_by: 16.0
+  assign input_radius = settings.input_border_radius | divided_by: 16.0
+
+  case settings.heading_font_size
+    when 'small'
+      assign h0_m = '2.5rem'
+      assign h1_m = '2rem'
+      assign h2_m = '1.75rem'
+      assign h0_d = '4rem'
+      assign h1_d = '3rem'
+      assign h2_d = '2.5rem'
+      assign h0_xl = '4.5rem'
+      assign h1_xl = '3.25rem'
+      assign h2_xl = '2.75rem'
+    else
+      assign h0_m = '3rem'
+      assign h1_m = '2.5rem'
+      assign h2_m = '2rem'
+      assign h0_d = '4rem'
+      assign h1_d = '3rem'
+      assign h2_d = '2.5rem'
+      assign h0_xl = '5rem'
+      assign h1_xl = '3.75rem'
+      assign h2_xl = '3rem'
+  endcase
+
+  assign base_mobile = settings.text_font_size_mobile | divided_by: 16.0
+  assign base_desktop = settings.text_font_size_desktop | divided_by: 16.0
+-%}
+<style>/* Typography (heading) */
+  {{ heading_font | font_face: font_display: 'fallback' }}
+{%- if heading_font_italic %}
+
+{{ heading_font_italic | font_face: font_display: 'fallback' }}
+{%- endif %}
+
+/* Typography (body) */
+  {{ text_font | font_face: font_display: 'fallback' }}
+{%- if text_font_italic %}
+
+{{ text_font_italic | font_face: font_display: 'fallback' }}
+{%- endif -%}
+{%- if text_font_bold %}
+
+{{ text_font_bold | font_face: font_display: 'fallback' }}
+{%- endif -%}
+{%- if text_font_bold_italic %}
+
+{{ text_font_bold_italic | font_face: font_display: 'fallback' }}
+{%- endif %}
+
+:root {
+    /**
+     * ---------------------------------------------------------------------
+     * SPACING VARIABLES
+     *
+     * We are using a spacing inspired from frameworks like Tailwind CSS.
+     * ---------------------------------------------------------------------
+     */
+    --spacing-0-5: 0.125rem; /* 2px */
+    --spacing-1: 0.25rem; /* 4px */
+    --spacing-1-5: 0.375rem; /* 6px */
+    --spacing-2: 0.5rem; /* 8px */
+    --spacing-2-5: 0.625rem; /* 10px */
+    --spacing-3: 0.75rem; /* 12px */
+    --spacing-3-5: 0.875rem; /* 14px */
+    --spacing-4: 1rem; /* 16px */
+    --spacing-4-5: 1.125rem; /* 18px */
+    --spacing-5: 1.25rem; /* 20px */
+    --spacing-5-5: 1.375rem; /* 22px */
+    --spacing-6: 1.5rem; /* 24px */
+    --spacing-6-5: 1.625rem; /* 26px */
+    --spacing-7: 1.75rem; /* 28px */
+    --spacing-7-5: 1.875rem; /* 30px */
+    --spacing-8: 2rem; /* 32px */
+    --spacing-8-5: 2.125rem; /* 34px */
+    --spacing-9: 2.25rem; /* 36px */
+    --spacing-9-5: 2.375rem; /* 38px */
+    --spacing-10: 2.5rem; /* 40px */
+    --spacing-11: 2.75rem; /* 44px */
+    --spacing-12: 3rem; /* 48px */
+    --spacing-14: 3.5rem; /* 56px */
+    --spacing-16: 4rem; /* 64px */
+    --spacing-18: 4.5rem; /* 72px */
+    --spacing-20: 5rem; /* 80px */
+    --spacing-24: 6rem; /* 96px */
+    --spacing-28: 7rem; /* 112px */
+    --spacing-32: 8rem; /* 128px */
+    --spacing-36: 9rem; /* 144px */
+    --spacing-40: 10rem; /* 160px */
+    --spacing-44: 11rem; /* 176px */
+    --spacing-48: 12rem; /* 192px */
+    --spacing-52: 13rem; /* 208px */
+    --spacing-56: 14rem; /* 224px */
+    --spacing-60: 15rem; /* 240px */
+    --spacing-64: 16rem; /* 256px */
+    --spacing-72: 18rem; /* 288px */
+    --spacing-80: 20rem; /* 320px */
+    --spacing-96: 24rem; /* 384px */
+
+    /* Container */
+    --container-max-width: {{ settings.page_width }}px;
+    --container-narrow-max-width: {{ settings.page_width | minus: 250 }}px;
+    --container-gutter: var(--spacing-5);
+    --section-outer-spacing-block: var(--spacing-12);
+    --section-inner-max-spacing-block: var(--spacing-10);
+    --section-inner-spacing-inline: var(--container-gutter);
+    --section-stack-spacing-block: var(--spacing-8);
+
+    /* Grid gutter */
+    --grid-gutter: var(--spacing-5);
+
+    /* Product list settings */
+    --product-list-row-gap: var(--spacing-8);
+    --product-list-column-gap: var(--grid-gutter);
+
+    /* Form settings */
+    --input-gap: var(--spacing-2);
+    --input-height: 2.625rem;
+    --input-padding-inline: var(--spacing-4);
+
+    /* Other sizes */
+    --sticky-area-height: calc(var(--sticky-announcement-bar-enabled, 0) * var(--announcement-bar-height, 0px) + var(--sticky-header-enabled, 0) * var(--header-height, 0px));
+
+    /* RTL support */
+    --transform-logical-flip: 1;
+    --transform-origin-start: left;
+    --transform-origin-end: right;
+
+    /**
+     * ---------------------------------------------------------------------
+     * TYPOGRAPHY
+     * ---------------------------------------------------------------------
+     */
+
+    /* Font properties */
+    --heading-font-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --heading-font-weight: {{ heading_font.weight }};
+    --heading-font-style: {{ heading_font.style }};
+    --heading-text-transform: {{ settings.heading_text_transform }};
+    --heading-letter-spacing: {{ heading_letter_spacing }}em;
+    --text-font-family: {{ text_font.family }}, {{ text_font.fallback_families }};
+    --text-font-weight: {{ text_font.weight }};
+    --text-font-style: {{ text_font.style }};
+    --text-letter-spacing: {{ text_letter_spacing }}em;
+
+    /* Font sizes */
+    --text-h0: {{ h0_m }};
+    --text-h1: {{ h1_m }};
+    --text-h2: {{ h2_m }};
+    --text-h3: 1.5rem;
+    --text-h4: 1.375rem;
+    --text-h5: 1.125rem;
+    --text-h6: 1rem;
+    --text-xs: 0.6875rem;
+    --text-sm: 0.75rem;
+    --text-base: {{ base_mobile }}rem;
+    --text-lg: 1.125rem;
+
+    /**
+     * ---------------------------------------------------------------------
+     * COLORS
+     * ---------------------------------------------------------------------
+     */
+
+    /* Color settings */--accent: {{ settings.accent_color.red }} {{ settings.accent_color.green }} {{ settings.accent_color.blue }};
+    --text-primary: {{ settings.text_color.red }} {{ settings.text_color.green }} {{ settings.text_color.blue }};
+    --background-primary: {{ settings.background.red }} {{ settings.background.green }} {{ settings.background.blue }};
+    --dialog-background: {{ settings.dialog_background.red }} {{ settings.dialog_background.green }} {{ settings.dialog_background.blue }};
+    --border-color: var(--text-color, var(--text-primary)) / 0.12;
+
+    /* Button colors */
+    --button-background-primary: {{ settings.primary_button_background.red }} {{ settings.primary_button_background.green }} {{ settings.primary_button_background.blue }};
+    --button-text-primary: {{ settings.primary_button_text_color.red }} {{ settings.primary_button_text_color.green }} {{ settings.primary_button_text_color.blue }};
+    --button-background-secondary: {{ settings.secondary_button_background.red }} {{ settings.secondary_button_background.green }} {{ settings.secondary_button_background.blue }};
+    --button-text-secondary: {{ settings.secondary_button_text_color.red }} {{ settings.secondary_button_text_color.green }} {{ settings.secondary_button_text_color.blue }};
+
+    /* Status colors */
+    --success-background: {{ settings.success_background.red }} {{ settings.success_background.green }} {{ settings.success_background.blue }};
+    --success-text: {{ settings.success_color.red }} {{ settings.success_color.green }} {{ settings.success_color.blue }};
+    --warning-background: {{ settings.warning_background.red }} {{ settings.warning_background.green }} {{ settings.warning_background.blue }};
+    --warning-text: {{ settings.warning_color.red }} {{ settings.warning_color.green }} {{ settings.warning_color.blue }};
+    --error-background: {{ settings.error_background.red }} {{ settings.error_background.green }} {{ settings.error_background.blue }};
+    --error-text: {{ settings.error_color.red }} {{ settings.error_color.green }} {{ settings.error_color.blue }};
+
+    /* Product colors */
+    --on-sale-text: {{ settings.on_sale_color.red }} {{ settings.on_sale_color.green }} {{ settings.on_sale_color.blue }};
+    --on-sale-badge-background: {{ settings.on_sale_badge_background.red }} {{ settings.on_sale_badge_background.green }} {{ settings.on_sale_badge_background.blue }};
+    --on-sale-badge-text: {{ settings.on_sale_badge_text_color.red }} {{ settings.on_sale_badge_text_color.green }} {{ settings.on_sale_badge_text_color.blue }};
+    --sold-out-badge-background: {{ settings.sold_out_badge_background.red }} {{ settings.sold_out_badge_background.green }} {{ settings.sold_out_badge_background.blue }};
+    --sold-out-badge-text: {{ settings.sold_out_badge_text_color.red }} {{ settings.sold_out_badge_text_color.green }} {{ settings.sold_out_badge_text_color.blue }};
+    --primary-badge-background: {{ settings.primary_badge_background.red }} {{ settings.primary_badge_background.green }} {{ settings.primary_badge_background.blue }};
+    --primary-badge-text: {{ settings.primary_badge_text_color.red }} {{ settings.primary_badge_text_color.green }} {{ settings.primary_badge_text_color.blue }};
+    --star-color: {{ settings.star_color.red }} {{ settings.star_color.green }} {{ settings.star_color.blue }};
+    --product-card-background: {% if settings.product_card_background == blank %}0 0 0{% else %}{{ settings.product_card_background.red }} {{ settings.product_card_background.green }} {{ settings.product_card_background.blue }}{% endif %};
+    --product-card-text: {{ settings.product_card_text_color.red }} {{ settings.product_card_text_color.green }} {{ settings.product_card_text_color.blue }};
+
+    /* Header colors */
+    --header-background: {{ settings.header_background.red }} {{ settings.header_background.green }} {{ settings.header_background.blue }};
+    --header-text: {{ settings.header_text_color.red }} {{ settings.header_text_color.green }} {{ settings.header_text_color.blue }};
+
+    /* Footer colors */
+    --footer-background: {{ settings.footer_background.red }} {{ settings.footer_background.green }} {{ settings.footer_background.blue }};
+    --footer-text: {{ settings.footer_text_color.red }} {{ settings.footer_text_color.green }} {{ settings.footer_text_color.blue }};
+
+    /* Rounded variables (used for border radius) */
+    --rounded-xs: {{ settings.block_border_radius | divided_by: 5 | at_most: 2 }}px;
+    --rounded-sm: {{ settings.block_border_radius | divided_by: 2 }}px;
+    --rounded: {{ settings.block_border_radius }}px;
+    --rounded-lg: {{ settings.block_border_radius | times: 2 }}px;
+    --rounded-full: 9999px;
+
+    --rounded-button: {{ button_radius }}rem;
+    --rounded-input: {{ input_radius }}rem;
+
+    /* Box shadow */
+    --shadow-sm: 0 2px 8px rgb(var(--text-primary) / 0.1);
+    --shadow: 0 5px 15px rgb(var(--text-primary) / 0.1);
+    --shadow-md: 0 5px 30px rgb(var(--text-primary) / 0.1);
+    --shadow-block: {{ settings.shadow_horizontal_offset }}px {{ settings.shadow_vertical_offset }}px {{ settings.shadow_blur }}px rgb(var(--text-primary) / {{ settings.shadow_opacity | divided_by: 100.0 }});
+
+    /**
+     * ---------------------------------------------------------------------
+     * OTHER
+     * ---------------------------------------------------------------------
+     */
+
+    --stagger-products-reveal-opacity: {% if settings.stagger_products_apparition %}0{% else %}1{% endif %};
+    --cursor-close-svg-url: url({{ 'cursor-close.svg' | asset_url }});
+    --cursor-zoom-in-svg-url: url({{ 'cursor-zoom-in.svg' | asset_url }});
+    --cursor-zoom-out-svg-url: url({{ 'cursor-zoom-out.svg' | asset_url }});
+    --checkmark-svg-url: url({{ 'checkmark.svg' | asset_url }});
+  }
+
+  [dir="rtl"]:root {
+    /* RTL support */
+    --transform-logical-flip: -1;
+    --transform-origin-start: right;
+    --transform-origin-end: left;
+  }
+
+  @media screen and (min-width: 700px) {
+    :root {
+      /* Typography (font size) */
+      --text-h0: {{ h0_d }};
+      --text-h1: {{ h1_d }};
+      --text-h2: {{ h2_d }};
+      --text-h3: 2rem;
+      --text-h4: 1.625rem;
+      --text-h5: 1.25rem;
+      --text-h6: 1.125rem;
+
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: {{ base_desktop }}rem;
+      --text-lg: 1.25rem;
+
+      /* Spacing */
+      --container-gutter: 2rem;
+      --section-outer-spacing-block: var(--spacing-16);
+      --section-inner-max-spacing-block: var(--spacing-12);
+      --section-inner-spacing-inline: var(--spacing-12);
+      --section-stack-spacing-block: var(--spacing-12);
+
+      /* Grid gutter */
+      --grid-gutter: var(--spacing-6);
+
+      /* Product list settings */
+      --product-list-row-gap: var(--spacing-12);
+
+      /* Form settings */
+      --input-gap: 1rem;
+      --input-height: 3.125rem;
+      --input-padding-inline: var(--spacing-5);
+    }
+  }
+
+  @media screen and (min-width: 1000px) {
+    :root {
+      /* Spacing settings */
+      --container-gutter: var(--spacing-12);
+      --section-outer-spacing-block: var(--spacing-18);
+      --section-inner-max-spacing-block: var(--spacing-16);
+      --section-inner-spacing-inline: var(--spacing-16);
+      --section-stack-spacing-block: var(--spacing-12);
+    }
+  }
+
+  @media screen and (min-width: 1150px) {
+    :root {
+      /* Spacing settings */
+      --container-gutter: var(--spacing-12);
+      --section-outer-spacing-block: var(--spacing-20);
+      --section-inner-max-spacing-block: var(--spacing-16);
+      --section-inner-spacing-inline: var(--spacing-16);
+      --section-stack-spacing-block: var(--spacing-12);
+    }
+  }
+
+  @media screen and (min-width: 1400px) {
+    :root {
+      /* Typography (font size) */
+      --text-h0: {{ h0_xl }};
+      --text-h1: {{ h1_xl }};
+      --text-h2: {{ h2_xl }};
+      --text-h3: 2.25rem;
+      --text-h4: 2rem;
+      --text-h5: 1.5rem;
+      --text-h6: 1.25rem;
+
+      --section-outer-spacing-block: var(--spacing-24);
+      --section-inner-max-spacing-block: var(--spacing-18);
+      --section-inner-spacing-inline: var(--spacing-18);
+    }
+  }
+
+  @media screen and (min-width: 1600px) {
+    :root {
+      --section-outer-spacing-block: var(--spacing-24);
+      --section-inner-max-spacing-block: var(--spacing-20);
+      --section-inner-spacing-inline: var(--spacing-20);
+    }
+  }
+
+  /**
+   * ---------------------------------------------------------------------
+   * LIQUID DEPENDANT CSS
+   *
+   * Our main CSS is Liquid free, but some very specific features depend on
+   * theme settings, so we have them here
+   * ---------------------------------------------------------------------
+   */
+  {%- if settings.button_hover_effect -%}@media screen and (pointer: fine) {
+        .button:not([disabled]):hover, .btn:not([disabled]):hover, .shopify-payment-button__button--unbranded:not([disabled]):hover {
+          --button-background-opacity: 0.85;
+        }
+
+        .button--subdued:not([disabled]):hover {
+          --button-background: var(--text-color) / .05 !important;
+        }
+      }
+  {%- endif -%}
+</style>

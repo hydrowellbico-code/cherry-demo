@@ -1,0 +1,91 @@
+{%- comment -%}Impact list collections page (/collections).{%- endcomment -%}
+<style>
+    #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: auto / repeat(1, minmax(0, 1fr));
+    }
+    @media screen and (min-width: 700px) {
+      #shopify-section-{{ section.id }} .collection-list {
+        --collection-list-grid: auto / repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media screen and (min-width: 1000px) {
+      #shopify-section-{{ section.id }} .collection-list {
+        --collection-list-grid: auto / repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media screen and (min-width: 1400px) {
+      #shopify-section-{{ section.id }} .collection-list {
+        --collection-list-grid: auto / repeat({{ section.settings.collections_per_row_desktop }}, minmax(0, 1fr));
+      }
+    }
+  </style>
+  <div class="container">
+    <div class="page-spacer">
+      <div class="v-stack gap-12">
+        <h1 class="h1 text-center">{{ section.settings.title | default: page_title | escape }}</h1><collection-list class="collection-list">
+        {%- if section.settings.collections == empty -%}
+          {%- assign listed = collections -%}
+        {%- else -%}
+          {%- assign listed = section.settings.collections -%}
+        {%- endif -%}
+        {%- for collection_item in listed -%}
+          {%- if collection_item.handle == 'all' or collection_item.handle == 'frontpage' -%}{%- continue -%}{%- endif -%}
+          {%- assign card_image = collection_item.featured_image | default: collection_item.products.first.featured_media.preview_image -%}
+          {%- assign overlay = section.settings.overlay_opacity | divided_by: 100.0 -%}
+<a href="{{ collection_item.url }}" class="collection-card" reveal-js>
+                <div class="content-over-media group rounded-sm" style="--content-over-media-overlay: 0 0 0 / {{ overlay }}">
+                  {%- if card_image != blank -%}
+                    {{- card_image | image_url: width: card_image.width | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 73vw, 480px', widths: '200,300,400,500,600,700,800,1000,1200', class: 'zoom-image', alt: '' -}}
+                  {%- else -%}
+                    {{- 'collection-1' | placeholder_svg_tag: 'placeholder' -}}
+                  {%- endif -%}
+                  <div class="collection-card__content-wrapper place-self-center text-center text-custom" style="--text-color: 255 255 255">
+                    <div class="collection-card__content">
+                      <p class="h2">{{ collection_item.title | escape }}</p>
+                    </div>{%- render 'icon', icon: 'circle-button-right-clipped' -%}</div>
+                </div>
+              </a>
+        {%- endfor -%}</collection-list></div>
+    </div>
+  </div>
+
+{% schema %}
+{
+  "name": "Collections list page",
+  "class": "shopify-section--main-list-collections",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "All collections"
+    },
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Collections",
+      "info": "Leave empty to show all collections"
+    },
+    {
+      "type": "range",
+      "id": "collections_per_row_desktop",
+      "label": "Collections per row (large screens)",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Image overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 30
+    }
+  ]
+}
+{% endschema %}

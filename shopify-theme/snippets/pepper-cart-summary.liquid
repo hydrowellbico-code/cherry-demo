@@ -1,0 +1,50 @@
+{%- comment -%}
+  Pieces of the Pepper-style cart shared by the drawer and the cart page.
+  part: 'bar'     free shipping message + progress bar (threshold in the shop currency, e.g. 79.9)
+  part: 'totals'  Subtotal (before discounts), one red row per discount — the automatic discounts allocated to lines
+                  (cart.discount_applications that are not cart level, e.g. "Buy 1, Get 1 FREE") then
+                  cart.cart_level_discount_applications — and the shipping row
+  Params: part, ss (section settings)
+{%- endcomment -%}
+{%- liquid
+  assign threshold_cents = ss.free_shipping_threshold | times: 100 | round
+  assign reached = false
+  if cart.total_price >= threshold_cents
+    assign reached = true
+  endif
+-%}
+{%- case part -%}
+  {%- when 'bar' -%}
+    {%- liquid
+      assign progress = 100.0
+      if threshold_cents > 0 and reached == false
+        assign progress = cart.total_price | times: 100.0 | divided_by: threshold_cents
+      endif
+      assign remaining = threshold_cents | minus: cart.total_price | money | replace: '$', '£'
+    -%}
+    {%- if ss.show_shipping_bar -%}
+      <div class="ppc-progress"><p class="ppc-bar{% if reached %} is-reached{% endif %}" style="--ppc-progress: {{ progress | round: 1 }}%;">
+        {%- if reached -%}{{ ss.shipping_reached }}{%- else -%}{{ ss.shipping_unreached | replace: '[amount]', remaining }}{%- endif -%}
+      </p></div>
+    {%- endif -%}
+  {%- when 'totals' -%}
+    {%- liquid
+      assign cart_level_titles = '|'
+      for application in cart.cart_level_discount_applications
+        assign cart_level_titles = cart_level_titles | append: application.title | append: '|'
+      endfor
+    -%}
+    <div class="ppc-totals">
+      <div class="ppc-row"><p>{{ ss.subtotal_label | escape }}</p><p>{{ cart.original_total_price | money | replace: '$', '£' }}</p></div>
+      {%- for application in cart.discount_applications -%}
+        {%- assign needle = '|' | append: application.title | append: '|' -%}
+        {%- unless cart_level_titles contains needle or application.total_allocated_amount == 0 -%}
+          <div class="ppc-row ppc-row--discount"><p>{{ application.title | strip | escape }}:</p><p>- {{ application.total_allocated_amount | money | replace: '$', '£' }}</p></div>
+        {%- endunless -%}
+      {%- endfor -%}
+      {%- for application in cart.cart_level_discount_applications -%}
+        <div class="ppc-row ppc-row--discount"><p>{{ application.title | strip | escape }}:</p><p>- {{ application.total_allocated_amount | money | replace: '$', '£' }}</p></div>
+      {%- endfor -%}
+      <div class="ppc-row ppc-row--shipping"><p>{{ ss.shipping_label | escape }}</p><p>{% if reached %}{{ ss.shipping_free | escape }}{% else %}{{ ss.shipping_calculated | escape }}{% endif %}</p></div>
+    </div>
+{%- endcase -%}

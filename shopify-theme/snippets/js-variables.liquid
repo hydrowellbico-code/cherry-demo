@@ -1,0 +1,52 @@
+<script>
+  // This allows to expose several variables to the global scope, to be used in scripts
+  window.themeVariables = {
+    settings: {
+      showPageTransition: {{ settings.show_page_transition | default: nil | json }},
+      staggerProductsApparition: {{ settings.stagger_products_apparition | json }},
+      reduceDrawerAnimation: {{ settings.reduce_drawer_animation | json }},
+      reduceMenuAnimation: {{ settings.reduce_menu_animation | json }},
+      headingApparition: {{ settings.heading_apparition | json }},
+      pageType: {{ request.page_type | json }},
+      moneyFormat: "£{" + "{amount}" + "}",
+      moneyWithCurrencyFormat: "£{" + "{amount}" + "} GBP",
+      currencyCodeEnabled: {{ settings.currency_code_enabled | json }},
+      cartType: {{ settings.cart_type | json }},
+      showDiscount: {{ settings.show_discount | json }},
+      discountMode: {{ settings.discount_mode | json }},
+      pageBackground: {{ settings.background | json }},
+      textColor: {{ settings.text_color | json }}
+    },
+
+    strings: {
+      accessibilityClose: {{ 'general.accessibility.close' | t | json }},
+      accessibilityNext: {{ 'general.accessibility.next' | t | json }},
+      accessibilityPrevious: {{ 'general.accessibility.previous' | t | json }},
+      closeGallery: {{ 'product.gallery.close' | t | json }},
+      zoomGallery: {{ 'product.gallery.zoom' | t | json }},
+      errorGallery: {{ 'product.gallery.error' | t | json }},
+      searchNoResults: {{ 'search.general.no_results' | t | json }},
+      addOrderNote: {{ 'cart.general.add_order_note' | t | json }},
+      editOrderNote: {{ 'cart.general.edit_order_note' | t | json }},
+      shippingEstimatorNoResults: {{ 'cart.shipping_estimator.no_results' | t | json }},
+      shippingEstimatorOneResult: {{ 'cart.shipping_estimator.one_result' | t | json }},
+      shippingEstimatorMultipleResults: {{ 'cart.shipping_estimator.multiple_results' | t | json }},
+      shippingEstimatorError: {{ 'cart.shipping_estimator.error' | t | json }}
+    },
+
+    breakpoints: {
+      'sm': 'screen and (min-width: 700px)',
+      'md': 'screen and (min-width: 1000px)',
+      'lg': 'screen and (min-width: 1150px)',
+      'xl': 'screen and (min-width: 1400px)',
+
+      'sm-max': 'screen and (max-width: 699px)',
+      'md-max': 'screen and (max-width: 999px)',
+      'lg-max': 'screen and (max-width: 1149px)',
+      'xl-max': 'screen and (max-width: 1399px)'
+    }
+  };
+
+  // For detecting native share
+  document.documentElement.classList.add(`native-share--${navigator.share ? 'enabled' : 'disabled'}`);
+</script>

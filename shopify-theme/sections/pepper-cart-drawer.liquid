@@ -1,0 +1,69 @@
+{%- comment -%}
+  Cart drawer with the design, layout and behaviour of wearpepper.com's cart (Pepper-style), Cherry content.
+  Same markup as the Next.js clone (src/lib/render/pepper-cart.ts), styles pepper-cart.css (scoped under .ppc),
+  behaviour pepper-cart.js: it answers Impact's cart events (cart:prepare-bundled-sections adds this section to every
+  /cart/add.js, variant:add opens the drawer, cart:change re-renders it from the returned sections, cart:refresh
+  re-fetches it), so the theme's product forms, quick buy, the Pepper product page and the bundle builder all drive it.
+  The header cart icon (aria-controls="cart-drawer") and `#cart-open` in the URL open it.
+{%- endcomment -%}
+{{ 'pepper-cart.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'pepper-cart.js' | asset_url }}" defer></script>
+<div id="cart-drawer" class="ppc ppc-drawer{% if cart.item_count == 0 %} is-empty{% endif %}" data-ppc-root="drawer" data-section-id="{{ section.id }}" data-ppc-adding="{{ section.settings.adding_label | escape }}" data-ppc-added="{{ section.settings.added_label | escape }}" role="dialog" aria-modal="true" aria-label="{{ section.settings.heading | escape }}" aria-hidden="true">
+<div class="ppc-overlay" data-ppc-close></div>
+<div class="ppc-inner" tabindex="-1">
+  <div class="ppc-head"><h2 class="ppc-heading">{{ section.settings.heading | escape }}</h2><button type="button" class="ppc-close" data-ppc-close aria-label="{{ section.settings.close_label | escape }}">{% render 'pepper-cart-icon', icon: 'close' %}</button></div>
+  {%- if cart.item_count == 0 -%}
+    <div class="ppc-empty"><div class="ppc-empty-inner"><h2 class="ppc-empty-title">{{ section.settings.empty_title | escape }}</h2><a class="ppc-btn" href="{{ section.settings.empty_button_link | default: routes.all_products_collection_url }}">{{ section.settings.empty_button_label | escape }}</a></div></div>
+  {%- else -%}
+    {% render 'pepper-cart-summary', part: 'bar', ss: section.settings %}
+    <div class="ppc-content"><div class="ppc-items">
+      {%- for item in cart.items -%}{% render 'pepper-cart-line', item: item, index: forloop.index, ss: section.settings %}{%- endfor -%}
+    </div></div>
+    {% render 'pepper-cart-upsells', ss: section.settings %}
+    <div class="ppc-foot">
+      {% render 'pepper-cart-summary', part: 'totals', ss: section.settings %}
+      <form action="{{ routes.cart_url }}" method="POST" class="ppc-ctas"><button type="submit" name="checkout" class="ppc-checkout">{{ section.settings.checkout_label | escape }} - {{ cart.total_price | money | replace: '$', '£' }}</button><a href="{{ section.settings.secondary_link | default: routes.cart_url }}" class="ppc-secondary">{{ section.settings.secondary_label | escape }}</a></form>
+    </div>
+  {%- endif -%}
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer (Pepper)",
+  "class": "shopify-section--pepper-cart-drawer",
+  "settings": [
+    { "type": "paragraph", "content": "Layout and behaviour of wearpepper.com's cart drawer. The Buy 1, Get 1 FREE display comes from Shopify's automatic discount (Discounts → Buy X get Y)." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Cart" },
+    { "type": "text", "id": "close_label", "label": "Close button label (accessibility)", "default": "Close cart" },
+    { "type": "header", "content": "Free shipping" },
+    { "type": "checkbox", "id": "show_shipping_bar", "label": "Show free shipping bar", "default": true },
+    { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold", "info": "In the shop currency (e.g. 79.9)", "default": 79.9 },
+    { "type": "text", "id": "shipping_unreached", "label": "Message below the threshold", "info": "[amount] = amount left to spend", "default": "Spend <b>[amount]</b> more and get free shipping!" },
+    { "type": "text", "id": "shipping_reached", "label": "Message when reached", "default": "You are eligible for free shipping." },
+    { "type": "header", "content": "Line items" },
+    { "type": "text", "id": "remove_label", "label": "Remove label", "default": "Remove" },
+    { "type": "header", "content": "Upsells" },
+    { "type": "checkbox", "id": "show_upsells", "label": "Show upsells", "default": true },
+    { "type": "text", "id": "upsell_heading", "label": "Heading", "default": "Trending this month" },
+    { "type": "product_list", "id": "upsell_products", "label": "Products", "info": "Products already in the cart and sold-out products are skipped", "limit": 12 },
+    { "type": "collection", "id": "upsell_collection", "label": "Collection (when no products are picked)" },
+    { "type": "range", "id": "upsell_limit", "label": "Number of products", "min": 1, "max": 12, "step": 1, "default": 4 },
+    { "type": "text", "id": "add_label", "label": "Button label", "default": "Add to cart" },
+    { "type": "text", "id": "adding_label", "label": "Button label while adding", "default": "Adding..." },
+    { "type": "text", "id": "added_label", "label": "Button label once added", "default": "Added!" },
+    { "type": "header", "content": "Totals" },
+    { "type": "text", "id": "subtotal_label", "label": "Subtotal label", "default": "Subtotal:" },
+    { "type": "text", "id": "shipping_label", "label": "Shipping label", "default": "Shipping:" },
+    { "type": "text", "id": "shipping_free", "label": "Shipping value (threshold reached)", "default": "FREE" },
+    { "type": "text", "id": "shipping_calculated", "label": "Shipping value (below the threshold)", "default": "Calculated at checkout" },
+    { "type": "text", "id": "checkout_label", "label": "Checkout button", "info": "Followed by - total", "default": "Checkout" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button", "default": "View cart" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary button link", "info": "Empty = cart page" },
+    { "type": "header", "content": "Empty cart" },
+    { "type": "text", "id": "empty_title", "label": "Text", "default": "Your cart is empty" },
+    { "type": "text", "id": "empty_button_label", "label": "Button label", "default": "Continue shopping" },
+    { "type": "url", "id": "empty_button_link", "label": "Button link" }
+  ]
+}
+{% endschema %}

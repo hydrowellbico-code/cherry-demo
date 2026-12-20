@@ -1,0 +1,20 @@
+{%- comment -%}
+  Impact free shipping bar. - threshold (number, cents in the cart currency)
+  The <free-shipping-bar> element re-computes the message on cart change (theme.js).
+{%- endcomment -%}
+{%- liquid
+  assign remaining = threshold | minus: cart.total_price
+  assign remaining_money = remaining | money | replace: '$', '£'
+  assign remaining_html = '<span class="bold text-accent">' | append: remaining_money | append: '</span>'
+  assign js_placeholder = '{' | append: '{ remaining_amount }' | append: '}'
+  assign unreached_message = 'cart.general.free_shipping_remaining_html' | t: remaining_amount: js_placeholder
+-%}
+<free-shipping-bar class="free-shipping-bar" threshold="{{ threshold }}" total-price="{{ cart.total_price }}" reached-message="{{ 'cart.general.free_shipping_reached' | t | escape }}" unreached-message="{{ unreached_message | strip_html | escape }}">
+  {%- if remaining <= 0 -%}
+    <span>{{ 'cart.general.free_shipping_reached' | t }}</span>
+  {%- else -%}
+    <span>{{ 'cart.general.free_shipping_remaining_html' | t: remaining_amount: remaining_html }}</span>
+  {%- endif %}
+
+    <progress-bar class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{{ threshold }}" aria-valuenow="{{ cart.total_price }}"></progress-bar>
+  </free-shipping-bar>

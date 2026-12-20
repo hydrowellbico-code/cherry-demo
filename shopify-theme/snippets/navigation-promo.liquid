@@ -1,0 +1,116 @@
+{%- comment -%}
+  Mega menu promo images (Impact "navigation-promo", grid mode) with the Kopstorm title + description.
+  - block (mega_menu block, required)
+  - promo_id (string): id of the wrapper
+  - context: 'menu' | 'drawer'
+{%- endcomment -%}
+{%- liquid
+  assign image_count = 0
+  for i in (1..4)
+    assign image_key = 'image_' | append: i
+    if block.settings[image_key] != blank
+      assign image_count = image_count | plus: 1
+    endif
+  endfor
+-%}
+{%- if image_count > 0 -%}
+<style>
+  #{{ promo_id }} {
+    --navigation-promo-grid: 
+  
+    auto / repeat({{ image_count }}, minmax(var(--mega-menu-promo-grid-image-min-width), var(--mega-menu-promo-grid-image-max-width)))
+
+  
+;
+    --mega-menu-promo-grid-image-max-width: 300px;
+    --mega-menu-promo-grid-image-min-width: 172px;
+    --promo-heading-font-size: var(--text-h5);
+    --content-over-media-row-gap: var(--spacing-3);
+    --content-over-media-column-gap: var(--spacing-4);--navigation-promo-gap: var(--spacing-2);
+      --panel-wrapper-justify-content: flex-start;}
+
+  #{{ promo_id }} .navigation-promo__carousel-controls {inset-block-end: var(--content-over-media-column-gap);}
+
+  @media screen and (min-width:700px) {
+    #{{ promo_id }} {--promo-heading-font-size: var(--text-h6);--mega-menu-promo-grid-image-min-width: 192px;
+      --content-over-media-row-gap: var(--spacing-4);
+      --content-over-media-column-gap: var(--spacing-5);
+    }
+  }
+  {%- if context == 'drawer' -%}@media screen and (min-width: 1150px) {
+      #{{ promo_id }} {
+        --promo-heading-font-size: var(--text-h5);
+        --content-over-media-row-gap: var(--spacing-5);
+        --content-over-media-column-gap: var(--spacing-7);
+        --mega-menu-promo-grid-image-min-width: 220px;
+
+      
+      }
+    }
+  {%- else -%}@media screen and (min-width: 1150px) {
+      #{{ promo_id }} {
+        --promo-heading-font-size: var(--text-h4);
+        --promo-heading-line-height: 1.3;
+        --navigation-promo-gap: var(--spacing-4);
+        --mega-menu-promo-grid-image-min-width: 220px;
+      }
+
+      
+        #{{ promo_id }} {
+          --content-over-media-row-gap: var(--spacing-6);
+          --content-over-media-column-gap: var(--spacing-8);
+        }
+      
+    }
+
+    @media screen and (min-width: 1400px) {
+      #{{ promo_id }} {
+        --mega-menu-promo-grid-image-max-width: 360px;
+        {%- if has_links %}
+
+        
+          --promo-heading-font-size: var(--text-h5);
+          --promo-heading-line-height: 1.4;
+        {%- endif %}
+      }
+      {%- if has_links %}
+
+      
+        #{{ promo_id }} {
+          --content-over-media-row-gap: var(--spacing-5);
+          --content-over-media-column-gap: var(--spacing-6);
+        }
+      {%- endif %}
+    }
+  {%- endif -%}</style><div class="navigation-promo__wrapper  " id="{{ promo_id }}"><div class="navigation-promo navigation-promo--grid scroll-area bleed">
+  {%- for i in (1..4) -%}
+    {%- liquid
+      assign image_key = 'image_' | append: i
+      assign heading_key = 'image_' | append: i | append: '_heading'
+      assign text_key = 'image_' | append: i | append: '_text'
+      assign link_key = 'image_' | append: i | append: '_link'
+      assign image = block.settings[image_key]
+      if context == 'drawer'
+        assign promo_sizes = '(max-width: 699px) 172px, (max-width: 1149px) 192px,220px'
+      else
+        assign promo_sizes = '(max-width: 699px) 172px, (max-width: 1149px) 192px,minmax(220px, 440px)'
+      endif
+    -%}
+    {%- if image != blank %}
+      <{% if block.settings[link_key] != blank %}a href="{{ block.settings[link_key] }}"{% else %}div{% endif %} class="mega-block">
+
+      <div
+         class="content-over-media rounded-sm group "
+         style="--text-color: 255 255 255; grid-area: ;">
+        {{- image | image_url: width: image.width | image_tag: loading: 'lazy', sizes: promo_sizes, widths: '200,300,400,500,600,800,1000', class: 'zoom-image', alt: '' -}}
+      </div><div class="place-self-end-start text-custom">
+            <p class="megalink bold" style="font-size: var(--promo-heading-font-size); line-height: var(--promo-heading-line-height, 1.4)">{{ block.settings[heading_key] }}</p>
+            {%- if block.settings[text_key] != blank %}
+            <p style="      text-transform: math-auto;  font-size: 14px;
+    margin-top: 5px;">{{ block.settings[text_key] }}</p>
+            {%- endif %}
+          </div></{% if block.settings[link_key] != blank %}a{% else %}div{% endif %}>
+    {%- endif -%}
+  {%- endfor %}
+    </div></div>
+{%- endif -%}

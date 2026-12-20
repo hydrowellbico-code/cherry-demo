@@ -1,0 +1,92 @@
+{%- comment -%}
+  Pepper-style cart line (drawer + cart page). Same markup as the Next.js clone (src/lib/render/pepper-cart.ts lineItem).
+  Shopify splits the "Buy 1, Get 1 FREE" automatic discount into separate lines by allocation; each allocation of
+  `item.line_level_discount_allocations` is printed under the options (Pepper's red discount style).
+  Params: item, index, ss (section settings: remove_label)
+{%- endcomment -%}
+{%- liquid
+  assign grouped = false
+  for tag in item.product.tags
+    assign tag_start = tag | slice: 0, 5
+    if tag_start == 'group'
+      assign grouped = true
+    endif
+  endfor
+  assign title_parts = item.product.title | split: ' - '
+  if grouped and title_parts.size > 1
+    assign item_name = title_parts.first
+    assign color_prefix = item_name | append: ' - '
+    assign item_color = item.product.title | remove_first: color_prefix
+  else
+    assign item_name = item.product.title
+    assign item_color = ''
+  endif
+  assign item_size = ''
+  unless item.product.has_only_default_variant
+    assign item_size = item.variant.options | join: ''
+  endunless
+  assign item_label = item.product.title
+  if item_size != ''
+    assign item_label = item_label | append: ' - ' | append: item.variant.title
+  endif
+
+  assign kind = 'plain'
+  if item.line_level_discount_allocations.size > 0
+    assign kind = 'buy'
+    if item.final_price < item.original_price
+      assign kind = 'free'
+    endif
+  endif
+
+  assign struck = nil
+  if item.final_price < item.original_price
+    assign struck = item.original_price
+  elsif item.variant.compare_at_price > item.original_price
+    assign struck = item.variant.compare_at_price
+  endif
+
+  assign qty_max = nil
+  if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny'
+    assign qty_max = item.variant.inventory_quantity
+  endif
+  assign item_url = item.url
+-%}
+<div class="ppc-item" data-ppc-line="{{ item.key }}" data-ppc-index="{{ index }}" data-ppc-kind="{{ kind }}">
+  <a href="{{ item_url }}" class="ppc-item-media" tabindex="-1" aria-hidden="true">
+    {%- if item.image != blank -%}
+      <img src="{{ item.image | image_url: width: 228 }}" alt="{{ item.image.alt | default: item.product.title | escape }}" width="{{ item.image.width }}" height="{{ item.image.height }}" loading="lazy" sizes="114px">
+    {%- endif -%}
+  </a>
+  <div class="ppc-item-details">
+    <div class="ppc-item-content">
+      <a href="{{ item_url }}" class="ppc-item-name">{{ item_name | escape }}</a>
+      <div class="ppc-item-price">
+        <span class="ppc-price{% if item.final_price < item.original_price %} ppc-price--free{% endif %}"><span class="ppc-sr-only">{% if struck %}Sale price{% else %}Regular price{% endif %}</span>{{ item.final_price | money | replace: '$', '£' }}</span>
+        {%- if struck -%}<s class="ppc-price-compare"><span class="ppc-sr-only">Regular price</span>{{ struck | money | replace: '$', '£' }}</s>{%- endif -%}
+      </div>
+      {%- if item_size != '' or item_color != '' -%}
+        <div class="ppc-item-options">
+          {%- if item_size != '' %}<span class="ppc-item-option">{{ item_size | escape }}</span>{% endif -%}
+          {%- if item_color != '' %}<span class="ppc-item-option">{{ item_color | escape }}</span>{% endif -%}
+        </div>
+      {%- endif -%}
+      {%- for property in item.properties -%}
+        {%- assign property_first_char = property.first | slice: 0 -%}
+        {%- if property.last != blank and property_first_char != '_' -%}
+          <p class="ppc-item-prop">{{ property.first | escape }}: {{ property.last | escape }}</p>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for allocation in item.line_level_discount_allocations -%}
+        <p class="ppc-item-discount">{% render 'pepper-cart-icon', icon: 'tag' %}<span>{{ allocation.discount_application.title | strip | escape }} (-{{ allocation.amount | money | replace: '$', '£' }})</span></p>
+      {%- endfor -%}
+    </div>
+    <div class="ppc-item-footer">
+      <div class="ppc-qty">
+        <button type="button" class="ppc-qty-btn" data-ppc-step="-1"><span class="ppc-sr-only">Decrease quantity for {{ item_label | escape }}</span>{% render 'pepper-cart-icon', icon: 'minus' %}</button>
+        <input class="ppc-qty-input" type="number" inputmode="numeric" min="0" step="1"{% if qty_max %} max="{{ qty_max }}"{% endif %} value="{{ item.quantity }}" aria-label="Quantity for {{ item_label | escape }}" data-ppc-qty>
+        <button type="button" class="ppc-qty-btn" data-ppc-step="1"><span class="ppc-sr-only">Increase quantity for {{ item_label | escape }}</span>{% render 'pepper-cart-icon', icon: 'plus' %}</button>
+      </div>
+      <button type="button" class="ppc-remove" data-ppc-remove aria-label="{{ ss.remove_label | escape }} {{ item_label | escape }}">{{ ss.remove_label | escape }}</button>
+    </div>
+  </div>
+</div>

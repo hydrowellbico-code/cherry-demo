@@ -1,0 +1,85 @@
+{%- comment -%}Impact article page with comments.{%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} {
+    --page-max-width: 80ch;
+  }
+</style>
+<article class="container">
+  <div class="page-spacer">
+    <div class="page v-stack gap-8">
+      <div class="v-stack gap-4 text-center">
+        {%- if section.settings.show_date -%}<p class="text-sm text-subdued">{{ article.published_at | time_tag: format: 'date' }}</p>{%- endif -%}
+        <h1 class="h1">{{ article.title | escape }}</h1>
+        {%- if section.settings.show_author -%}<p class="text-subdued">{{ 'blog.article.written_by' | t: author: article.author }}</p>{%- endif -%}
+      </div>
+      {%- if article.image and section.settings.show_image -%}
+        {{ article.image | image_url: width: article.image.width | image_tag: sizes: '(max-width: 999px) 100vw, 900px', widths: '400,600,800,1000,1200,1400,1600', class: 'rounded' }}
+      {%- endif -%}
+      <div class="prose">{{ article.content }}</div>
+
+      {%- if blog.comments_enabled? -%}
+        <div class="v-stack gap-6">
+          {%- if article.comments_count > 0 -%}
+            <p class="h4">{{ 'blog.comments.count' | t: count: article.comments_count }}</p>
+            {%- paginate article.comments by 10 -%}
+              {%- for comment in article.comments -%}
+                <div class="v-stack gap-2 border-t pt-4">
+                  <p class="bold">{{ comment.author }} <span class="text-subdued text-sm">{{ comment.created_at | time_tag: format: 'date' }}</span></p>
+                  <div class="prose">{{ comment.content }}</div>
+                </div>
+              {%- endfor -%}
+              {%- render 'pagination', paginate: paginate -%}
+            {%- endpaginate -%}
+          {%- endif -%}
+          {%- form 'new_comment', article, class: 'form' -%}
+            <p class="h4">{{ 'blog.comments.title' | t }}</p>
+            {%- if form.posted_successfully? -%}
+              <div class="banner banner--success" role="alert">{% if blog.moderated? %}{{ 'blog.comments.success_moderated' | t }}{% else %}{{ 'blog.comments.success' | t }}{% endif %}</div>
+            {%- endif -%}
+            {%- if form.errors -%}<div class="banner banner--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+            <div class="fieldset">
+              <div class="form-control"><input id="comment-author" class="input is-floating" type="text" name="comment[author]" placeholder=" " value="{{ form.author }}" required><label for="comment-author" class="floating-label">{{ 'blog.comments.name' | t }}</label></div>
+              <div class="form-control"><input id="comment-email" class="input is-floating" type="email" name="comment[email]" placeholder=" " value="{{ form.email }}" required><label for="comment-email" class="floating-label">{{ 'blog.comments.email' | t }}</label></div>
+              <div class="form-control"><textarea id="comment-body" class="input is-floating" name="comment[body]" rows="5" placeholder=" " required>{{ form.body }}</textarea><label for="comment-body" class="floating-label">{{ 'blog.comments.message' | t }}</label></div>
+            </div>
+            {%- capture post_label -%}{{ 'blog.comments.submit' | t }}{%- endcapture -%}
+            {%- render 'button', type: 'submit', content: post_label, size: 'xl' -%}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+
+      <div class="text-center">
+        {%- capture back_label -%}{{ 'blog.article.back_to_blog' | t: title: blog.title }}{%- endcapture -%}
+        {%- render 'button', href: blog.url, content: back_label, size: 'lg', secondary: true -%}
+      </div>
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Blog post",
+  "class": "shopify-section--main-article",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show featured image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

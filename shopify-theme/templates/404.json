@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "title": "Page not found",
+        "button_text": "Continue shopping",
+        "button_link": "shopify://collections/cherry-bestsellers"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

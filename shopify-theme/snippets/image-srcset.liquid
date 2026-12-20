@@ -1,0 +1,6 @@
+{%- comment -%}Builds a srcset attribute value. - image (required) - widths (comma separated){%- endcomment -%}
+{%- assign width_list = widths | default: '200,400,600,800,1000,1200,1400,1600' | split: ',' -%}
+{%- for w in width_list -%}
+  {%- assign w_int = w | plus: 0 -%}
+  {%- if w_int <= image.width -%}{{ image | image_url: width: w_int }} {{ w_int }}w{% unless forloop.last %}, {% endunless %}{%- endif -%}
+{%- endfor -%}

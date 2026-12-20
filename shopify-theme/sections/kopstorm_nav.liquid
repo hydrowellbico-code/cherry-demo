@@ -1,0 +1,141 @@
+{%- comment -%}Kopstorm anchor pills navigation (fit guide).{%- endcomment -%}
+<style>
+      #shopify-section-{{ section.id }} .section {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  .button-container {
+        display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;    
+    justify-content: center;
+  }
+  .button-tab {
+    border: 1px solid black;
+    color: black;
+    padding: 5px 14px;
+    border-radius: 500px;
+    font-size: 14px;
+  }
+  @media screen and (max-width: 1000px) {
+     .button-container {
+        display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;    
+    justify-content: center;
+  }    .offer-inner h5, .h2 {
+        font-size: 25px !important;
+    }
+    .button-tab {
+    border: 1px solid black;
+    color: black;
+    padding: 4px 10px;
+    border-radius: 500px;
+    font-size: 12px;
+}
+        #shopify-section-{{ section.id }} .section {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;;
+  }
+  }
+</style>
+
+<div class="section">
+<div class="button-container">
+{%- for block in section.blocks %}
+<a href="{{ block.settings.link }}" class="button-tab" {{ block.shopify_attributes }}>
+{{ block.settings.label | escape }}
+</a>
+{%- endfor %}
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "Kopstorm anchor nav",
+  "class": "navtabs",
+  "tag": "section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 10
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Size Charts"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Link or #anchor",
+          "default": "#size"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kopstorm anchor nav",
+      "blocks": [
+        {
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

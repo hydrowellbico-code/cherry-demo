@@ -1,0 +1,394 @@
+{%- comment -%}Kopstorm feature grid + before/after comparison slider (fit guide).{%- endcomment -%}
+<style data-shopify>
+    #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 1000px) {
+        #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;;
+  }
+  }
+
+  .feature-image {
+    max-width: 100px;
+    border-radius: var(--rounded);
+}
+  
+.comparison-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+@media screen and (max-width: 768px) {
+  .comparison-section {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.features-column {
+    padding-right: 20px;
+    text-align: center;
+}
+
+@media screen and (max-width: 768px) {
+  .features-column {
+    padding-right: 0;
+  }
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: {{ section.settings.title_color }};
+}
+
+@media screen and (max-width: 440px) {
+  .section-title {
+    font-size: 24px;
+  }
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: rgba(51, 51, 51, 0.8);
+  margin-bottom: 40px;
+  line-height: 1.5;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+      margin-top: 50px;
+}
+
+@media screen and (max-width: 440px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.feature-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.feature-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.feature-description {
+  font-size: 14px;
+  line-height: 1.5;
+    max-width: 200px;
+}
+
+.comparison-column {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* This ensures the container maintains a 1:1 aspect ratio */
+.comparison-slider {
+  position: relative;
+  width: 100%;
+  padding-bottom: 100%; /* Creates a perfect square (1:1 aspect ratio) */
+  height: 0; /* Height is controlled by padding-bottom */
+  overflow: hidden;
+}
+
+.slider-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider-image.after {
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+}
+
+.slider-handle {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+  cursor: ew-resize;
+  transform: translateX(-50%);
+}
+
+.slider-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-arrows {
+  color: ;
+  font-size: 18px;
+}
+
+.image-label {
+  position: absolute;
+  top: 20px;
+  padding: 4px 12px;
+  background: {{ section.settings.label_background }};
+  color: #1a1a1a;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+.label-before {
+  left: 20px;
+}
+
+.label-after {
+  right: 20px;
+}
+</style>
+
+<section id="compare" class=" comparison-section" >
+  <div class="features-column">
+    <div class="prose">
+    <h2 class="h3">{{ section.settings.title | escape }}</h2>
+    <p class="section-subtitle">{{ section.settings.subtitle | escape }}</p>
+    </div>
+    
+    <div class="features-grid">
+    {%- for block in section.blocks %}
+          <div class="feature-card" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200,300,400', class: 'feature-image', alt: block.settings.text }}
+              {%- endif %}
+            <p class="feature-description">{{ block.settings.text | escape }}</p>
+          </div>
+    {%- endfor %}
+    </div>
+  </div>
+
+  <div class="comparison-column">
+    <div class="comparison-slider">
+      
+        {%- if section.settings.before_image != blank -%}{{ section.settings.before_image | image_url: width: 1500 | image_tag: widths: '400,600,800,1000,1200,1500', class: 'slider-image before', alt: '' }}{%- endif -%}
+      
+
+      
+        {%- if section.settings.after_image != blank -%}{{ section.settings.after_image | image_url: width: 1500 | image_tag: widths: '400,600,800,1000,1200,1500', class: 'slider-image after', alt: '' }}{%- endif -%}
+      
+
+      <div class="slider-handle">
+        <div class="slider-button">
+          <span class="slider-arrows">⇄</span>
+        </div>
+      </div>
+
+      
+      
+      
+    </div>
+  </div>
+</section>
+
+<script>
+  class ComparisonSlider {
+    constructor(element) {
+      this.slider = element;
+      this.handle = element.querySelector('.slider-handle');
+      this.afterImage = element.querySelector('.slider-image.after');
+      this.isDragging = false;
+
+      this.initializeEvents();
+    }
+
+    initializeEvents() {
+      this.handle.addEventListener('mousedown', () => this.isDragging = true);
+      this.handle.addEventListener('touchstart', (e) => {
+        this.isDragging = true;
+        e.preventDefault(); // Prevent scrolling when touching the handle
+      });
+
+      document.addEventListener('mousemove', (e) => this.updateSlider(e));
+      document.addEventListener('touchmove', (e) => this.updateSlider(e));
+
+      document.addEventListener('mouseup', () => this.isDragging = false);
+      document.addEventListener('touchend', () => this.isDragging = false);
+
+      this.handle.addEventListener('dragstart', (e) => e.preventDefault());
+    }
+
+    updateSlider(e) {
+      if (!this.isDragging) return;
+      
+      const sliderRect = this.slider.getBoundingClientRect();
+      const x = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+      let position = (x - sliderRect.left) / sliderRect.width;
+      
+      position = Math.max(0, Math.min(1, position));
+      
+      this.handle.style.left = `${position * 100}%`;
+      this.afterImage.style.clipPath = `polygon(${position * 100}% 0, 100% 0, 100% 100%, ${position * 100}% 100%)`;
+    }
+  }
+
+  // Initialize all comparison sliders on the page
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.comparison-slider').forEach(slider => {
+      new ComparisonSlider(slider);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Kopstorm before/after",
+  "class": "section",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Bras, The Cherry Way"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Your old bras don't fit because they weren't designed for you. Cherry bras are."
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "Before image (left)"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "After image (right)"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "label_background",
+      "label": "Label background",
+      "default": "#ff0000"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Shallower cups, designed to hug your chest for a perfect fit."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kopstorm before/after",
+      "blocks": [
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

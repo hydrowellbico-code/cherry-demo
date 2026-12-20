@@ -1,0 +1,494 @@
+{%- comment -%}Kopstorm international size conversion table (accordion). One block per row, cells comma separated.{%- endcomment -%}
+<style data-shopify>
+  
+#shopify-section-{{ section.id }} .section {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+@media screen and (max-width: 1000px) {
+  #shopify-section-{{ section.id }} .section {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;;
+  }
+}
+
+.size-guide-section {
+  margin: 0 auto;
+}
+
+.accordion-container {
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  position: relative;
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0;
+  cursor: pointer;
+}
+
+.header-title {
+  font-size: 48px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.toggle-button {
+  width: 40px;
+  height: 40px;
+  background: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.toggle-button svg {
+  width: 24px;
+  height: 24px;
+  stroke: white;
+}
+
+.chart-container {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  transition: height 0.5s ease;
+}
+
+.size-chart-wrapper {
+  width: 90%;
+  position: relative;
+  margin: 0 auto;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 30px;
+}
+
+.unit-switcher {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 20px;
+  padding: 2px;
+}
+
+.unit-button {
+  padding: 4px 12px;
+  border-radius: 16px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: #666;
+  transition: all 0.2s ease;
+}
+
+.unit-button.active {
+  background: #000;
+  color: #fff;
+}
+
+.table-labels {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-description {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #555;
+}
+
+.size-chart {
+  width: 100%;
+  border-collapse: collapse;
+  opacity: 0.3;
+  transition: opacity 0.5s ease;
+}
+
+.size-chart th,
+.size-chart td {
+  padding: 12px!important;
+  text-align: center;
+  border: 1px solid #afafaf;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.size-chart th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+.size-chart td:first-child {
+  text-align: center;
+  font-weight: 600;
+  background-color: #f5f5f5;
+}
+
+.fade-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,1) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.accordion-container.open .toggle-button {
+  transform: rotate(180deg);
+}
+
+.accordion-container.open .chart-container {
+  height: auto;
+  padding-bottom: 40px;
+}
+
+.accordion-container.open .size-chart {
+  opacity: 1;
+}
+
+.accordion-container.open .fade-overlay {
+  opacity: 0;
+}
+
+.hidedesktop {
+  display: none;
+}
+
+.measurement-info {
+  margin: 20px 0;
+  padding: 15px;
+  background-color: #f5f5f5;
+  border-radius: 6px;
+}
+
+.measurement-info h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.measurement-info p {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@media screen and (max-width: 768px) {
+  .hidedesktop {
+    display: block;
+  }
+  
+  .size-chart-wrapper {
+    width: 100%;
+    margin-left: 0;
+  }
+  
+  .header-title {
+    font-size: 32px;
+  }
+  
+  .table-labels {
+    overflow-x: auto;
+    padding: 0;
+  }
+  
+  .size-chart {
+    min-width: 600px;
+  }
+  
+  .chart-header {
+    padding: 0 16px;
+  }
+}
+
+@media screen and (max-width: 440px) {
+  .header-title {
+    font-size: 24px;
+  }
+}
+</style>
+
+<section id="size-guide-{{ section.id }}" class="section size-guide-section" >
+  <div class="accordion-container">
+    <div class="accordion-header">
+      <h2 class="header-title">{{ section.settings.title | escape }}</h2>
+      <div class="toggle-button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="size-chart-wrapper">
+        <div class="chart-header">
+          
+        </div>
+
+        <!-- International Size Chart -->
+        <div class="table-labels tab-content active" id="international-tab-{{ section.id }}">
+          <div class="table-description">
+            {{ section.settings.description | escape }}
+          </div>
+          
+          <table class="size-chart">
+            <thead>
+              <tr>
+                {%- assign headers = section.settings.headers | split: ',' -%}
+                {%- for header in headers %}
+                <th>{{ header | strip }}</th>
+                {%- endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {%- for block in section.blocks -%}<tr {{ block.shopify_attributes }}>
+                    {%- assign cells = block.settings.cells | split: ',' -%}
+                    {%- for header in headers -%}
+                      {%- assign cell = cells[forloop.index0] | strip %}
+                    <td>{%- if cell != '-' -%}{{ cell }}{%- endif -%}</td>
+                    {%- endfor %}
+                  </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+          <div class="fade-overlay"></div>
+        </div>
+
+        <!-- Measurement Size Chart -->
+        <div class="table-labels tab-content" id="measurements-tab-{{ section.id }}">
+          <div class="table-description">
+            Find your size based on underbust and bust measurements
+          </div>
+          
+          
+          <div class="measurement-info">
+            <h3>How to measure:</h3>
+            <p>Underbust: Measure directly under your bust where your bra band sits, keeping the tape measure snug and level.</p>
+            <p>Bust: Measure around the fullest part of your bust while wearing a non-padded bra.</p>
+          </div>
+          
+          
+          <table class="size-chart">
+            <thead>
+              <tr>
+                <th></th>
+                <th>76-80cm<br>30-32"</th>
+                <th>81-84cm<br>32-33"</th>
+                <th>84-87cm<br>33-34"</th>
+                <th>87-90cm<br>34-35.5"</th>
+                <th>90-96cm<br>35.5-37.5"</th>
+                <th>96-101cm<br>37.5-40"</th>
+                <th>101-104cm<br>40-41"</th>
+                <th>104-108cm<br>41-42.5"</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="fade-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  // Use a unique section identifier to scope all selectors
+  const sectionId = '{{ section.id }}';
+  const sectionContainer = document.getElementById('size-guide-' + sectionId);
+  
+  if (!sectionContainer) return;
+  
+  // Scope selectors to this specific section
+  const accordion = sectionContainer.querySelector('.accordion-container');
+  const header = sectionContainer.querySelector('.accordion-header');
+  const container = sectionContainer.querySelector('.chart-container');
+  const tabButtons = sectionContainer.querySelectorAll('.unit-button');
+  const tabContents = sectionContainer.querySelectorAll('.tab-content');
+  
+  // Toggle accordion open/closed
+  header.addEventListener('click', function() {
+    accordion.classList.toggle('open');
+    
+    if (accordion.classList.contains('open')) {
+      const activeTab = sectionContainer.querySelector('.tab-content.active');
+      container.style.height = activeTab.offsetHeight + 80 + 'px';
+    } else {
+      container.style.height = '180px';
+    }
+  });
+
+  // Tab switching
+  tabButtons.forEach(function(button) {
+    button.addEventListener('click', function(e) {
+      // Prevent event from propagating
+      e.stopPropagation();
+      
+      // Update active button
+      tabButtons.forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      button.classList.add('active');
+      
+      // Show correct tab content
+      const tabId = button.dataset.tab + '-tab-' + sectionId;
+      tabContents.forEach(function(tab) {
+        tab.classList.remove('active');
+      });
+      document.getElementById(tabId).classList.add('active');
+      
+      // Update height if accordion is open
+      if (accordion.classList.contains('open')) {
+        const activeTab = sectionContainer.querySelector('.tab-content.active');
+        container.style.height = activeTab.offsetHeight + 80 + 'px';
+      }
+    });
+  });
+
+  // Highlight cells on hover
+  const tableCells = sectionContainer.querySelectorAll('.size-chart td:not(:first-child)');
+  
+  tableCells.forEach(function(cell) {
+    cell.addEventListener('mouseover', function() {
+      const cellText = cell.textContent.trim();
+      if (cellText && cellText !== '') {
+        tableCells.forEach(function(c) {
+          if (c.textContent.trim() === cellText) {
+            c.style.backgroundColor = '#e8f4e8';
+          }
+        });
+      }
+    });
+    
+    cell.addEventListener('mouseout', function() {
+      tableCells.forEach(function(c) {
+        c.style.backgroundColor = '';
+      });
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Kopstorm conversion chart",
+  "max_blocks": 30,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "International"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Find your equivalent bra size across different regions"
+    },
+    {
+      "type": "text",
+      "id": "headers",
+      "label": "Column headers",
+      "default": "US,Alpha,UK,EU,AUS,FR,ITLY,JP"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "cells",
+          "label": "Cells",
+          "info": "Comma separated",
+          "default": "30A,XXS,30A,65A,8A,80A,0A,65B"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kopstorm conversion chart",
+      "blocks": [
+        {
+          "type": "row"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

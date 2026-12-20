@@ -1,0 +1,1734 @@
+{
+ "account__login": {
+  "title": "",
+  "sections": []
+ },
+ "blogs__news": {
+  "title": "News",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514354001__main",
+    "type": "main",
+    "file": "blogs__news__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "cart": {
+  "title": "Your Shopping Cart",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514386769__main",
+    "type": "main",
+    "file": "cart__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "collections": {
+  "title": "Collections",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514747217__main",
+    "type": "main",
+    "file": "collections__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "collections__all": {
+  "title": "Products",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514419537__image_with_text_overlay_qXitMF",
+    "type": "image_with_text_overlay_qXitMF",
+    "file": "collections__all__04_image_with_text_overlay_qxitmf.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514419537__scrolling_text_pFxzKn",
+    "type": "scrolling_text_pFxzKn",
+    "file": "collections__all__05_scrolling_text_pfxzkn.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514419537__main",
+    "type": "main",
+    "file": "collections__all__06_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "collections__bestsellers": {
+  "title": "Bestsellers",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514419537__image_with_text_overlay_qXitMF",
+    "type": "image_with_text_overlay_qXitMF",
+    "file": "collections__bestsellers__04_image_with_text_overlay_qxitmf.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514419537__scrolling_text_pFxzKn",
+    "type": "scrolling_text_pFxzKn",
+    "file": "collections__bestsellers__05_scrolling_text_pfxzkn.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514419537__main",
+    "type": "main",
+    "file": "collections__bestsellers__06_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "collections__bundles-sets": {
+  "title": "Bundles & Sets",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514419537__image_with_text_overlay_qXitMF",
+    "type": "image_with_text_overlay_qXitMF",
+    "file": "collections__bundles-sets__04_image_with_text_overlay_qxitmf.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514419537__scrolling_text_pFxzKn",
+    "type": "scrolling_text_pFxzKn",
+    "file": "collections__bundles-sets__05_scrolling_text_pfxzkn.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514419537__main",
+    "type": "main",
+    "file": "collections__bundles-sets__06_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "collections__lift-up-bra": {
+  "title": "Lift Up Bra",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514419537__image_with_text_overlay_qXitMF",
+    "type": "image_with_text_overlay_qXitMF",
+    "file": "collections__lift-up-bra__04_image_with_text_overlay_qxitmf.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514419537__scrolling_text_pFxzKn",
+    "type": "scrolling_text_pFxzKn",
+    "file": "collections__lift-up-bra__05_scrolling_text_pfxzkn.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514419537__main",
+    "type": "main",
+    "file": "collections__lift-up-bra__06_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "collections__multiway-strapless-bra": {
+  "title": "Multiway Strapless Bra",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514419537__image_with_text_overlay_qXitMF",
+    "type": "image_with_text_overlay_qXitMF",
+    "file": "collections__multiway-strapless-bra__04_image_with_text_overlay_qxitmf.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514419537__scrolling_text_pFxzKn",
+    "type": "scrolling_text_pFxzKn",
+    "file": "collections__multiway-strapless-bra__05_scrolling_text_pfxzkn.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514419537__main",
+    "type": "main",
+    "file": "collections__multiway-strapless-bra__06_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "collections__shop-all": {
+  "title": "Shop All",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514419537__image_with_text_overlay_qXitMF",
+    "type": "image_with_text_overlay_qXitMF",
+    "file": "collections__shop-all__04_image_with_text_overlay_qxitmf.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514419537__scrolling_text_pFxzKn",
+    "type": "scrolling_text_pFxzKn",
+    "file": "collections__shop-all__05_scrolling_text_pfxzkn.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514419537__main",
+    "type": "main",
+    "file": "collections__shop-all__06_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "index": {
+  "title": "Cherry",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514714449__slideshow_9RyC7h",
+    "type": "slideshow_9RyC7h",
+    "file": "index__04_slideshow_9ryc7h.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514714449__scrolling_text_W7tpan",
+    "type": "scrolling_text_W7tpan",
+    "file": "index__05_scrolling_text_w7tpan.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514714449__featured_collection_CmfkGK",
+    "type": "featured_collection_CmfkGK",
+    "file": "index__06_featured_collection_cmfkgk.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514714449__kopstorm_bar_Q7Caf3",
+    "type": "kopstorm_bar_Q7Caf3",
+    "file": "index__07_kopstorm_bar_q7caf3.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514714449__collection_list_qygXet",
+    "type": "collection_list_qygXet",
+    "file": "index__08_collection_list_qygxet.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514714449__media_with_text_acYktQ",
+    "type": "media_with_text_acYktQ",
+    "file": "index__09_media_with_text_acyktq.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514714449__multi_column_HkX7E6",
+    "type": "multi_column_HkX7E6",
+    "file": "index__10_multi_column_hkx7e6.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514714449__faq_g6t3WQ",
+    "type": "faq_g6t3WQ",
+    "file": "index__11_faq_g6t3wq.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514714449__kopstorm_instagram_EmMiQK",
+    "type": "kopstorm_instagram_EmMiQK",
+    "file": "index__12_kopstorm_instagram_emmiqk.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "pages__announcement": {
+  "title": "Important Update",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514878289__main",
+    "type": "main",
+    "file": "pages__announcement__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "pages__collection-bundle": {
+  "title": "Mix and Match",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514878289__main",
+    "type": "main",
+    "file": "pages__collection-bundle__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "pages__contact-us": {
+  "title": "Contact Us",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514878289__main",
+    "type": "main",
+    "file": "pages__contact-us__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "pages__data-sharing-opt-out": {
+  "title": "Your Privacy Choices",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514878289__main",
+    "type": "main",
+    "file": "pages__data-sharing-opt-out__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "pages__our-story": {
+  "title": "Our Story",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514878289__main",
+    "type": "main",
+    "file": "pages__our-story__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "pages__privacy-policy": {
+  "title": "Privacy Policy",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514878289__main",
+    "type": "main",
+    "file": "pages__privacy-policy__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "pages__return-policy": {
+  "title": "Return Policy",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514878289__main",
+    "type": "main",
+    "file": "pages__return-policy__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "pages__shipping-policy": {
+  "title": "Shipping Policy",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514878289__main",
+    "type": "main",
+    "file": "pages__shipping-policy__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "pages__size-quiz": {
+  "title": "Size Quiz",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514845521__slideshow_FMrHge",
+    "type": "slideshow_FMrHge",
+    "file": "pages__size-quiz__04_slideshow_fmrhge.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514845521__kopstorm_nav_yXHYh6",
+    "type": "kopstorm_nav_yXHYh6",
+    "file": "pages__size-quiz__05_kopstorm_nav_yxhyh6.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514845521__kopstorm_usp_before_after_mxMAVc",
+    "type": "kopstorm_usp_before_after_mxMAVc",
+    "file": "pages__size-quiz__06_kopstorm_usp_before_after_mxmavc.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514845521__kopstorm_fit_overlay_NLWzTi",
+    "type": "kopstorm_fit_overlay_NLWzTi",
+    "file": "pages__size-quiz__07_kopstorm_fit_overlay_nlwzti.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514845521__kopstorm_calculator_cGJGde",
+    "type": "kopstorm_calculator_cGJGde",
+    "file": "pages__size-quiz__08_kopstorm_calculator_cgjgde.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514845521__kopstorm_fit_tab_QaTmBy",
+    "type": "kopstorm_fit_tab_QaTmBy",
+    "file": "pages__size-quiz__09_kopstorm_fit_tab_qatmby.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514845521__kopstorm_fit_tab_v2_mAVDRh",
+    "type": "kopstorm_fit_tab_v2_mAVDRh",
+    "file": "pages__size-quiz__10_kopstorm_fit_tab_v2_mavdrh.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514845521__featured_collection_W4WP43",
+    "type": "featured_collection_W4WP43",
+    "file": "pages__size-quiz__11_featured_collection_w4wp43.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "pages__terms-conditions": {
+  "title": "Terms & Conditions",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514878289__main",
+    "type": "main",
+    "file": "pages__terms-conditions__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "policies__privacy-policy": {
+  "title": "Privacy policy",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   },
+   {
+    "id": "main",
+    "type": "main",
+    "file": "policies__privacy-policy__main.html",
+    "group": false
+   }
+  ]
+ },
+ "products__lift-up-bra-black": {
+  "title": "Lift Up Bra - Black",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514976593__main",
+    "type": "main",
+    "file": "products__lift-up-bra-black__04_main.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__featured_collection_CmfkGK",
+    "type": "featured_collection_CmfkGK",
+    "file": "products__lift-up-bra-black__05_featured_collection_cmfkgk.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__kopstorm_bar_GJ3ypc",
+    "type": "kopstorm_bar_GJ3ypc",
+    "file": "products__lift-up-bra-black__06_kopstorm_bar_gj3ypc.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__multi_column_HkX7E6",
+    "type": "multi_column_HkX7E6",
+    "file": "products__lift-up-bra-black__07_multi_column_hkx7e6.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__faq_g6t3WQ",
+    "type": "faq_g6t3WQ",
+    "file": "products__lift-up-bra-black__08_faq_g6t3wq.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__kopstorm_instagram_EmMiQK",
+    "type": "kopstorm_instagram_EmMiQK",
+    "file": "products__lift-up-bra-black__09_kopstorm_instagram_emmiqk.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__1738703689fb9c2563",
+    "type": "1738703689fb9c2563",
+    "file": "products__lift-up-bra-black__10_1738703689fb9c2563.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__ss_product_reviews_RpRNx8",
+    "type": "ss_product_reviews_RpRNx8",
+    "file": "products__lift-up-bra-black__11_ss_product_reviews_rprnx8.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__ss_product_vidoes_dLqgYF",
+    "type": "ss_product_vidoes_dLqgYF",
+    "file": "products__lift-up-bra-black__12_ss_product_vidoes_dlqgyf.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "products__lift-up-bra-ecru": {
+  "title": "Lift Up Bra - Ecru",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514976593__main",
+    "type": "main",
+    "file": "products__lift-up-bra-ecru__04_main.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__featured_collection_CmfkGK",
+    "type": "featured_collection_CmfkGK",
+    "file": "products__lift-up-bra-ecru__05_featured_collection_cmfkgk.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__kopstorm_bar_GJ3ypc",
+    "type": "kopstorm_bar_GJ3ypc",
+    "file": "products__lift-up-bra-ecru__06_kopstorm_bar_gj3ypc.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__multi_column_HkX7E6",
+    "type": "multi_column_HkX7E6",
+    "file": "products__lift-up-bra-ecru__07_multi_column_hkx7e6.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__faq_g6t3WQ",
+    "type": "faq_g6t3WQ",
+    "file": "products__lift-up-bra-ecru__08_faq_g6t3wq.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__kopstorm_instagram_EmMiQK",
+    "type": "kopstorm_instagram_EmMiQK",
+    "file": "products__lift-up-bra-ecru__09_kopstorm_instagram_emmiqk.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__1738703689fb9c2563",
+    "type": "1738703689fb9c2563",
+    "file": "products__lift-up-bra-ecru__10_1738703689fb9c2563.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__ss_product_reviews_RpRNx8",
+    "type": "ss_product_reviews_RpRNx8",
+    "file": "products__lift-up-bra-ecru__11_ss_product_reviews_rprnx8.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__ss_product_vidoes_dLqgYF",
+    "type": "ss_product_vidoes_dLqgYF",
+    "file": "products__lift-up-bra-ecru__12_ss_product_vidoes_dlqgyf.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "products__lift-up-bra-nude": {
+  "title": "Lift Up Bra - Nude",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514976593__main",
+    "type": "main",
+    "file": "products__lift-up-bra-nude__04_main.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__featured_collection_CmfkGK",
+    "type": "featured_collection_CmfkGK",
+    "file": "products__lift-up-bra-nude__05_featured_collection_cmfkgk.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__kopstorm_bar_GJ3ypc",
+    "type": "kopstorm_bar_GJ3ypc",
+    "file": "products__lift-up-bra-nude__06_kopstorm_bar_gj3ypc.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__multi_column_HkX7E6",
+    "type": "multi_column_HkX7E6",
+    "file": "products__lift-up-bra-nude__07_multi_column_hkx7e6.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__faq_g6t3WQ",
+    "type": "faq_g6t3WQ",
+    "file": "products__lift-up-bra-nude__08_faq_g6t3wq.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__kopstorm_instagram_EmMiQK",
+    "type": "kopstorm_instagram_EmMiQK",
+    "file": "products__lift-up-bra-nude__09_kopstorm_instagram_emmiqk.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__1738703689fb9c2563",
+    "type": "1738703689fb9c2563",
+    "file": "products__lift-up-bra-nude__10_1738703689fb9c2563.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__ss_product_reviews_RpRNx8",
+    "type": "ss_product_reviews_RpRNx8",
+    "file": "products__lift-up-bra-nude__11_ss_product_reviews_rprnx8.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__ss_product_vidoes_dLqgYF",
+    "type": "ss_product_vidoes_dLqgYF",
+    "file": "products__lift-up-bra-nude__12_ss_product_vidoes_dlqgyf.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "products__lift-up-bra-trio-3-pack": {
+  "title": "Lift Up Bra - Trio (3 Pack)",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--25466054050129__main",
+    "type": "main",
+    "file": "products__lift-up-bra-trio-3-pack__04_main.html",
+    "group": false
+   },
+   {
+    "id": "template--25466054050129__featured_collection_CmfkGK",
+    "type": "featured_collection_CmfkGK",
+    "file": "products__lift-up-bra-trio-3-pack__05_featured_collection_cmfkgk.html",
+    "group": false
+   },
+   {
+    "id": "template--25466054050129__kopstorm_bar_GJ3ypc",
+    "type": "kopstorm_bar_GJ3ypc",
+    "file": "products__lift-up-bra-trio-3-pack__06_kopstorm_bar_gj3ypc.html",
+    "group": false
+   },
+   {
+    "id": "template--25466054050129__multi_column_HkX7E6",
+    "type": "multi_column_HkX7E6",
+    "file": "products__lift-up-bra-trio-3-pack__07_multi_column_hkx7e6.html",
+    "group": false
+   },
+   {
+    "id": "template--25466054050129__faq_g6t3WQ",
+    "type": "faq_g6t3WQ",
+    "file": "products__lift-up-bra-trio-3-pack__08_faq_g6t3wq.html",
+    "group": false
+   },
+   {
+    "id": "template--25466054050129__kopstorm_instagram_EmMiQK",
+    "type": "kopstorm_instagram_EmMiQK",
+    "file": "products__lift-up-bra-trio-3-pack__09_kopstorm_instagram_emmiqk.html",
+    "group": false
+   },
+   {
+    "id": "template--25466054050129__1738703689fb9c2563",
+    "type": "1738703689fb9c2563",
+    "file": "products__lift-up-bra-trio-3-pack__10_1738703689fb9c2563.html",
+    "group": false
+   },
+   {
+    "id": "template--25466054050129__ss_product_reviews_RpRNx8",
+    "type": "ss_product_reviews_RpRNx8",
+    "file": "products__lift-up-bra-trio-3-pack__11_ss_product_reviews_rprnx8.html",
+    "group": false
+   },
+   {
+    "id": "template--25466054050129__ss_product_vidoes_dLqgYF",
+    "type": "ss_product_vidoes_dLqgYF",
+    "file": "products__lift-up-bra-trio-3-pack__12_ss_product_vidoes_dlqgyf.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "products__multiway-strapless-bra-black-copy": {
+  "title": "Multiway Strapless Bra - Ecru",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514976593__main",
+    "type": "main",
+    "file": "products__multiway-strapless-bra-black-copy__04_main.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__featured_collection_CmfkGK",
+    "type": "featured_collection_CmfkGK",
+    "file": "products__multiway-strapless-bra-black-copy__05_featured_collection_cmfkgk.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__kopstorm_bar_GJ3ypc",
+    "type": "kopstorm_bar_GJ3ypc",
+    "file": "products__multiway-strapless-bra-black-copy__06_kopstorm_bar_gj3ypc.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__multi_column_HkX7E6",
+    "type": "multi_column_HkX7E6",
+    "file": "products__multiway-strapless-bra-black-copy__07_multi_column_hkx7e6.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__faq_g6t3WQ",
+    "type": "faq_g6t3WQ",
+    "file": "products__multiway-strapless-bra-black-copy__08_faq_g6t3wq.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__kopstorm_instagram_EmMiQK",
+    "type": "kopstorm_instagram_EmMiQK",
+    "file": "products__multiway-strapless-bra-black-copy__09_kopstorm_instagram_emmiqk.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__1738703689fb9c2563",
+    "type": "1738703689fb9c2563",
+    "file": "products__multiway-strapless-bra-black-copy__10_1738703689fb9c2563.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__ss_product_reviews_RpRNx8",
+    "type": "ss_product_reviews_RpRNx8",
+    "file": "products__multiway-strapless-bra-black-copy__11_ss_product_reviews_rprnx8.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__ss_product_vidoes_dLqgYF",
+    "type": "ss_product_vidoes_dLqgYF",
+    "file": "products__multiway-strapless-bra-black-copy__12_ss_product_vidoes_dlqgyf.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "products__multiway-strapless-bra-black": {
+  "title": "Multiway Strapless Bra - Black",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514976593__main",
+    "type": "main",
+    "file": "products__multiway-strapless-bra-black__04_main.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__featured_collection_CmfkGK",
+    "type": "featured_collection_CmfkGK",
+    "file": "products__multiway-strapless-bra-black__05_featured_collection_cmfkgk.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__kopstorm_bar_GJ3ypc",
+    "type": "kopstorm_bar_GJ3ypc",
+    "file": "products__multiway-strapless-bra-black__06_kopstorm_bar_gj3ypc.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__multi_column_HkX7E6",
+    "type": "multi_column_HkX7E6",
+    "file": "products__multiway-strapless-bra-black__07_multi_column_hkx7e6.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__faq_g6t3WQ",
+    "type": "faq_g6t3WQ",
+    "file": "products__multiway-strapless-bra-black__08_faq_g6t3wq.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__kopstorm_instagram_EmMiQK",
+    "type": "kopstorm_instagram_EmMiQK",
+    "file": "products__multiway-strapless-bra-black__09_kopstorm_instagram_emmiqk.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__1738703689fb9c2563",
+    "type": "1738703689fb9c2563",
+    "file": "products__multiway-strapless-bra-black__10_1738703689fb9c2563.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__ss_product_reviews_RpRNx8",
+    "type": "ss_product_reviews_RpRNx8",
+    "file": "products__multiway-strapless-bra-black__11_ss_product_reviews_rprnx8.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__ss_product_vidoes_dLqgYF",
+    "type": "ss_product_vidoes_dLqgYF",
+    "file": "products__multiway-strapless-bra-black__12_ss_product_vidoes_dlqgyf.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "products__multiway-strapless-bra-nude": {
+  "title": "Multiway Strapless Bra - Nude",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815514976593__main",
+    "type": "main",
+    "file": "products__multiway-strapless-bra-nude__04_main.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__featured_collection_CmfkGK",
+    "type": "featured_collection_CmfkGK",
+    "file": "products__multiway-strapless-bra-nude__05_featured_collection_cmfkgk.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__kopstorm_bar_GJ3ypc",
+    "type": "kopstorm_bar_GJ3ypc",
+    "file": "products__multiway-strapless-bra-nude__06_kopstorm_bar_gj3ypc.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__multi_column_HkX7E6",
+    "type": "multi_column_HkX7E6",
+    "file": "products__multiway-strapless-bra-nude__07_multi_column_hkx7e6.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__faq_g6t3WQ",
+    "type": "faq_g6t3WQ",
+    "file": "products__multiway-strapless-bra-nude__08_faq_g6t3wq.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__kopstorm_instagram_EmMiQK",
+    "type": "kopstorm_instagram_EmMiQK",
+    "file": "products__multiway-strapless-bra-nude__09_kopstorm_instagram_emmiqk.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__1738703689fb9c2563",
+    "type": "1738703689fb9c2563",
+    "file": "products__multiway-strapless-bra-nude__10_1738703689fb9c2563.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__ss_product_reviews_RpRNx8",
+    "type": "ss_product_reviews_RpRNx8",
+    "file": "products__multiway-strapless-bra-nude__11_ss_product_reviews_rprnx8.html",
+    "group": false
+   },
+   {
+    "id": "template--24815514976593__ss_product_vidoes_dLqgYF",
+    "type": "ss_product_vidoes_dLqgYF",
+    "file": "products__multiway-strapless-bra-nude__12_ss_product_vidoes_dlqgyf.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "search": {
+  "title": "Search",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815515042129__main",
+    "type": "main",
+    "file": "search__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ },
+ "search__q_q-bra": {
+  "title": "Search: 9 results found for \"bra\"",
+  "sections": [
+   {
+    "id": "sections--24815510356305__announcement-bar",
+    "type": "announcement-bar",
+    "file": "_group__announcement-bar.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815510356305__header",
+    "type": "header",
+    "file": "_group__header.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__cart-drawer",
+    "type": "cart-drawer",
+    "file": "_group__cart-drawer.html",
+    "group": true
+   },
+   {
+    "id": "sections--24815511634257__search-drawer",
+    "type": "search-drawer",
+    "file": "_group__search-drawer.html",
+    "group": true
+   },
+   {
+    "id": "template--24815515042129__main",
+    "type": "main",
+    "file": "search__q_q-bra__04_main.html",
+    "group": false
+   },
+   {
+    "id": "sections--24815510290769__footer",
+    "type": "footer",
+    "file": "_group__footer.html",
+    "group": true
+   }
+  ]
+ }
+}

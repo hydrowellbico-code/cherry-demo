@@ -1,0 +1,7 @@
+{%- comment -%}
+  Loox star rating placeholder. The Loox app script (app embed) turns it into stars + count.
+  Reads product.metafields.loox.avg_rating / num_reviews written by the Loox app.
+{%- endcomment -%}
+{%- if product.metafields.loox.num_reviews != blank or settings.loox_show_empty_rating -%}
+<div class="loox-rating" data-id="{{ product.id }}" data-rating="{{ product.metafields.loox.avg_rating | default: 0 }}" data-raters="{{ product.metafields.loox.num_reviews | default: 0 }}"></div>
+{%- endif -%}

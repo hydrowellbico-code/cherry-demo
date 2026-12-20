@@ -1,0 +1,16 @@
+{%- comment -%}
+  Impact accordion (<details is="accordion-disclosure">).
+  - title (string, required) - content (html, required)
+  - open (boolean) - id (string) - class (string, e.g. "product-info__accordion")
+  - with_icon_wrapper (boolean): wraps the title in .text-with-icon (product page)
+  - block (optional, for shopify_attributes)
+{%- endcomment -%}
+<details {% if id != blank %}id="{{ id }}" {% endif %}class="{{ class }} accordion  group" aria-expanded="{% if open %}true{% else %}false{% endif %}" is="accordion-disclosure" {% if open %}open{% endif %} {{ block.shopify_attributes }}>
+  <summary><div class="accordion__toggle bold">
+    {%- if with_icon_wrapper -%}<div class="text-with-icon"><span >{{ title }}</span>
+        </div>{%- else -%}<span >{{ title }}</span>{%- endif -%}
+    <span class="circle-chevron group-hover:colors group-expanded:colors group-expanded:rotate">{%- render 'icon', icon: 'plus' -%}</span>
+    </div>
+  </summary>
+  <div class="accordion__content">{{ content }}</div>
+</details>

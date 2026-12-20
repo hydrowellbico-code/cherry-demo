@@ -1,0 +1,284 @@
+{
+  "general": {
+    "accessibility": {
+      "close": "Sluiten",
+      "next": "Volgende",
+      "previous": "Vorige",
+      "skip_to_content": "Naar inhoud",
+      "go_to_item": "Ga naar item {{ index }}"
+    },
+    "breadcrumb": {
+      "home": "Home"
+    },
+    "localization": {
+      "country": "Land",
+      "country_label": "Land of valuta wijzigen",
+      "language": "Taal",
+      "language_label": "Taal wijzigen"
+    },
+    "meta": {
+      "page": "Pagina {{ page }}",
+      "tags": "Getagd \"{{ tags }}\""
+    },
+    "newsletter": {
+      "email": "E-mail",
+      "subscribe": "Inschrijven",
+      "success": "Je bent ingeschreven voor onze nieuwsbrief."
+    },
+    "onboarding": {
+      "product_title": "Producttitel"
+    },
+    "pagination": {
+      "label": "Paginering",
+      "next": "Volgende",
+      "previous": "Vorige"
+    },
+    "password": {
+      "admin_link_html": "Ben je de eigenaar? <a href=\"/admin\" class=\"link\">Log hier in</a>",
+      "enter": "Doorgaan",
+      "enter_using_password": "Toegang met wachtwoord",
+      "password": "Wachtwoord"
+    },
+    "social": {
+      "follow_on": "Volg ons op {{ social_media }}"
+    }
+  },
+  "header": {
+    "general": {
+      "account": "Account",
+      "cart": "Winkelwagen",
+      "cart_count": {
+        "one": "{{ count }} artikel",
+        "other": "{{ count }} artikelen"
+      },
+      "login": "Inloggen",
+      "menu": "Menu",
+      "search": "Zoeken"
+    }
+  },
+  "product": {
+    "card": {
+      "add_short": "+ Toevoegen",
+      "quick_add": "+ Snel toevoegen"
+    },
+    "gallery": {
+      "close": "Galerij sluiten",
+      "error": "Afbeelding kan niet worden geladen",
+      "zoom": "Zoomen"
+    },
+    "general": {
+      "add_short": "+ Toevoegen",
+      "add_to_cart_button": "In winkelwagen",
+      "save_percent": "Bespaar {{ savings }}%",
+      "shop": "SHOP",
+      "sold_out_button": "Uitverkocht"
+    },
+    "price": {
+      "from_price_html": "Vanaf {{ price_min }}",
+      "regular_price": "Normale prijs",
+      "sale_price": "Aanbiedingsprijs"
+    }
+  },
+  "cart": {
+    "general": {
+      "add_order_note": "Notitie toevoegen",
+      "edit_order_note": "Notitie bewerken",
+      "change_quantity": "Aantal wijzigen",
+      "checkout": "Afrekenen",
+      "continue_shopping": "Verder winkelen",
+      "discount": "Korting",
+      "empty": "Je winkelwagen is leeg",
+      "free_shipping_reached": "Je komt in aanmerking voor gratis verzending.",
+      "free_shipping_remaining_html": "Besteed nog {{ remaining_amount }} voor gratis verzending!",
+      "order_note": "Notitie",
+      "remove": "Verwijderen",
+      "remove_with_title": "{{ title }} verwijderen",
+      "taxes_and_shipping_at_checkout": "Belastingen en verzending worden bij het afrekenen berekend",
+      "title": "Winkelwagen",
+      "total": "Totaal"
+    },
+    "shipping_estimator": {
+      "error": "Er is een fout opgetreden bij het ophalen van de verzendtarieven:",
+      "multiple_results": "Er zijn meerdere verzendtarieven voor je adres:",
+      "no_results": "Sorry, we verzenden niet naar je adres.",
+      "one_result": "Er is een verzendtarief voor je adres:"
+    }
+  },
+  "collection": {
+    "faceting": {
+      "apply": "Toepassen",
+      "filter_and_sort": "Filteren en sorteren",
+      "filters": "Filters",
+      "from_price": "Vanaf prijs",
+      "in_stock_only": "Alleen op voorraad",
+      "price_range_to": "tot",
+      "sort_by": "Sorteren op",
+      "to_price": "Tot prijs"
+    },
+    "general": {
+      "items_count": {
+        "one": "{{ count }} artikel",
+        "other": "{{ count }} artikelen"
+      },
+      "no_results_text": "Probeer enkele filters te verwijderen.",
+      "no_results_title": "Geen producten gevonden",
+      "products_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} producten"
+      },
+      "view_all": "Alles bekijken"
+    }
+  },
+  "search": {
+    "general": {
+      "clear": "Wissen",
+      "input_placeholder": "Zoeken naar...",
+      "no_results": "Geen resultaten gevonden.",
+      "no_results_for_html": "Geen resultaten voor \"{{ terms }}\"",
+      "pages_and_collections": "Pagina's en collecties",
+      "products": "Producten",
+      "results_count": {
+        "one": "{{ count }} resultaat voor &quot;{{ terms }}&quot;",
+        "other": "{{ count }} resultaten voor &quot;{{ terms }}&quot;"
+      },
+      "sort_price_ascending": "Prijs, laag naar hoog",
+      "sort_price_descending": "Prijs, hoog naar laag",
+      "sort_relevance": "Relevantie",
+      "submit": "Zoeken",
+      "suggestions": "Suggesties",
+      "title": "Zoeken",
+      "view_all": "Alle resultaten bekijken"
+    }
+  },
+  "blog": {
+    "article": {
+      "back_to_blog": "Terug naar {{ title }}",
+      "written_by": "Geschreven door {{ author }}"
+    },
+    "comments": {
+      "count": {
+        "one": "{{ count }} reactie",
+        "other": "{{ count }} reacties"
+      },
+      "email": "E-mail",
+      "message": "Bericht",
+      "name": "Naam",
+      "submit": "Reactie plaatsen",
+      "success": "Je reactie is geplaatst.",
+      "success_moderated": "Je reactie wordt zichtbaar na goedkeuring.",
+      "title": "Laat een reactie achter"
+    },
+    "general": {
+      "all": "Alles",
+      "back_home": "Terug naar home",
+      "empty": "Deze blog is leeg"
+    }
+  },
+  "contact": {
+    "form": {
+      "email": "E-mail",
+      "message": "Bericht",
+      "name": "Naam",
+      "phone": "Telefoonnummer",
+      "submit": "Verstuur bericht",
+      "success": "Bedankt voor je bericht. We nemen zo snel mogelijk contact op."
+    }
+  },
+  "customer": {
+    "account": {
+      "addresses": "Adressen",
+      "logout": "Uitloggen",
+      "no_orders": "Je hebt nog geen bestellingen geplaatst.",
+      "title": "Mijn account",
+      "welcome": "Welkom terug, {{ first_name }}"
+    },
+    "activate_account": {
+      "cancel": "Uitnodiging weigeren",
+      "instructions": "Maak een wachtwoord aan om je account te activeren.",
+      "password_confirm": "Bevestig wachtwoord",
+      "submit": "Account activeren",
+      "title": "Account activeren"
+    },
+    "addresses": {
+      "add": "Adres toevoegen",
+      "address1": "Adres",
+      "address2": "Appartement, suite, etc.",
+      "city": "Plaats",
+      "company": "Bedrijf",
+      "default": "Standaardadres",
+      "delete": "Verwijderen",
+      "edit": "Bewerken",
+      "first_name": "Voornaam",
+      "last_name": "Achternaam",
+      "phone": "Telefoon",
+      "set_default": "Instellen als standaardadres",
+      "title": "Mijn adressen",
+      "update": "Adres opslaan",
+      "zip": "Postcode"
+    },
+    "login": {
+      "email": "E-mail",
+      "forgot_password": "Wachtwoord vergeten?",
+      "guest_continue": "Doorgaan als gast",
+      "instructions": "Vul je e-mail en wachtwoord in:",
+      "new_customer": "Nieuwe klant? Maak een account aan",
+      "password": "Wachtwoord",
+      "submit": "Inloggen",
+      "title": "Inloggen"
+    },
+    "order": {
+      "back": "Terug naar account",
+      "billing_address": "Factuuradres",
+      "cancelled": "Bestelling geannuleerd op {{ date }}",
+      "fulfilled_at": "Verzonden op {{ date }}",
+      "product": "Product",
+      "quantity": "Aantal",
+      "shipping": "Verzending",
+      "shipping_address": "Verzendadres",
+      "subtotal": "Subtotaal",
+      "title": "Bestelling {{ name }}",
+      "total": "Totaal"
+    },
+    "orders": {
+      "date": "Datum",
+      "fulfillment_status": "Verzendstatus",
+      "order_number": "Bestelling",
+      "payment_status": "Betaalstatus",
+      "total": "Totaal"
+    },
+    "recover_password": {
+      "submit": "Wachtwoord herstellen",
+      "success": "We hebben je een e-mail gestuurd om je wachtwoord te wijzigen.",
+      "title": "Wachtwoord herstellen"
+    },
+    "register": {
+      "accepts_marketing": "Inschrijven voor onze nieuwsbrief",
+      "first_name": "Voornaam",
+      "instructions": "Vul hieronder je gegevens in:",
+      "last_name": "Achternaam",
+      "login": "Al een account? Log hier in",
+      "submit": "Account aanmaken",
+      "title": "Account aanmaken"
+    },
+    "reset_password": {
+      "instructions": "Kies een nieuw wachtwoord voor je account.",
+      "submit": "Wachtwoord opslaan",
+      "title": "Wachtwoord herstellen"
+    }
+  },
+  "gift_card": {
+    "issued": {
+      "title": "Hier is je cadeaubon van {{ value }} voor {{ shop }}!",
+      "subtext": "Gebruik deze code bij het afrekenen.",
+      "expired": "Verlopen op {{ expiry }}",
+      "expires_on": "Verloopt op {{ expiry }}",
+      "disabled": "Uitgeschakeld",
+      "copy_code": "Code kopiëren",
+      "code_copied": "Code gekopieerd",
+      "shop_link": "Begin met winkelen",
+      "print": "Afdrukken",
+      "remaining": "Resterend saldo: {{ balance }}",
+      "add_to_apple_wallet": "Toevoegen aan Apple Wallet"
+    }
+  }
+}

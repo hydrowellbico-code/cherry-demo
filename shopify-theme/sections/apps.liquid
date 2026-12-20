@@ -1,0 +1,44 @@
+{%- comment -%}Impact "Apps" section: container for app blocks (e.g. Loox "Reviews widget").{%- endcomment -%}
+{%- render 'section-background-hash', background: blank -%}
+<style>
+    #shopify-section-{{ section.id }} {
+    {%- if section.settings.remove_vertical_spacing %}--section-outer-spacing-block: 0;{%- endif %}
+    }
+  </style>
+  <div class="section   section-blends {% if section.settings.full_width %}section-full{% else %}section-boxed{% endif %}">
+    {%- for block in section.blocks -%}
+      {%- render block -%}
+    {%- endfor -%}
+  </div>
+
+{% schema %}
+{
+  "name": "Apps",
+  "class": "shopify-section--apps",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_vertical_spacing",
+      "label": "Remove vertical spacing",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Apps"
+    }
+  ]
+}
+{% endschema %}

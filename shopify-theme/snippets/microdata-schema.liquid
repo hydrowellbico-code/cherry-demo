@@ -1,0 +1,65 @@
+{%- if request.page_type == 'product' -%}
+  <script type="application/ld+json">{{ product | structured_data }}</script>
+{%- elsif request.page_type == 'article' -%}
+  <script type="application/ld+json">{{ article | structured_data }}</script>
+{%- endif -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": {{ 'general.breadcrumb.home' | t | json }},
+        "item": "{{ request.origin }}"
+      }
+      {%- if collection -%}
+      ,{
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ collection.title | json }},
+        "item": "{{ request.origin }}{{ collection.url }}"
+      }
+      {%- endif -%}
+      {%- if request.page_type == 'product' -%}
+      ,{
+        "@type": "ListItem",
+        "position": {% if collection %}3{% else %}2{% endif %},
+        "name": {{ product.title | json }},
+        "item": "{{ request.origin }}{{ product.url }}"
+      }
+      {%- endif -%}]
+  }
+</script>
+{%- if request.page_type == 'index' -%}
+{%- capture search_target -%}{{ request.origin }}{{ routes.search_url }}?q={search_term_string}{%- endcapture -%}
+<script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "url": {{ request.origin | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ search_target | json }},
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+      {%- if settings.share_image -%},"logo": {{ settings.share_image | image_url: width: 1563 | prepend: 'https:' | json }}{%- endif -%}
+      {%- if shop.description != blank -%},"description": {{ shop.description | json }}{%- endif -%}
+      {%- if shop.brand.slogan != blank -%},"slogan": {{ shop.brand.slogan | json }}{%- endif -%}
+      {%- capture same_as -%}
+        {%- if settings.social_facebook != blank -%}{{ settings.social_facebook | json }},{%- endif -%}
+        {%- if settings.social_instagram != blank -%}{{ settings.social_instagram | json }},{%- endif -%}
+        {%- if settings.social_tiktok != blank -%}{{ settings.social_tiktok | json }},{%- endif -%}
+      {%- endcapture -%}
+      {%- if same_as != blank -%},"sameAs": [{{ same_as | remove_last: ',' }}]{%- endif -%},"url": {{ request.origin | json }}
+    }
+  ]
+  </script>
+{%- endif -%}

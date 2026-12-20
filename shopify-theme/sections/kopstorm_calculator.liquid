@@ -1,0 +1,552 @@
+{%- comment -%}Kopstorm size calculator (CM/IN toggle, underbust + bust -> Cherry size). The size ranges live in the SizeCalculator script below.{%- endcomment -%}
+<style data-shopify>
+    #shopify-section-{{ section.id }} .calculator-wrapper {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 1000px) {
+        #shopify-section-{{ section.id }} .calculator-wrapper {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;;
+  }
+  }
+
+
+
+  
+  
+/* Base styles */
+:root {
+  --background-color: #FAF9F8;
+  --text-secondary: #666666;
+  --border-color: #E5E5E5;
+  --spacing-unit: 8px;
+}
+
+.calculator-wrapper {
+border-radius: var(--rounded);
+}
+
+.calculator-container {
+  border-radius: var(--rounded);
+    padding: 50px;
+    background: var(--background-color);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: calc(var(--spacing-unit) * 8);
+  align-items: start;
+}
+
+.calculator-left {
+  grid-column: 1 / 6;
+}
+
+.calculator-right {
+  grid-column: 6 / 11;
+}
+
+.calculator-title {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;    max-width: 400px;
+}
+
+.size-form {
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: calc(var(--spacing-unit) * 4);
+}
+
+.form-description {
+  font-size: 14px;
+}
+
+.unit-toggle {
+  display: flex;
+  align-items: center;
+  background: #E5E5E5;
+  border-radius: 20px;
+  padding: 2px;
+}
+
+.unit-button {
+    height: auto;
+    width: auto;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 16px;
+  transition: all 0.2s ease;
+}
+
+.unit-button.active {
+  background: white;
+  color: #1a1a1a;
+}
+
+.input-group {
+  margin-bottom: calc(var(--spacing-unit) * 3);
+}
+
+.input-label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: calc(var(--spacing-unit)* 1.5);
+    min-width: 50px;
+    font-weight: 600;
+}
+
+.input-field {
+  width: 100%;
+  height: 48px;
+  padding: 0 calc(var(--spacing-unit) * 2);
+  border-radius: var(--rounded-sm);
+  background: white;
+  transition: border-color 0.2s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #1a1a1a;
+  animation: focusIn 0.2s ease forwards;
+}
+
+.input-field::placeholder {
+  color: #999;
+}
+
+.submit-button {
+  width: 100%;
+  height: 48px;
+  background: #1a1a1a;
+  border: none;
+  border-radius: var(--rounded);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.submit-button:hover {
+  opacity: 0.9;
+}
+
+.result-panel {
+grid-column: 11 / 13;
+    background: white;
+    border-radius: 8px;
+    padding: calc(var(--spacing-unit)* 3);
+    height: 100%;
+    background: transparent;
+    border: 1px solid #00000029;
+}
+
+.result-title {
+     font-size: 14px;
+    color: #c3c0be;
+    margin-bottom: calc(var(--spacing-unit)* 2);
+}
+
+.result-output {
+  font-size: 24px;
+  font-weight: 600;
+  min-height: 32px;
+}
+
+/* Animation */
+@keyframes focusIn {
+  0% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+/* Responsive styles */
+@media (max-width: 1024px) {
+  .calculator-container {
+    gap: calc(var(--spacing-unit) * 6);
+  }
+  
+  .calculator-left {
+    grid-column: 1 / 7;
+  }
+  
+  .calculator-right {
+    grid-column: 7 / 13;
+  }
+  
+  .result-panel {
+    grid-column: 1 / -1;
+    margin-top: calc(var(--spacing-unit) * 6);
+  }
+}
+
+@media (max-width: 768px) {
+  .calculator-wrapper {
+    padding: calc(var(--spacing-unit) * 3);
+  }
+  
+  .calculator-container {
+    grid-template-columns: 1fr;
+    gap: calc(var(--spacing-unit) * 4);
+  }
+  
+  .calculator-left,
+  .calculator-right {
+    grid-column: 1 / -1;
+  }
+  
+  .calculator-title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--spacing-unit) * 2);
+  }
+  
+  .input-field {
+    height: 44px;
+  }
+}
+
+/* Touch device optimizations */
+@media (pointer: coarse) {
+  .unit-button {
+
+  }
+  
+  .submit-button {
+    min-height: 48px;
+  }
+}
+</style>
+
+<div id="calculator" class="section calculator-wrapper" >
+  <div class="calculator-container">
+    <div class="calculator-left">
+      <h1 class="h3">{{ section.settings.title | escape }}</h1>
+    </div>
+    
+    <div class="calculator-right">
+      <form class="size-form" id="sizeForm">
+        <div class="form-header">
+          <span class="form-description">{{ section.settings.description | escape }}</span>
+          <div class="unit-toggle">
+            <button type="button" class="unit-button active" data-unit="cm">CM</button>
+            <button type="button" class="unit-button" data-unit="in">IN</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="underbust">Step 1</label>
+          <input type="text" id="underbust" class="input-field" placeholder="{{ section.settings.underbust_placeholder | escape }}" aria-label="Underbust Size">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="bust">Step 2</label>
+          <input type="text" id="bust" class="input-field" placeholder="{{ section.settings.bust_placeholder | escape }}" aria-label="Bust Size">
+        </div>
+
+        <button type="submit" class="button">{{ section.settings.button_text | escape }}</button>
+      </form>
+    </div>
+
+    <div class="result-panel" id="resultPanel">
+      <div class="result-title">{{ section.settings.result_title | escape }}</div>
+      <div class="result-output" id="resultOutput"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+class SizeCalculator {
+  constructor() {
+    this.ranges = {
+      underbust: [
+        { range: '58-62', sizes: ['30AA'] },
+        { range: '63-67', sizes: ['30A', '30B'] },
+        { range: '68-72', sizes: ['32AA', '32A', '32B'] },
+        { range: '73-77', sizes: ['34AA', '34A', '34B'] },
+        { range: '78-82', sizes: ['36AA', '36A', '36B'] },
+        { range: '83-87', sizes: ['38AA', '38A', '38B'] },
+        { range: '88-92', sizes: ['40AA', '40A', '40B'] },
+        { range: '93-97', sizes: ['42AA', '42A', '42B'] }
+      ],
+      bust: [
+        { range: '76-80', label: '76-80cm' },
+        { range: '81-84', label: '81-84cm' },
+        { range: '84-87', label: '84-87cm' },
+        { range: '87-90', label: '87-90cm' },
+        { range: '90-96', label: '90-96cm' },
+        { range: '96-101', label: '96-101cm' },
+        { range: '101-104', label: '101-104cm' },
+        { range: '104-108', label: '104-108cm' }
+      ]
+    };
+
+    this.sizeMap = {
+      '58-62cm': { '76-80cm': '30AA' },
+      '63-67cm': { '76-80cm': '30A', '81-84cm': '30B' },
+      '68-72cm': { '76-80cm': '32AA', '81-84cm': '32A', '84-87cm': '32B' },
+      '73-77cm': { '81-84cm': '34AA', '84-87cm': '34A', '87-90cm': '34B' },
+      '78-82cm': { '84-87cm': '36AA', '87-90cm': '36A', '90-96cm': '36B' },
+      '83-87cm': { '87-90cm': '38AA', '90-96cm': '38A', '96-101cm': '38B' },
+      '88-92cm': { '90-96cm': '40AA', '96-101cm': '40A', '101-104cm': '40B' },
+      '93-97cm': { '96-101cm': '42AA', '101-104cm': '42A', '104-108cm': '42B' }
+    };
+
+    // Store the placeholder values for both units
+    this.placeholders = {
+      cm: {
+        underbust: document.getElementById('underbust').placeholder,
+        bust: document.getElementById('bust').placeholder
+      },
+      in: {
+        underbust: this.convertPlaceholderToInches(document.getElementById('underbust').placeholder),
+        bust: this.convertPlaceholderToInches(document.getElementById('bust').placeholder)
+      }
+    };
+
+    this.init();
+  }
+
+  // Helper method to convert placeholder text to inches
+  convertPlaceholderToInches(placeholder) {
+    // Extract the example number from the placeholder
+    const match = placeholder.match(/\(Ex (\d+)\)/);
+    if (match && match[1]) {
+      const cmValue = parseInt(match[1]);
+      // Convert to inches and round to nearest 0.5
+      const inchValue = Math.round((cmValue / 2.54) * 2) / 2;
+      // Replace the CM value with the inch value in the placeholder text
+      return placeholder.replace(/\(Ex \d+\)/, `(Ex ${inchValue})`);
+    }
+    return placeholder;
+  }
+
+  init() {
+    // Unit toggle functionality
+    const unitButtons = document.querySelectorAll('.unit-button');
+    unitButtons.forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        unitButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        
+        // Update placeholders based on the active unit
+        this.updatePlaceholders(button.dataset.unit);
+      });
+    });
+
+    // Input validation
+    const inputs = document.querySelectorAll('.input-field');
+    inputs.forEach(input => {
+      input.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/[^\d.]/g, '');
+      });
+    });
+
+    // Form submission
+    const form = document.getElementById('sizeForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      this.calculateSize();
+    });
+
+    // Responsive layout
+    this.updateLayout();
+    window.addEventListener('resize', () => this.updateLayout());
+  }
+
+  // Method to update placeholders based on unit
+  updatePlaceholders(unit) {
+    document.getElementById('underbust').placeholder = this.placeholders[unit].underbust;
+    document.getElementById('bust').placeholder = this.placeholders[unit].bust;
+  }
+
+  selectRange(value, rangeList, roundUp = false) {
+    const min = Number(rangeList[0].range.split('-')[0]);
+    const max = Number(rangeList[rangeList.length - 1].range.split('-')[1]);
+    
+    if (value < min) return rangeList[0].range + 'cm';
+    if (value > max) return rangeList[rangeList.length - 1].range + 'cm';
+
+    for (let i = 0; i < rangeList.length; i++) {
+      let [start, end] = rangeList[i].range.split('-').map(Number);
+      if (value >= start && value <= end) {
+        if (roundUp && value === end && i < rangeList.length - 1) {
+          return rangeList[i + 1].range + 'cm';
+        } else {
+          return rangeList[i].range + 'cm';
+        }
+      }
+    }
+    return null;
+  }
+
+  getFallbackSize(possibleSizes, bustMeasurement) {
+    let closestKey = null;
+    let minDifference = Infinity;
+    
+    for (let key in possibleSizes) {
+      let [min, max] = key.replace('cm','').split('-').map(Number);
+      let midpoint = (min + max) / 2;
+      let diff = Math.abs(midpoint - bustMeasurement);
+      if (diff < minDifference) {
+        minDifference = diff;
+        closestKey = key;
+      }
+    }
+    return possibleSizes[closestKey];
+  }
+
+  calculateSize() {
+    let underbustVal = parseFloat(document.getElementById('underbust').value);
+    let bustVal = parseFloat(document.getElementById('bust').value);
+    
+    if (isNaN(underbustVal) || isNaN(bustVal)) {
+      alert("Please enter valid numbers for both measurements.");
+      return;
+    }
+    
+    const activeUnit = document.querySelector('.unit-button.active').dataset.unit;
+    if (activeUnit === 'in') {
+      underbustVal = Math.round(underbustVal * 2.54);
+      bustVal = Math.round(bustVal * 2.54);
+    }
+    
+    const underbustRange = this.selectRange(underbustVal, this.ranges.underbust, true);
+    const bustRange = this.selectRange(bustVal, this.ranges.bust, false);
+
+    const possibleSizes = this.sizeMap[underbustRange];
+    let size = possibleSizes ? possibleSizes[bustRange] : null;
+    
+    if (!size) {
+      size = this.getFallbackSize(possibleSizes, bustVal);
+    }
+    
+    if (!size) {
+      alert("Unable to find a suitable size recommendation for these measurements.");
+      return;
+    }
+    
+    document.getElementById('resultOutput').textContent = size;
+  }
+
+  updateLayout() {
+    const container = document.querySelector('.calculator-container');
+    if (window.innerWidth <= 768) {
+      container.style.gridTemplateColumns = '1fr';
+    } else {
+      container.style.gridTemplateColumns = 'repeat(12, 1fr)';
+    }
+  }
+}
+
+// Initialize calculator
+document.addEventListener('DOMContentLoaded', () => {
+  new SizeCalculator();
+});
+</script>
+
+{% schema %}
+{
+  "name": "Kopstorm size calculator",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Calculate Your Cherry Size"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Enter your measurements to calculate your size"
+    },
+    {
+      "type": "text",
+      "id": "underbust_placeholder",
+      "label": "Underbust placeholder",
+      "default": "Underbust Size (Ex 63)"
+    },
+    {
+      "type": "text",
+      "id": "bust_placeholder",
+      "label": "Bust placeholder",
+      "default": "Bust Size (Ex 73)"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "GET MY SIZE"
+    },
+    {
+      "type": "text",
+      "id": "result_title",
+      "label": "Result title",
+      "default": "Your Cherry size is:"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 75
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 75
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kopstorm size calculator"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,518 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "productbadges_nRaFpD": {
+          "type": "productbadges",
+          "settings": {}
+        },
+        "liquid_yPYypx": {
+          "type": "rating",
+          "settings": {
+            "text": "Rated [rating] / 5 based on [count]+ reviews",
+            "use_fixed_text": true,
+            "fallback_rating": "4.8",
+            "fallback_count": "173",
+            "link": "#looxReviews"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_tag": "h3"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "code_icons_with_text_rqcWCg": {
+          "type": "code_icons_with_text",
+          "settings": {
+            "text_color": "#000000",
+            "icon_1": "shopify://shop_images/Icon-04.svg",
+            "text_1": "No more cup gaps, <strong>ever</strong>",
+            "icon_2": "shopify://shop_images/Icon-02_14702742-9ce3-4d3a-8d2b-5196758766ff.svg",
+            "text_2": "<strong>Specially</strong> designed for AA, A, B cups",
+            "icon_3": "shopify://shop_images/Icon-05_68b88f82-ac14-48fd-816e-270556007365.svg",
+            "text_3": "Instant <strong>confidence</strong> boost"
+          }
+        },
+        "swatches_KJRNAD": {
+          "type": "swatches",
+          "settings": {
+            "label": "Color:",
+            "group_tag_prefix": "group"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "size_chart_link": "shopify://pages/size-quiz",
+            "size_chart_label": "Fit Guide"
+          }
+        },
+        "stock_7U8HdL": {
+          "type": "stock",
+          "settings": {
+            "in_stock_initial_text": "In stock, ready for shipping",
+            "in_stock_text": "In stock, ready to ship.",
+            "out_of_stock_text": "Out of stock"
+          }
+        },
+        "liquid_4GxiVg": {
+          "type": "notification",
+          "settings": {
+            "label": "UPDATE:",
+            "text": "Due to high demand during our Summer Sale, stock is limited. Our buy 1, get 1 free offer is valid while stock lasts.",
+            "background": "#fef0f3"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false
+          }
+        },
+        "shipping_widget_NtEWiH": {
+          "type": "shipping_widget",
+          "settings": {
+            "placeholder_text": "Free shipping to your country",
+            "shipping_text": "| Fast shipping to {country}",
+            "background": "#ffffff",
+            "border_color": "#e8e0dd",
+            "border_width": 0,
+            "icon_color": "#c99098"
+          }
+        },
+        "payment_Y3VzTj": {
+          "type": "payment",
+          "settings": {}
+        },
+        "liquid_r8wbh6": {
+          "type": "offer_box",
+          "settings": {
+            "title": "BUY 1 GET 1 FREE!",
+            "text": "<p>Add at least <strong>2 items</strong> to your cart and the discount will be applied automatically, you can mix & match products.</p>",
+            "border_color": "#eec8cc",
+            "background": "#f9f8f7"
+          }
+        },
+        "liquid_pzz3Ji": {
+          "type": "ss_placeholder",
+          "settings": {
+            "target_id": "ss-product-videos"
+          }
+        },
+        "separator_NAbVKP": {
+          "type": "separator",
+          "settings": {}
+        },
+        "associated_products_YNipXe": {
+          "type": "associated_products",
+          "settings": {
+            "products_count": 1
+          }
+        },
+        "usps_R6Ek3k": {
+          "type": "usps",
+          "settings": {
+            "title": "What is it",
+            "text": "Get the perfect amount of boost in this ultra-soft, all-day bra.",
+            "icon_1": "shopify://shop_images/Icon-05-big_750x750.svg",
+            "label_1": "Underwire",
+            "icon_2": "shopify://shop_images/Icon-07-big_750x750.svg",
+            "label_2": "Gradual padded cup",
+            "icon_3": "shopify://shop_images/Icon-06-big_750x750.svg",
+            "label_3": "Body hugging fit",
+            "icon_4": "shopify://shop_images/Icon-08-big_750x750.svg",
+            "label_4": "Smooth under tops"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "title": "Description",
+            "open": false
+          }
+        },
+        "collapsible_text_H3pfkJ": {
+          "type": "collapsible_text",
+          "settings": {
+            "title": "Shipping and returns",
+            "content": "<p>Due to high demand from our ongoing sale, dispatch times may be slightly delayed. However, we ensure all orders are shipped within <strong>24-48 hours</strong>. Delivery typically takes <strong>2-6 business days</strong>, depending on your location.</p><p><strong>Returns</strong></p><p>We accept returns within <strong>14 days</strong> of delivery. Items must be <strong>unused, in original condition, and in their original packaging</strong>. For full details, please check our <a href=\"/pages/return-policy\" title=\"/pages/return-policy\">Return Policy</a>.</p>",
+            "open": false
+          }
+        },
+        "collapsible_text_xh3y7F": {
+          "type": "collapsible_text",
+          "settings": {
+            "title": "Sustainability",
+            "content": "<p>At <strong>Cherry</strong>, we create lingerie with both style and sustainability in mind. We partner with <strong>WRAP-certified factories</strong> to ensure ethical production, use <strong>biodegradable polybags</strong> to reduce waste, and <strong>reuse 50% of water</strong> in the dyeing process. Small changes make a big impact, and we're committed to a future that feels as good as it looks.</p>",
+            "open": false
+          }
+        },
+        "liquid_gkByfw": {
+          "type": "ss_placeholder",
+          "settings": {
+            "target_id": "ss-reviews"
+          }
+        }
+      },
+      "block_order": [
+        "productbadges_nRaFpD",
+        "liquid_yPYypx",
+        "title",
+        "price",
+        "code_icons_with_text_rqcWCg",
+        "swatches_KJRNAD",
+        "variant_picker",
+        "stock_7U8HdL",
+        "liquid_4GxiVg",
+        "buy_buttons",
+        "shipping_widget_NtEWiH",
+        "payment_Y3VzTj",
+        "liquid_r8wbh6",
+        "liquid_pzz3Ji",
+        "separator_NAbVKP",
+        "associated_products_YNipXe",
+        "usps_R6Ek3k",
+        "description",
+        "collapsible_text_H3pfkJ",
+        "collapsible_text_xh3y7F",
+        "liquid_gkByfw"
+      ],
+      "settings": {
+        "desktop_media_width": 55,
+        "enable_media_zoom": true,
+        "max_zoom_level": 3,
+        "show_sticky_add_to_cart": true
+      }
+    },
+    "featured_collection_CmfkGK": {
+      "type": "featured-collection",
+      "settings": {
+        "padding_top": 75,
+        "padding_bottom": 75,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 50,
+        "collection": "cherry-bestsellers",
+        "products_count": 4,
+        "title": "Check Out Our Best Sellers",
+        "heading_tag": "h2",
+        "products_per_row_desktop": 4,
+        "products_per_row_mobile": "2",
+        "text_alignment": "center"
+      }
+    },
+    "kopstorm_bar_GJ3ypc": {
+      "type": "kopstorm_bar",
+      "settings": {
+        "padding_top": 25,
+        "padding_bottom": 25,
+        "padding_top_mobile": 25,
+        "padding_bottom_mobile": 25,
+        "title": "Unsure of your size?",
+        "text": "<p>Take this easy quiz and we'll recommend the best size.</p>",
+        "button_text": "Find my size",
+        "button_link": "shopify://pages/size-quiz",
+        "background": "#ffe5e6"
+      }
+    },
+    "multi_column_HkX7E6": {
+      "type": "multi-column",
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Test_icon_1.svg",
+            "title": "Made for people with small boobs, by people with small boobs.",
+            "content": "<p>Thoughtfully designed for small-chested bodies, comfortable, seamless and naturally flattering.</p>"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Test_icon_2.svg",
+            "title": "The perfect bra for smaller cup sizes.",
+            "content": "<p>Small chests aren’t one-size-fits-all. That’s why we design for band sizes 30-42 and cup sizes AA-B. Cheers to all small boobs.</p>"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Test_icon_3.svg",
+            "title": "Looks amazing, feels even better.",
+            "content": "<p>Handpicked fabrics, precise seams, and a flawless fit. Designed to hug you like it was made just for you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ],
+      "settings": {
+        "padding_top": 75,
+        "padding_bottom": 75,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 50,
+        "title": "How We Do it Differently",
+        "content": "<p>Every detail is thoughtfully designed to provide the perfect fit and comfort for smaller cup sizes.</p>",
+        "heading_tag": "h2",
+        "text_alignment": "start",
+        "columns_per_row": "3",
+        "spacing": "12"
+      }
+    },
+    "faq_g6t3WQ": {
+      "type": "faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "title": "How do I know what size to get?",
+            "answer": "<p>We've designed every part of our bras specifically for AA, A, and B cups, ensuring a fit that's different (and better!) than your other bras. To find your perfect size, check out our <a href=\"/pages/size-quiz\" title=\"Size Quiz\">Fit Guide</a> or reach out to our fit specialists. Plus, we offer easy returns—so feel free to try a few sizes at home!</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "title": "How padded are your bras?",
+            "answer": "<p>Our bras are all about celebrating your body just as it is! Whether you love a natural feel or want a little extra lift, we’ve got you covered. From unlined to padded, there’s a perfect match for every mood. Check the description section to see the level of padding for each style!</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "title": "How should I care for my Cherry bra's?",
+            "answer": "<p>To keep your bra looking and feeling its best, hand wash with cold water and a mild detergent, let it air dry flat to keep its shape, and if using a washing machine, pop it in a laundry bag with cold water for extra protection!</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "title": "How long will it take to get my Cherry items?",
+            "answer": "<p>We process all international orders within <strong>1-2 days</strong>, with shipping taking <strong>3-5 days</strong> worldwide. Once your Cherry items are on their way, you'll receive a tracking link to follow their journey. We can’t wait for you to enjoy them!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ],
+      "settings": {
+        "padding_top": 25,
+        "padding_bottom": 0,
+        "padding_top_mobile": 25,
+        "padding_bottom_mobile": 0,
+        "title": "FAQ's",
+        "heading_tag": "h2",
+        "accordion_background": "#f9f8f7",
+        "support_title": "Still have questions?",
+        "support_text": "Our fit experts are here to help you find your perfect fit.",
+        "support_button_text": "Contact Support",
+        "support_button_link": "shopify://pages/contact-us",
+        "support_image_width": 160,
+        "support_image": "shopify://shop_images/Team_Avatar.png"
+      }
+    },
+    "kopstorm_instagram_EmMiQK": {
+      "type": "kopstorm_instagram",
+      "blocks": {
+        "post_1": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Insta_Post_1_2cb900c8-3b4a-46fa-8a3b-e45f2064fabf.jpg",
+            "caption": "Bedtime routines with our plush robe 🌙"
+          }
+        },
+        "post_2": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Insta_Post_2.jpg",
+            "caption": "The perfect hotel fold ✨"
+          }
+        },
+        "post_3": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Post_2_IG.jpg",
+            "caption": "Morning sunlight through our silk pillowcase 🌅"
+          }
+        },
+        "post_4": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Post_1_IG.jpg",
+            "caption": "The fluffiest hotel pillows at home 🛏️"
+          }
+        }
+      },
+      "block_order": [
+        "post_1",
+        "post_2",
+        "post_3",
+        "post_4"
+      ],
+      "settings": {
+        "padding_top": 75,
+        "padding_bottom": 75,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 50,
+        "title": "Join the Movement",
+        "subtitle": "@getwearcherry",
+        "button_text": "Follow on Instagram",
+        "meta_text_color": "#333333"
+      }
+    },
+    "1738703689fb9c2563": {
+      "type": "loox-reviews",
+      "settings": {
+        "reviews_limit": 20,
+        "default_tab": "automatic",
+        "max_width": 1080
+      }
+    },
+    "ss_product_reviews_RpRNx8": {
+      "type": "ss_product_reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/join_1.jpg",
+            "author": "Client vérifié",
+            "rating": 5,
+            "text": "Update! so I’ve been using this product for about 2 weeks now and I am never switching back to my old bras"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/Post_3_IG.jpg",
+            "author": "Client vérifié",
+            "rating": 5,
+            "text": "No regrets. This bra makes me feel confident about my small boobs!"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/Post_1_IG.jpg",
+            "author": "Client vérifié",
+            "rating": 5,
+            "text": "10/10 definitely recommended for small chests!"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/Insta_Post_1_2cb900c8-3b4a-46fa-8a3b-e45f2064fabf.jpg",
+            "author": "Client vérifié",
+            "rating": 5,
+            "text": "This is THE bra I’ve been searching for! No gaping, no digging in, just pure comfort."
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/bee28f5f-8984-493c-a76b-92b9d3f8f8a7.jpg",
+            "author": "Client vérifié",
+            "rating": 5,
+            "text": "Best decision ever. I’ve tried so many bras, but this one actually fits perfectly and feels amazing."
+          }
+        },
+        "review_6": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/Post_2_IG.jpg",
+            "author": "Client vérifié",
+            "rating": 5,
+            "text": "More people need to know about this. Seriously, this is the only bra I wear now."
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "review_6"
+      ],
+      "settings": {
+        "heading_font": "playfair_display_n4",
+        "text_font": "inter_n4",
+        "background": "#f3f3f3",
+        "star_color": "#f4b6b5"
+      }
+    },
+    "ss_product_vidoes_dLqgYF": {
+      "type": "ss_product_videos",
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "thumbnail": "shopify://shop_images/FRAME_5-topaz-denoise-sharpen-upscale-1.8x_300x300.jpg",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/aa3439a0f1f74a02a704ec19db661238/aa3439a0f1f74a02a704ec19db661238.HD-720p-2.1Mbps-99799110.mp4"
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "thumbnail": "shopify://shop_images/FRAME_1_300x300.jpg",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/ba38fc34fcc641c2a216397f692b1e56/ba38fc34fcc641c2a216397f692b1e56.HD-720p-3.0Mbps-99799111.mp4"
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "thumbnail": "shopify://shop_images/FRAME_3-topaz-face-denoise-sharpen-upscale-1.8x_300x300.jpg",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/9e56e3bf9a6f4a69aa797a189ec29ce9/9e56e3bf9a6f4a69aa797a189ec29ce9.HD-720p-3.0Mbps-99799112.mp4"
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "thumbnail": "shopify://shop_images/NEW_FRAME-topaz-face-denoise-sharpen-upscale-1.8x_300x300.jpg",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/17ca2b72c94d44dd8f157057ec456d75/17ca2b72c94d44dd8f157057ec456d75.HD-720p-3.0Mbps-99799113.mp4"
+          }
+        },
+        "video_5": {
+          "type": "video",
+          "settings": {
+            "thumbnail": "shopify://shop_images/FRAME_4-topaz-denoise-sharpen-upscale-1.8x_300x300.jpg",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/c095e1e971ac499bbd70a00a93e40ea1/c095e1e971ac499bbd70a00a93e40ea1.HD-720p-3.0Mbps-99799114.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5"
+      ],
+      "settings": {
+        "heading": "Loved by 20.000+ happy customers",
+        "heading_font": "josefin_sans_n4",
+        "text_font": "inter_n5",
+        "background": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "featured_collection_CmfkGK",
+    "kopstorm_bar_GJ3ypc",
+    "multi_column_HkX7E6",
+    "faq_g6t3WQ",
+    "kopstorm_instagram_EmMiQK",
+    "1738703689fb9c2563",
+    "ss_product_reviews_RpRNx8",
+    "ss_product_vidoes_dLqgYF"
+  ]
+}

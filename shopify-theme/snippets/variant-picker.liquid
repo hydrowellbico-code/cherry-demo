@@ -1,0 +1,30 @@
+{%- comment -%}
+  Impact variant picker (block swatches) + Kopstorm "Fit Guide" link next to the first option.
+  - product (required) - form_id (required)
+  - update_url (boolean): main product only
+  - size_chart_link (url) / size_chart_label (string): Fit Guide link shown next to the first option
+{%- endcomment -%}
+{%- assign selected_variant = product.selected_or_first_available_variant -%}
+{%- unless product.has_only_default_variant -%}
+<variant-picker class="variant-picker" section-id="{{ section.id }}" handle="{{ product.handle }}" form-id="{{ form_id }}" {% if update_url %}update-url{% endif %}><script data-variant type="application/json">{{ selected_variant | json }}</script>
+  {%- for option in product.options_with_values -%}
+      <fieldset class="variant-picker__option">
+        <div class="variant-picker__option-info">
+          <div class="h-stack gap-2">
+            <legend class="text-subdued">{{ option.name }}:</legend>
+            <span>{{ option.selected_value }}</span>
+            {%- if forloop.first and size_chart_link != blank %}
+            <a class="fit-guide" href="{{ size_chart_link }}">{{ size_chart_label | default: 'Fit Guide' }}</a>
+            {%- endif %}
+          </div></div><div >
+            <div class="variant-picker__option-values wrap gap-2">
+              {%- for value in option.values -%}
+                {%- capture input_id -%}option-value-{{ forloop.index }}-{{ section.id }}-{{ form_id }}-option{{ option.position }}-{{ value.id }}{%- endcapture -%}
+              <input class="sr-only" type="radio" name="{{ form_id }}-option{{ option.position }}" id="{{ input_id }}" value="{{ value.id }}" form="{{ form_id }}" {% if value.selected %}checked="checked"{% endif %}   data-option-position="{{ option.position }}" ><label class="block-swatch {% unless value.available %}is-disabled{% endunless %} " for="{{ input_id }}"><span>{{ value }}</span>
+    </label>
+              {%- endfor %}
+            </div>
+          </div></fieldset>
+  {%- endfor -%}
+</variant-picker>
+{%- endunless -%}

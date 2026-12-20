@@ -1,0 +1,47 @@
+{%- comment -%}
+  Pepper-style product page — "Our Best Sellers" carousel ("More to Love" on wearpepper.com): one card per product of the
+  collection (variant select + add to cart through /cart/add.js). Carousel physics in pepper-pdp.js.
+{%- endcomment -%}
+{{- 'pepper-pdp.css' | asset_url | stylesheet_tag -}}
+<script src="{{ 'pepper-pdp.js' | asset_url }}" defer></script>
+
+{%- capture mtl_cells -%}
+  {%- assign mtl_count = 0 -%}
+  {%- for p in section.settings.collection.products limit: 50 -%}
+    {%- if mtl_count < section.settings.products_count -%}
+      {%- unless section.settings.exclude_current and p.id == product.id -%}
+        {%- assign mtl_count = mtl_count | plus: 1 -%}
+        {%- render 'pepper-card', card_product: p, style: 'mtl', button_label: section.settings.button_label, sold_out_label: section.settings.sold_out_label -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if mtl_cells != blank -%}
+<div class="pdp-p" data-pp-root>
+  <section class="pp-mtl">
+    <div class="pp-page">
+      <div class="pp-mtl-inner">
+        <h2 class="pp-serif-title">{{ section.settings.title | escape }}</h2>
+        {%- render 'pepper-carousel', cells: mtl_cells, options: '{"cellAlign":"left","wrapAround":true,"groupCells":true}' -%}
+      </div>
+    </div>
+  </section>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Best sellers (Pepper)",
+  "class": "shopify-section--pepper-best-sellers",
+  "settings": [
+    {"type": "text", "id": "title", "label": "Heading", "default": "Our Best Sellers"},
+    {"type": "collection", "id": "collection", "label": "Collection"},
+    {"type": "range", "id": "products_count", "label": "Products", "min": 2, "max": 16, "step": 1, "default": 8},
+    {"type": "checkbox", "id": "exclude_current", "label": "Hide the product being viewed", "default": true},
+    {"type": "text", "id": "button_label", "label": "Button label", "default": "Add to cart"},
+    {"type": "text", "id": "sold_out_label", "label": "Sold out label", "default": "Sold out"}
+  ],
+  "presets": [{"name": "Best sellers (Pepper)"}]
+}
+{% endschema %}

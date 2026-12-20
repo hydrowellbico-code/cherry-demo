@@ -1,0 +1,74 @@
+{%- comment -%}
+  Impact product card + Kopstorm customisations (badges, floating "SHOP" link, Loox stars, card subtitle).
+
+  - product (product, required)
+  - sizes (string): sizes attribute for the images
+  - show_badges (boolean, default true)
+  - show_secondary_image (boolean, default settings.show_secondary_image)
+  - quick_buy (boolean, default settings.show_quick_buy)
+  - section_id (string): used to build the quick buy drawer id
+  - stacked (boolean)
+
+  Product metafields read:
+  - custom.badges (list.single_line_text_field): badges shown on the card and on the product page
+  - custom.card_text (single_line_text_field / multi_line_text_field): small text under the price
+  - loox.avg_rating / loox.num_reviews: rating written by the Loox app
+{%- endcomment -%}
+{%- liquid
+  assign sizes = sizes | default: '(max-width: 699px) calc(100vw / 2 - 40px), (max-width: 1200px) calc(100vw / 3 - 64px), calc((100vw - 96px) / 4 - (24px / 4 * 3))'
+  assign section_id = section_id | default: section.id
+
+  if show_secondary_image == nil
+    assign show_secondary_image = settings.show_secondary_image
+  endif
+  if quick_buy == nil
+    assign quick_buy = settings.show_quick_buy
+  endif
+
+  assign primary_media = product.featured_media
+  assign secondary_media = nil
+  if show_secondary_image and product.media.size > 1
+    assign secondary_media = product.media[1]
+  endif
+
+  assign card_classes = 'product-card product-card--blends'
+  if secondary_media
+    assign card_classes = card_classes | append: ' product-card--show-secondary-media'
+  endif
+
+  assign text_color = settings.product_card_text_color
+  assign variant = product.selected_or_first_available_variant
+-%}
+{%- render 'kopstorm-badge-hover' -%}
+<product-card handle="{{ product.handle }}" {% if stacked %}stacked{% endif %} class="{{ card_classes }}  text-custom"style="--text-color: {{ text_color.red }} {{ text_color.green }} {{ text_color.blue }};"><div class="figure_wrap">
+          {%- if show_badges != false -%}{%- render 'kopstorm-badges', product: product, context: 'card' -%}{%- endif %}
+    <div class="product-card__figure">
+<a href="{{ product.url }}" data-instant class="floatingtext">{{ 'product.general.shop' | t }}</a>
+      <a href="{{ product.url }}" data-instant>
+        {%- if primary_media -%}
+          {{- primary_media | image_url: width: primary_media.width | image_tag: sizes: sizes, widths: '200,300,400,500,600,700,800,1000,1200,1400,1600,1800', class: 'product-card__image product-card__image--primary object-fill-safe aspect-square', loading: nil -}}
+          {%- if secondary_media -%}
+            {{- secondary_media | image_url: width: secondary_media.width | image_tag: sizes: sizes, widths: '200,300,400,500,600,700,800,1000,1200,1400,1600,1800', loading: 'lazy', class: 'product-card__image product-card__image--secondary object-fill', fetchpriority: 'low' -}}
+          {%- endif -%}
+        {%- else -%}
+          {{- 'product-1' | placeholder_svg_tag: 'product-card__image product-card__image--primary placeholder' -}}
+        {%- endif -%}
+      </a>
+    </div>
+</div><div class="product-card__info "><div class="v-stack gap-0.5 w-full ">
+{% render 'loox-rating', product: product, context: 'card' %}
+<span class="product-card__title"><a href="{{ product.url }}" class="bold" data-instant>{{ product.title }}</a></span>
+        {%- render 'price-list', product: product, context: 'card' -%}
+        {%- if product.metafields.custom.card_text != blank -%}<div class="product-card-text">
+        <p>{{ product.metafields.custom.card_text }}</p>
+      </div>
+        {%- endif %}
+    </div>
+      {%- if quick_buy and product.available -%}<div class="product-card__quick-buy"><div>
+{%- capture quick_buy_id -%}quick-buy-{{ section_id }}-{{ product.id }}{%- endcapture -%}
+{%- capture button_content -%}{{ 'product.card.quick_add' | t }}{%- endcapture -%}
+{% render 'button', content: button_content, aria_controls: quick_buy_id %}</div>
+            <quick-buy-drawer id="{{ quick_buy_id }}" header-bordered open-from="bottom" handle="{{ product.handle }}?variant={{ variant.id }}" role="region" aria-live="polite" class="quick-buy-drawer drawer"></quick-buy-drawer></div>
+      {%- endif -%}
+</div>
+</product-card>

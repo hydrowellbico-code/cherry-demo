@@ -1,0 +1,53 @@
+{%- comment -%}Classic customer accounts: login + password recovery (new customer accounts redirect to Shopify hosted pages).{%- endcomment -%}
+<div class="container container--xxs">
+  <div class="page-spacer">
+    <div class="customer-form v-stack gap-8">
+      <div class="v-stack gap-4 text-center">
+        <h1 class="h2">{{ 'customer.login.title' | t }}</h1>
+        <p class="text-subdued">{{ 'customer.login.instructions' | t }}</p>
+      </div>
+
+      {%- form 'customer_login', class: 'form', id: 'customer_login' -%}
+        {%- if form.errors -%}<div class="banner banner--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="fieldset">
+          {%- capture email_label -%}{{ 'customer.login.email' | t }}{%- endcapture -%}
+          {%- render 'form-field', id: 'customer-login-email', type: 'email', name: 'customer[email]', label: email_label, autocomplete: 'email', is_required: true -%}
+          {%- capture password_label -%}{{ 'customer.login.password' | t }}{%- endcapture -%}
+          {%- render 'form-field', id: 'customer-login-password', type: 'password', name: 'customer[password]', label: password_label, autocomplete: 'current-password', is_required: true -%}
+        </div>
+        {%- capture submit_label -%}{{ 'customer.login.submit' | t }}{%- endcapture -%}
+        {%- render 'button', type: 'submit', content: submit_label, size: 'xl', stretch: true -%}
+        <div class="v-stack gap-2 text-center">
+          <a href="#recover" class="link text-subdued">{{ 'customer.login.forgot_password' | t }}</a>
+          <a href="{{ routes.account_register_url }}" class="link text-subdued">{{ 'customer.login.new_customer' | t }}</a>
+        </div>
+      {%- endform -%}
+
+      {%- form 'recover_customer_password', class: 'form', id: 'recover' -%}
+        <p class="h5 text-center">{{ 'customer.recover_password.title' | t }}</p>
+        {%- if form.posted_successfully? -%}<div class="banner banner--success" role="alert">{{ 'customer.recover_password.success' | t }}</div>{%- endif -%}
+        {%- if form.errors -%}<div class="banner banner--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        {%- capture email_label -%}{{ 'customer.login.email' | t }}{%- endcapture -%}
+        {%- render 'form-field', id: 'customer-recover-email', type: 'email', name: 'email', label: email_label, autocomplete: 'email', is_required: true -%}
+        {%- capture recover_label -%}{{ 'customer.recover_password.submit' | t }}{%- endcapture -%}
+        {%- render 'button', type: 'submit', content: recover_label, size: 'xl', stretch: true, secondary: true -%}
+      {%- endform -%}
+
+      {%- if shop.checkout.guest_login -%}
+        {%- form 'guest_login' -%}
+          {%- capture guest_label -%}{{ 'customer.login.guest_continue' | t }}{%- endcapture -%}
+          {%- render 'button', type: 'submit', content: guest_label, size: 'xl', stretch: true, secondary: true -%}
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer login",
+  "class": "shopify-section--main-login",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

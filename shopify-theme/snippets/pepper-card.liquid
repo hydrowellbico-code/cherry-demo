@@ -1,0 +1,48 @@
+{%- comment -%}
+  Product card of the Pepper-style carousels (variant select + quick add through /cart/add.js, see pepper-pdp.js).
+  - card_product (required)
+  - style (required): 'ggw' ("Complete Your Collection" card) or 'mtl' ("Our Best Sellers" card)
+  - button_label (optional): label of the add button ('Quick Add' / 'Add to cart')
+  - sold_out_label (optional)
+  - prefer_color (optional, lowercase): preselect the first available variant having this colour (and show its image)
+{%- endcomment -%}
+{%- liquid
+  assign pp_v = card_product.selected_or_first_available_variant
+  if prefer_color != blank
+    for v in card_product.variants
+      if v.available
+        assign v_options = v.options | join: '|' | downcase | split: '|'
+        if v_options contains prefer_color
+          assign pp_v = v
+          break
+        endif
+      endif
+    endfor
+  endif
+  assign pp_img = pp_v.featured_media.preview_image | default: card_product.featured_media.preview_image | default: card_product.featured_image
+  assign pp_src = pp_img | image_url: width: 800
+  assign pp_sold_out_label = sold_out_label | default: 'Sold out'
+-%}
+<div class="pp-cell">
+  <div class="pp-{{ style }}-card" data-pp-card>
+    <a class="pp-img" href="{{ card_product.url }}" draggable="false"><img src="{{ pp_src }}" alt="{{ card_product.title | escape }}" loading="lazy" draggable="false"></a>
+    <div class="pp-cinfo">
+      <a class="pp-ctitle" href="{{ card_product.url }}">{{ card_product.title | escape }}</a>
+      {%- if style == 'ggw' -%}
+      <div class="pp-cprice">{{ pp_v.price | money | replace: '$', '£' }}{% if pp_v.compare_at_price > pp_v.price %}<s>{{ pp_v.compare_at_price | money | replace: '$', '£' }}</s>{% endif %}</div>
+      {%- else -%}
+      <span class="pp-cprice">{{ pp_v.price | money | replace: '$', '£' }}</span>
+      {%- endif -%}
+    </div>
+    <select class="pp-select" aria-label="{{ card_product.title | escape }} size" data-pp-variant>
+      {%- for v in card_product.variants -%}
+      <option value="{{ v.id }}"{% if v.featured_media %} data-pp-img="{{ v.featured_media.preview_image | image_url: width: 800 }}"{% endif %}{% if v.id == pp_v.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }}{% if style == 'ggw' %}{% unless v.available %} - {{ pp_sold_out_label }}{% endunless %}{% endif %}</option>
+      {%- endfor -%}
+    </select>
+    {%- if style == 'ggw' -%}
+    <button type="button" class="pp-quick" data-pp-quick><span>{{ button_label | default: 'Quick Add' }}</span></button>
+    {%- else -%}
+    <button type="button" class="pp-btn" data-pp-quick{% unless card_product.available %} disabled{% endunless %}>{% if card_product.available %}{{ button_label | default: 'Add to cart' }}{% else %}{{ pp_sold_out_label }}{% endif %}</button>
+    {%- endif -%}
+  </div>
+</div>

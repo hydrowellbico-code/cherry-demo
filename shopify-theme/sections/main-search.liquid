@@ -1,0 +1,113 @@
+{%- comment -%}Impact main search: empty state with search form, or results with filters + sort.{%- endcomment -%}
+{%- render 'product-grid-css' -%}
+{%- capture search_form -%}<form class="main-search-form" action="{{ routes.search_url }}" method="get" role="search">
+    <input type="hidden" name="type" value="product">
+    <div class="v-stack gap-6 sm:gap-12">
+      <div class="search-input">
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.general.input_placeholder' | t | escape }}" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="{{ 'search.general.title' | t | escape }}">
+        <button type="submit">{%- render 'icon', icon: 'search' -%}</button>
+      </div>
+      {%- if search.performed == false -%}<div class="justify-self-center">
+        {%- capture search_label -%}{{ 'search.general.submit' | t }}{%- endcapture -%}
+        {%- render 'button', type: 'submit', content: search_label, size: 'xl' -%}
+      </div>{%- endif -%}</div>
+  </form>{%- endcapture -%}
+<div class="container">
+{%- if search.performed == false -%}
+  <div class="empty-state">
+      <h1 class="h2">{{ 'search.general.title' | t }}</h1>{{ search_form }}</div>
+{%- else -%}
+  {%- paginate search.results by section.settings.products_per_page -%}
+  <div class="page-spacer">
+      <div class="v-stack gap-6 sm:gap-8">
+        <h1 class="h2 text-center">{{ 'search.general.results_count' | t: count: search.results_count, terms: search.terms }}</h1>{{ search_form }}</div><div class="collection {% if section.settings.show_filters %}collection--filters-sidebar{% endif %}">
+    {%- if section.settings.show_filters or section.settings.show_sort_by -%}
+    <facet-drawer header-bordered id="facets-drawer" class="facets-drawer drawer" open-from="left">
+            <p class="h5" slot="header">{{ 'collection.faceting.filters' | t }}</p>
+            {%- render 'facets-form', results: search, context: 'drawer', url: routes.search_url -%}
+    </facet-drawer>
+    {%- render 'facets-toolbar', results: search -%}
+    {%- endif -%}
+    {%- if section.settings.show_filters and search.filters.size > 0 -%}<div class="collection__facets">
+              <safe-sticky class="collection__facets-scroller">{%- render 'facets-form', results: search, context: 'sidebar', url: routes.search_url -%}</safe-sticky>
+            </div>{%- endif -%}<div class="collection__results"><div class="v-stack gap-6">
+                <div class="v-stack gap-4 md:hidden"></div>
+                {%- if search.results_count == 0 -%}
+                  <div class="empty-state"><div class="prose"><p class="h5">{{ 'search.general.no_results_for_html' | t: terms: search.terms }}</p></div></div>
+                {%- else -%}
+                <reveal-items selector=".product-list > *">
+                  <product-list class="product-list" role="region" aria-live="polite">
+                  {%- for item in search.results -%}
+                    {%- if item.object_type == 'product' -%}
+                      {%- render 'product-card', product: item, section_id: section.id -%}
+                    {%- else -%}
+                      <a href="{{ item.url }}" class="content-over-media rounded-sm">
+                        <div class="v-stack gap-2 p-6"><p class="h6">{{ item.title }}</p><p class="text-subdued">{{ item.content | strip_html | truncatewords: 20 }}</p></div>
+                      </a>
+                    {%- endif -%}
+                  {%- endfor -%}
+                  </product-list>
+                </reveal-items>
+                {%- render 'pagination', paginate: paginate -%}
+                {%- endif -%}
+              </div></div></div></div>
+  {%- endpaginate -%}
+{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Search page",
+  "class": "shopify-section--main-search",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "products_per_row_mobile",
+      "label": "Products per row (mobile)",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "products_per_row_desktop",
+      "label": "Products per row (large screens)",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show filters",
+      "default": true,
+      "info": "Configure filters with the Search & Discovery app"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort_by",
+      "label": "Show sort by",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

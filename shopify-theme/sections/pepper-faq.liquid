@@ -1,0 +1,42 @@
+{%- comment -%}
+  Pepper-style product page — FAQ accordion (plus / minus icons, height transition in pepper-pdp.js).
+{%- endcomment -%}
+{{- 'pepper-pdp.css' | asset_url | stylesheet_tag -}}
+<script src="{{ 'pepper-pdp.js' | asset_url }}" defer></script>
+
+<div class="pdp-p" data-pp-root>
+  <section class="pp-faq">
+    <div class="pp-page">
+      <div class="pp-faq-inner" data-pp-accordions>
+        <h2 class="pp-serif-title">{{ section.settings.title | escape }}</h2>
+        {%- for block in section.blocks -%}
+        <div class="pp-faq-item" {{ block.shopify_attributes }}>
+          <button type="button" class="pp-faq-head" aria-expanded="false"><span>{{ block.settings.question | escape }}</span><span class="pp-faq-icon"><span class="is-open">{% render 'pepper-icon', icon: 'plus' %}</span><span class="is-close">{% render 'pepper-icon', icon: 'minus' %}</span></span></button>
+          <div class="pp-acc-more"><div>{{ block.settings.answer }}</div></div>
+        </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "FAQ (Pepper)",
+  "class": "shopify-section--pepper-faq",
+  "settings": [
+    {"type": "text", "id": "title", "label": "Heading", "default": "FAQ's"}
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {"type": "text", "id": "question", "label": "Question", "default": "Question"},
+        {"type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>"}
+      ]
+    }
+  ],
+  "presets": [{"name": "FAQ (Pepper)", "blocks": [{"type": "question"}, {"type": "question"}]}]
+}
+{% endschema %}

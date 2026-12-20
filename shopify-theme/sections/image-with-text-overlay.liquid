@@ -1,0 +1,205 @@
+{%- comment -%}Impact image with text overlay (full width banner, used on collection pages).{%- endcomment -%}
+{%- liquid
+  assign fg = section.settings.text_color
+  assign overlay = section.settings.overlay_color
+  assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0
+  case section.settings.image_height
+    when 'auto'
+      assign height_class = 'content-over-media--auto'
+    when 'small'
+      assign height_class = 'content-over-media--sm'
+    when 'medium'
+      assign height_class = 'content-over-media--md'
+    else
+      assign height_class = 'content-over-media--lg'
+  endcase
+-%}
+<style>
+  #shopify-section-{{ section.id }} { {%- if section.settings.full_width -%}--section-outer-spacing-block: 0;{%- endif -%}--content-over-media-overlay: {{ overlay.red | default: 0 }} {{ overlay.green | default: 0 }} {{ overlay.blue | default: 0 }} / {{ overlay_opacity }};}
+</style>
+<div class="section   section-blends {% if section.settings.full_width %}section-full{% else %}section-boxed{% endif %} text-custom"style="--text-color: {{ fg.red }} {{ fg.green }} {{ fg.blue }};" ><image-banner reveal-on-scroll="true"  class="content-over-media {{ height_class }} {% if section.settings.full_width %}full-bleed{% else %}rounded{% endif %}  text-custom"style="--text-color: {{ fg.red }} {{ fg.green }} {{ fg.blue }};">
+  {%- if section.settings.image != blank -%}
+    <picture>
+      {%- if section.settings.mobile_image != blank -%}<source
+            media="(max-width: 699px)"
+            srcset="{%- render 'image-srcset', image: section.settings.mobile_image, widths: '400,500,600,700,800,900,1000,1100,1200,1300' -%}"
+            width="{{ section.settings.mobile_image.width }}"
+            height="{{ section.settings.mobile_image.height }}"
+          >{%- endif -%}
+      {{- section.settings.image | image_url: width: section.settings.image.width | image_tag: sizes: '100vw', fetchpriority: 'high', widths: '200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600,1700,1800,1900,2000', alt: section.settings.image.alt -}}
+    </picture>
+  {%- else -%}
+    {{- 'lifestyle-2' | placeholder_svg_tag: 'placeholder' -}}
+  {%- endif -%}
+  {%- if section.settings.title != blank or section.settings.content != blank or section.settings.button_text != blank -%}
+    <div class="{{ section.settings.text_position }} {{ section.settings.text_alignment }}">
+      <div class="prose">
+        {%- if section.settings.subheading != blank -%}<p class="bold">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+        {%- if section.settings.title != blank -%}<h2 class="{{ section.settings.heading_tag }}">{{ section.settings.title | escape }}</h2>{%- endif -%}
+        {{- section.settings.content -}}
+        {%- if section.settings.button_text != blank -%}{%- render 'button', href: section.settings.button_link, content: section.settings.button_text, size: 'xl' -%}{%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</image-banner>
+</div>
+
+{% schema %}
+{
+  "name": "Image with text overlay",
+  "class": "shopify-section--image-with-text-overlay",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "2048 x 1024px recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image",
+      "info": "1300 x 1500px recommended"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "image_height",
+      "label": "Height",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "place-self-center",
+          "label": "Center"
+        },
+        {
+          "value": "place-self-end-start",
+          "label": "Bottom left"
+        },
+        {
+          "value": "place-self-center-start",
+          "label": "Middle left"
+        }
+      ],
+      "default": "place-self-center"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "text-start",
+          "label": "Left"
+        },
+        {
+          "value": "text-center",
+          "label": "Center"
+        }
+      ],
+      "default": "text-center"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text overlay"
+    }
+  ]
+}
+{% endschema %}

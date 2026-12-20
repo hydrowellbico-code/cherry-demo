@@ -1,0 +1,45 @@
+{%- comment -%}
+  Kopstorm badges.
+  - product (required)
+  - context: 'card' (product.metafields.custom.badges) or 'product' (custom.pdp_badges first, then custom.badges)
+  Badge colors are matched by text against Theme settings > Kopstorm badges (5 slots), falling back to slot 1 colors.
+{%- endcomment -%}
+{%- liquid
+  assign badge_list = product.metafields.custom.badges.value
+  if context == 'product' and product.metafields.custom.pdp_badges != blank
+    assign pdp_badges = product.metafields.custom.pdp_badges.value
+    if badge_list == blank
+      assign badge_list = pdp_badges
+    else
+      assign badge_list = pdp_badges | concat: badge_list
+    endif
+  endif
+-%}
+{%- if badge_list.size > 0 -%}
+<div class="badges-kopstorm">      
+{%- for badge_text in badge_list -%}
+  {%- liquid
+    assign badge_background = settings.badge_1_background
+    assign badge_color = settings.badge_1_text_color
+    assign badge_key = badge_text | strip | downcase
+    for i in (1..5)
+      assign setting_text = 'badge_' | append: i | append: '_text'
+      assign setting_bg = 'badge_' | append: i | append: '_background'
+      assign setting_color = 'badge_' | append: i | append: '_text_color'
+      assign candidate = settings[setting_text] | strip | downcase
+      if candidate != blank and candidate == badge_key
+        assign badge_background = settings[setting_bg]
+        assign badge_color = settings[setting_color]
+        break
+      endif
+    endfor
+  %}
+<div class="kopstorm-badge"
+style="background: {{ badge_background }};
+color: {{ badge_color }};"
+>
+{{ badge_text }}
+</div>
+{%- endfor %}
+</div>
+{%- endif -%}

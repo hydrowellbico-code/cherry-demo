@@ -1,0 +1,119 @@
+<!doctype html>
+
+<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="{{ settings.header_background }}">
+
+    {%- if settings.load_font_awesome -%}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    {%- endif %}
+
+    <title>{{ page_title }}{% if current_tags %}{% assign meta_tags = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {%- render 'kopstorm-button-hover' -%}
+
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 96 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180 }}">
+    {%- endif -%}
+
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
+
+    {%- if settings.google_fonts_url != blank -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{{ settings.google_fonts_url }}" rel="stylesheet">
+    {%- endif -%}
+
+    <link rel="preload" href="{{ settings.heading_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ settings.text_font | font_url }}" as="font" type="font/woff2" crossorigin>
+
+    {%- render 'social-meta-tags' -%}
+    {%- render 'microdata-schema' -%}
+    {%- render 'css-variables' -%}
+    {%- render 'js-variables' -%}
+
+    <script>
+      if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
+        const importMapPolyfill = document.createElement('script');
+        importMapPolyfill.async = true;
+        importMapPolyfill.src = "{{ 'es-module-shims.min.js' | asset_url }}";
+
+        document.head.appendChild(importMapPolyfill);
+      }
+    </script>
+
+    <script type="importmap">{
+        "imports": {
+          "vendor": "{{ 'vendor.min.js' | asset_url }}",
+          "theme": "{{ 'theme.js' | asset_url }}",
+          "photoswipe": "{{ 'photoswipe.min.js' | asset_url }}"
+        }
+      }
+    </script>
+
+    <script type="module" src="{{ 'vendor.min.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
+
+    {{ content_for_header }}
+
+    {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
+    {{- 'kopstorm.css' | asset_url | stylesheet_tag -}}
+    <style>
+      /* Pinned header: announcement bar + header stay at the top on every page while the page scrolls underneath.
+         kopstorm.css makes <body> a scroll container, which disables the theme's position: sticky header. */
+      html:root { overflow-x: clip; --sticky-announcement-bar-enabled: 1; }
+      html:root body { overflow: visible; overflow-x: clip; }
+      .shopify-section--announcement-bar { position: sticky; top: 0; z-index: 11; }
+      .shopify-section--header { position: sticky !important; top: var(--announcement-bar-height, 0px) !important; z-index: 10; }
+      /* Offset for anything else that sticks to the top under the pinned header (Pepper-style product page) */
+      :root { --pinned-header-height: calc(var(--announcement-bar-height, 0px) + var(--header-height, 0px)); }
+    </style>
+  </head>
+
+  {%- liquid
+    assign body_classes = ''
+    if settings.zoom_image_on_hover
+      assign body_classes = 'zoom-image--enabled'
+    endif
+  -%}
+
+  <body class="{{ body_classes }}">
+    {%- render 'shadow-dom-templates' -%}
+
+    <a href="#main" class="skip-to-content sr-only">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    {%- sections 'header-group' -%}
+    {%- sections 'overlay-group' -%}
+
+    <main role="main" id="main" class="anchor">
+      {{ content_for_layout }}
+
+      {%- sections 'footer-group' -%}
+    </main>
+
+    <script>
+var inv_qty = {};
+{%- if template.name == 'product' -%}
+  {%- for variant in product.variants %}
+inv_qty[{{ variant.id }}] = {{ variant.inventory_quantity | default: 0 }};
+  {%- endfor -%}
+{%- endif %}
+</script>
+
+    {%- if settings.loox_rating_color != blank -%}
+    <style>.loox-reviews-default { max-width: 1200px; margin: 0 auto; }.loox-rating .loox-icon { color:{{ settings.loox_rating_color }}; }
+:root { --lxs-rating-icon-color: {{ settings.loox_rating_color }}; }</style>
+    {%- endif -%}
+  </body>
+</html>

@@ -1,0 +1,723 @@
+{
+  "sections": {
+    "main": {
+      "type": "pepper-main-product",
+      "blocks": {
+        "style_lift": {
+          "type": "style",
+          "settings": {
+            "label": "Lift Up Bra",
+            "collection": "lift-up-bra"
+          }
+        },
+        "style_multiway": {
+          "type": "style",
+          "settings": {
+            "label": "Multiway Strapless",
+            "collection": "multiway-strapless-bra"
+          }
+        },
+        "style_trio": {
+          "type": "style",
+          "settings": {
+            "label": "Trio (3 Pack)",
+            "collection": "bundles-sets",
+            "product": "lift-up-bra-trio-3-pack"
+          }
+        },
+        "tile_1": {
+          "type": "feature_tile",
+          "settings": {
+            "icon": "shopify://shop_images/Icon-05-big_750x750.svg",
+            "label": "Underwire"
+          }
+        },
+        "tile_2": {
+          "type": "feature_tile",
+          "settings": {
+            "icon": "shopify://shop_images/Icon-06-big_750x750.svg",
+            "label": "Lightly lined cups"
+          }
+        },
+        "tile_3": {
+          "type": "feature_tile",
+          "settings": {
+            "icon": "shopify://shop_images/SVG_01_-_big-01_750x750.svg",
+            "label": "Multi-way convertible straps"
+          }
+        },
+        "tile_4": {
+          "type": "feature_tile",
+          "settings": {
+            "icon": "shopify://shop_images/Icon-08-big_750x750.svg",
+            "label": "Smooth under tops"
+          }
+        },
+        "accordion_description": {
+          "type": "accordion",
+          "settings": {
+            "title": "Description",
+            "source": "description"
+          }
+        },
+        "accordion_shipping": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping and returns",
+            "source": "content",
+            "content": "<p>Due to high demand from our ongoing sale, dispatch times may be slightly delayed. However, we ensure all orders are shipped within <strong>24-48 hours</strong>. Delivery typically takes <strong>2-6 business days</strong>, depending on your location.</p><p><strong>Returns</strong></p><p>We accept returns within <strong>14 days</strong> of delivery. Items must be <strong>unused, in original condition, and in their original packaging</strong>. For full details, please check our <a href=\"/pages/return-policy\" title=\"/pages/return-policy\">Return Policy</a>.</p>"
+          }
+        },
+        "accordion_sustainability": {
+          "type": "accordion",
+          "settings": {
+            "title": "Sustainability",
+            "source": "content",
+            "content": "<p>At <strong>Cherry</strong>, we create lingerie with both style and sustainability in mind. We partner with <strong>WRAP-certified factories</strong> to ensure ethical production, use <strong>biodegradable polybags</strong> to reduce waste, and <strong>reuse 50% of water</strong> in the dyeing process. Small changes make a big impact, and we're committed to a future that feels as good as it looks.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "style_lift",
+        "style_multiway",
+        "style_trio",
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4",
+        "accordion_description",
+        "accordion_shipping",
+        "accordion_sustainability"
+      ],
+      "settings": {
+        "breadcrumb_collection": "shop-all",
+        "breadcrumb_collection_label": "Shop All",
+        "rating_fallback": "4.8",
+        "rating_count_fallback": "173",
+        "swatch_collection": "cherry-bestsellers",
+        "find_size_link": "shopify://pages/size-quiz",
+        "fit_note": "Fits true to size. We recommend your usual bra size. Not sure? <a href=\"/pages/size-quiz\">Check our fit guide</a> for the best match.",
+        "returns_text": "Easy returns within 14 days.",
+        "returns_link": "shopify://pages/return-policy",
+        "sticky_message": "FREE shipping on all orders above £80,-",
+        "ggw_products": [
+          "lift-up-bra-nude",
+          "lift-up-bra-ecru",
+          "lift-up-bra-black",
+          "lift-up-bra-trio-3-pack",
+          "multiway-strapless-bra-black",
+          "multiway-strapless-bra-black-copy",
+          "multiway-strapless-bra-nude"
+        ],
+        "ggw_limit": 4,
+        "bundle_title": "Buy 1 Get 1 Free Bundle",
+        "bundle_badge": "Bundle & Save [percent]%",
+        "bundle_image": "shopify://shop_images/bundle-1-trio-pack.jpg",
+        "bundle_link": "shopify://products/buy-1-get-1-free-bundle",
+        "bundle_reference_product": "lift-up-bra-black",
+        "what_is_it_text": "The search for the perfect strapless bra is over. Supportive, incredibly comfortable, ultra-lifting, and best of all, it stays exactly where you want it."
+      }
+    },
+    "best_sellers": {
+      "type": "pepper-best-sellers",
+      "settings": {
+        "title": "Our Best Sellers",
+        "collection": "cherry-bestsellers",
+        "products_count": 8
+      }
+    },
+    "faq": {
+      "type": "pepper-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I know what size to get?",
+            "answer": "<p>We've designed every part of our bras specifically for AA, A, and B cups, ensuring a fit that's different (and better!) than your other bras. To find your perfect size, check out our <a href=\"/pages/size-quiz\" title=\"Size Quiz\">Fit Guide</a> or reach out to our fit specialists. Plus, we offer easy returns—so feel free to try a few sizes at home!</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How padded are your bras?",
+            "answer": "<p>Our bras are all about celebrating your body just as it is! Whether you love a natural feel or want a little extra lift, we’ve got you covered. From unlined to padded, there’s a perfect match for every mood. Check the description section to see the level of padding for each style!</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How should I care for my Cherry bra's?",
+            "answer": "<p>To keep your bra looking and feeling its best, hand wash with cold water and a mild detergent, let it air dry flat to keep its shape, and if using a washing machine, pop it in a laundry bag with cold water for extra protection!</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "How long will it take to get my Cherry items?",
+            "answer": "<p>We process all international orders within <strong>1-2 days</strong>, with shipping taking <strong>3-5 days</strong> worldwide. Once your Cherry items are on their way, you'll receive a tracking link to follow their journey. We can’t wait for you to enjoy them!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ],
+      "settings": {
+        "title": "FAQ's"
+      }
+    },
+    "shipping_returns": {
+      "type": "pepper-shipping-returns",
+      "blocks": {
+        "card_shipping": {
+          "type": "card",
+          "settings": {
+            "icon": "ship",
+            "title": "Free Shipping Over £80",
+            "text": "<p><a href=\"/pages/shipping-policy\">Learn more.</a></p>"
+          }
+        },
+        "card_returns": {
+          "type": "card",
+          "settings": {
+            "icon": "return",
+            "title": "Easy Returns",
+            "text": "<p>Within 14 days of delivery. <a href=\"/pages/return-policy\">Learn more</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_shipping",
+        "card_returns"
+      ],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "pepper-reviews",
+      "blocks": {
+        "8TFd5zGbp": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 5,
+            "date": "2025-08-15",
+            "text": "Second order of these , most comfortable and flattering bra I’ve had",
+            "variant": "36 / A",
+            "verified": true
+          }
+        },
+        "FA6LsdGXn": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 5,
+            "date": "2025-07-19",
+            "text": "Amazing, fits perfect",
+            "variant": "34 / AA",
+            "verified": true
+          }
+        },
+        "l61jNMfJc": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 4,
+            "date": "2025-06-10",
+            "text": "Bra cups fit well, but wire digs into my ribs, but will hopefully losen with wear. Delivery took 11 days with no updates until contacting customer service. Wouldn't pay full price, but better than other bras I've had.",
+            "variant": "34 / A",
+            "verified": true
+          }
+        },
+        "RDmOduuji": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 5,
+            "date": "2025-06-10",
+            "text": "I was incredibly self conscious after having 2 children and I can finally wear a bra again that actually fits and doesn’t make me upset putting it on. Thank you.",
+            "variant": "34 / A",
+            "verified": true
+          }
+        },
+        "gIM6be_jA": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 5,
+            "date": "2025-06-02",
+            "text": "Gréât item and fit",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "WoWXII8YS": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 4,
+            "date": "2025-05-28",
+            "text": "Very soft and comfy, think the cup is too big but was a hassle to return! Will try a smaller size next time.",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "aG47k6cvL": {
+          "type": "review",
+          "settings": {
+            "name": "B M.",
+            "rating": 5,
+            "date": "2025-05-27",
+            "text": "I was doubtful when reading the reviews because I've never had a bra fit properly in my life! Before ordering it explains to you how to measure properly when it came up with my size again I was doubtful. My bras arrived today. The fit is beyond perfect, never have I had a bra that does not have any gaps around the cup! It also gave me cleavage, and my boob's are literally non-existant! It is also super soft and comfy. I am never going any place else! Small cup girlie's believe the hype!!!",
+            "variant": "",
+            "verified": false
+          }
+        },
+        "z4jAVHmYW": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 5,
+            "date": "2025-05-26",
+            "text": "Delivery was a little long but the product is great. I have a small chest and I've never had a bra that doesn't have gaps. But this bra is amazing, soft and fits great.",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "q0mqh5Gt2": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 5,
+            "date": "2025-05-25",
+            "text": "The best bra I’ve ever had! Taken 20 years to find it but finally I have bras that now fit properly. Post baby aswell it was hard going back to my old clothes. These are Comfortable, look great, no gaps or lose or tight in wrong places! Highly recommend and il  be buying more in the future!\r\nI ordered black and a nude.",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "98a28xb4-": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 4,
+            "date": "2025-05-16",
+            "text": "It is a tiny but tight across the back which I was surprised about. So ok for evening wear but not all day.",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "Z0aL5vCcP": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 5,
+            "date": "2025-05-16",
+            "text": "Lovely fit",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "Zkq52VfMh": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 5,
+            "date": "2025-05-13",
+            "text": "so good! recommend",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "dUfmuYCGo": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 5,
+            "date": "2025-05-04",
+            "text": "Love the bra but ordered wrong size so returned and ordered correct size . Waiting for them to be delivered .",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "srp724O-L": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 5,
+            "date": "2025-04-30",
+            "text": "No more gaps around the cup. The bra sits well. Should have order a bigger size as it is tight on the back but nothing that an extension can’t do. In love it both colours. Definitely will get the nude next time 😊",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "sJG5ch_eN": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 5,
+            "date": "2025-04-28",
+            "text": "Finally, a Bra that Trully fits small Boobs.\r\nThe cup size is just right - not too big, not too small. I love it!!!",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "u0Kojo5EvD": {
+          "type": "review",
+          "settings": {
+            "name": "Joan",
+            "rating": 5,
+            "date": "2025-03-30",
+            "text": "Really in love with the lift up bra. Feel more confident and it gives you a super natural lift and no gapping :)",
+            "variant": "",
+            "verified": true,
+            "image": "shopify://shop_images/review-iI_V2940S.jpg"
+          }
+        },
+        "tzKaP8Wa3": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 5,
+            "date": "2025-03-29",
+            "text": "I’ve struggled for so long to find the right bra for a smaller cup size. I finally found the perfect one, and I never want another bra again!",
+            "variant": "",
+            "verified": true,
+            "image": "shopify://shop_images/review-WLck3k4g.jpg"
+          }
+        },
+        "r-yKlel4JV": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 5,
+            "date": "2025-03-21",
+            "text": "In love with the lift up bra from Cherry, definitely recommend if you’re struggling with normal\r\nBras",
+            "variant": "",
+            "verified": false
+          }
+        },
+        "e9FmNGFYvJ": {
+          "type": "review",
+          "settings": {
+            "name": "Emma",
+            "rating": 5,
+            "date": "2025-03-17",
+            "text": "The BEST bra ever. Seriously a game changer for me!",
+            "variant": "",
+            "verified": true,
+            "image": "shopify://shop_images/review-psIjJ8HPT.jpg"
+          }
+        },
+        "kM0fNApKp": {
+          "type": "review",
+          "settings": {
+            "name": "Sophia",
+            "rating": 5,
+            "date": "2025-03-16",
+            "text": "The best bra for me after my pregnancy! Super happy with it, feel more confident.",
+            "variant": "",
+            "verified": true,
+            "image": "shopify://shop_images/review-zy_fdcSXXa.jpg"
+          }
+        },
+        "D5kIUZ2B5": {
+          "type": "review",
+          "settings": {
+            "name": "Nina",
+            "rating": 5,
+            "date": "2025-03-16",
+            "text": "Really in love with the lift up bra! No gapping and very comfortable :)",
+            "variant": "",
+            "verified": false
+          }
+        },
+        "ramqtW_zK": {
+          "type": "review",
+          "settings": {
+            "name": "Chloe",
+            "rating": 5,
+            "date": "2025-03-16",
+            "text": "Best decision ever. I've tried so many bras, but this one actually fits perfectly and feels amazing.",
+            "variant": "",
+            "verified": true,
+            "image": "shopify://shop_images/review-5pFUoBivj.jpg"
+          }
+        },
+        "HqBaocNis": {
+          "type": "review",
+          "settings": {
+            "name": "Zoe",
+            "rating": 5,
+            "date": "2025-03-16",
+            "text": "Update! so I've been using this product for about 2 weeks now and I am never switching back to my old bras",
+            "variant": "",
+            "verified": true,
+            "image": "shopify://shop_images/review-EZdH2nN0_.jpg"
+          }
+        },
+        "ejjUSBaqiDL": {
+          "type": "review",
+          "settings": {
+            "name": "Harper",
+            "rating": 5,
+            "date": "2025-03-12",
+            "text": "Wasn't expecting to love it so much, but here we are!",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "jqBfYxJEHS4": {
+          "type": "review",
+          "settings": {
+            "name": "Yasmin",
+            "rating": 5,
+            "date": "2025-03-12",
+            "text": "I usually avoid bras, but this one is just so comfortable.",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "OzFO5TM5GoV": {
+          "type": "review",
+          "settings": {
+            "name": "Zoe",
+            "rating": 5,
+            "date": "2025-03-12",
+            "text": "Super flattering and makes me feel really confident.",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "cdyie5qHSRj": {
+          "type": "review",
+          "settings": {
+            "name": "Becky",
+            "rating": 5,
+            "date": "2025-03-12",
+            "text": "I’ve stopped wearing all my other bras. This is the only one I need",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "uq30FwC5pXz": {
+          "type": "review",
+          "settings": {
+            "name": "Emma",
+            "rating": 5,
+            "date": "2025-03-12",
+            "text": "This bra is a game-changer! So soft, so comfy, and it gives such a flattering shape.",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "eNPwob5pG_": {
+          "type": "review",
+          "settings": {
+            "name": "Claire",
+            "rating": 5,
+            "date": "2025-03-12",
+            "text": "As someone with a smaller chest, I always struggle to find bras that actually fit without weird gaps. This one? PERFECTION.",
+            "variant": "",
+            "verified": false
+          }
+        },
+        "qRnSIYkkK": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 1,
+            "date": "2026-10-07",
+            "text": "Cannot return! Do not buy!",
+            "variant": "32 / B",
+            "verified": true
+          }
+        },
+        "E8tQN9FC8": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 3,
+            "date": "2026-02-17",
+            "text": "My experience with Cherry has not been positive. I followed the return steps shown on their website to return the bra as I wanted to order a larger size. After countless emails to the company they never replied to my return request, so now I am stuck with two bras that don’t fit and that I cannot return. I am not happy with my experience.",
+            "variant": "30 / A",
+            "verified": true
+          }
+        },
+        "rR_CZxT0N": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 3,
+            "date": "2026-01-15",
+            "text": "I have contacted via email multiple times to try and get information on returns and refunds however have had no reply or support",
+            "variant": "30 / A",
+            "verified": true
+          }
+        },
+        "NexK6gXhx": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 3,
+            "date": "2026-01-01",
+            "text": "A comfy bra, only trouble is I didn’t realise how small the sizes really were ! The 30A barely fits round me. I would ideally like to get a bigger size",
+            "variant": "30 / A",
+            "verified": true
+          }
+        },
+        "Mz9VPfa-b": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 1,
+            "date": "2025-12-26",
+            "text": "Way too small, I tried to cancel my order but the idiots in customer service wouldn't respond to my emails. Shitbag company, do not buy.",
+            "variant": "34 / AA",
+            "verified": true
+          }
+        },
+        "6DbJ1VaZ6": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 1,
+            "date": "2025-09-07",
+            "text": "Scam. Sizing is way off and no one from customer service can be reached for returns. Don’t waste your money!",
+            "variant": "32 / B",
+            "verified": true
+          }
+        },
+        "bCeHw3ssY": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 1,
+            "date": "2025-07-15",
+            "text": "didnt fit well but returns process very hard to access",
+            "variant": "32 / AA",
+            "verified": true
+          }
+        },
+        "3Pt644NcB": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 1,
+            "date": "2025-07-13",
+            "text": "Very disappointed! \r\n• sizing guide not right\r\n• ridiculous and expensive mail\r\n• return system to the Netherlands - but doesn't state this on their website\r\n• now saying stuck in customs\r\n• no available phone number to call\r\n• scam, awful business",
+            "variant": "30 / A",
+            "verified": true
+          }
+        },
+        "O6YMwIIxw5": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 1,
+            "date": "2025-07-09",
+            "text": "I actually really like these bras. However, soon after receiving them I attempted to email (as recommended by the seller) to organise a return as the fit wasn't right. The emails consistently have bounced back and I've also attempted to contact via instagram and Facebook and nothing. Absolutely appalling customer service. It feels like it is intentional as now I'm past the time frame for return. Would not recommend buying these bras based on the terrible customer service (or total lack of!)",
+            "variant": "34 / AA",
+            "verified": true
+          }
+        },
+        "6jZYdWsON": {
+          "type": "review",
+          "settings": {
+            "name": "Kiara",
+            "rating": 1,
+            "date": "2025-06-27",
+            "text": "AVOID THIS COMPANY! Bra comes up wayyyy too small and if you return the bra they will never give you your refund! On top of that, postage to return is completely extortionate!!",
+            "variant": "",
+            "verified": false
+          }
+        },
+        "TB0aWHIqy": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 3,
+            "date": "2025-06-01",
+            "text": "It’s a lovely bra and it fits well. Customer service is super helpful as I was unsure on sizing and they helped promptly. Unfortunately the black bra has gone a bit bobbly after only a few wears which is a bit disappointing.",
+            "variant": "",
+            "verified": true
+          }
+        },
+        "uVM4Dkbcj": {
+          "type": "review",
+          "settings": {
+            "name": "Client vérifié",
+            "rating": 3,
+            "date": "2025-04-20",
+            "text": "Nice bras and good quality. Definitely make you look fuller but wouldn’t necessarily say they push you up or give you a cleavage which is what the pictures show and what I was sort of hoping for having small boobs.",
+            "variant": "",
+            "verified": true
+          }
+        }
+      },
+      "block_order": [
+        "8TFd5zGbp",
+        "FA6LsdGXn",
+        "l61jNMfJc",
+        "RDmOduuji",
+        "gIM6be_jA",
+        "WoWXII8YS",
+        "aG47k6cvL",
+        "z4jAVHmYW",
+        "q0mqh5Gt2",
+        "98a28xb4-",
+        "Z0aL5vCcP",
+        "Zkq52VfMh",
+        "dUfmuYCGo",
+        "srp724O-L",
+        "sJG5ch_eN",
+        "u0Kojo5EvD",
+        "tzKaP8Wa3",
+        "r-yKlel4JV",
+        "e9FmNGFYvJ",
+        "kM0fNApKp",
+        "D5kIUZ2B5",
+        "ramqtW_zK",
+        "HqBaocNis",
+        "ejjUSBaqiDL",
+        "jqBfYxJEHS4",
+        "OzFO5TM5GoV",
+        "cdyie5qHSRj",
+        "uq30FwC5pXz",
+        "eNPwob5pG_",
+        "qRnSIYkkK",
+        "E8tQN9FC8",
+        "rR_CZxT0N",
+        "NexK6gXhx",
+        "Mz9VPfa-b",
+        "6DbJ1VaZ6",
+        "bCeHw3ssY",
+        "3Pt644NcB",
+        "O6YMwIIxw5",
+        "6jZYdWsON",
+        "TB0aWHIqy",
+        "uVM4Dkbcj"
+      ],
+      "settings": {
+        "title": "Customer Reviews",
+        "source": "auto",
+        "per_page": 5
+      }
+    },
+    "recently_viewed": {
+      "type": "pepper-recently-viewed",
+      "settings": {
+        "title": "Recently Viewed",
+        "products_count": 10
+      }
+    }
+  },
+  "order": [
+    "main",
+    "best_sellers",
+    "faq",
+    "shipping_returns",
+    "reviews",
+    "recently_viewed"
+  ]
+}

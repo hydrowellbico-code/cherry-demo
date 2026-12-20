@@ -1,0 +1,272 @@
+{%- comment -%}Impact media with text + Kopstorm stat cells (89% / 100%) and section background.{%- endcomment -%}
+{%- liquid
+  assign bg = section.settings.background
+  assign has_bg = false
+  if bg != blank and bg.alpha != 0.0
+    assign has_bg = true
+  endif
+-%}
+<style>
+    {%- if has_bg %}
+    #shopify-section-{{ section.id }} {
+      background-color: {{ bg }}!important;
+    }
+    {%- endif %}
+    #shopify-section-{{ section.id }} .section {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+          box-shadow: none!important;
+      margin-bottom: 0px!important;
+          padding-left: 0px;
+    padding-right: 0;
+    margin-top: 0;
+  }
+  @media screen and (max-width: 1000px) {
+        #shopify-section-{{ section.id }} .section {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;;
+  }
+  }
+</style>
+{%- render 'section-background-hash', background: bg -%}
+<style>
+  #shopify-section-{{ section.id }} {
+    --media-with-text-gap: 0;
+    --media-with-text-item-grid-template: "media" "content" / auto;
+  }
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} {
+      --media-with-text-gap: 0;
+    }
+  }
+  {%- for block in section.blocks -%}
+    {%- assign media_ratio = block.settings.media_width | divided_by: 100.0 -%}
+    {%- assign content_ratio = 1.0 | minus: media_ratio | times: 2 -%}
+    {%- assign media_ratio = media_ratio | times: 2 -%}
+    #block-{{ section.id }}-{{ block.id }} {
+      --media-with-text-item-icon-width: {{ block.settings.icon_width }}px;
+    }
+    @media screen and (min-width: 1000px) {
+      #block-{{ section.id }}-{{ block.id }} {
+        {%- if block.settings.media_position == 'start' -%}--media-with-text-item-grid-template: "media content" / minmax(0, {{ media_ratio }}fr) minmax(0, {{ content_ratio }}fr);
+        {%- else -%}--media-with-text-item-grid-template: "content media" / minmax(0, {{ content_ratio }}fr) minmax(0, {{ media_ratio }}fr);{%- endif -%}
+      }
+    }
+  {%- endfor -%}
+</style><div class="section   {% if has_bg %}section-boxed bg-custom{% else %}section-blends section-full{% endif %}"{% if has_bg %}style="--background: {{ bg.red }} {{ bg.green }} {{ bg.blue }};"{% endif %}>
+  <media-with-text class="media-with-text rounded">
+  {%- for block in section.blocks -%}
+    <div id="block-{{ section.id }}-{{ block.id }}" class="media-with-text__item" {{ block.shopify_attributes }}>
+        <div class="media-with-text__media " reveal-on-scroll="true">
+          {%- if block.settings.image != blank -%}
+            {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy', sizes: '(max-width: 999px) 100vw, min(720px, 50vw)', widths: '300,400,500,600,700,800,1000,1200,1400,1600,1800', alt: block.settings.image.alt -}}
+          {%- else -%}
+            {{- 'lifestyle-2' | placeholder_svg_tag: 'placeholder' -}}
+          {%- endif -%}
+        </div><div class="media-with-text__content  {% if has_bg %}bg-custom{% endif %}"{% if has_bg %}style="--background: {{ bg.red }} {{ bg.green }} {{ bg.blue }};"{% endif %}>
+          <div class="prose break-all place-self-center-start text-start" reveal-on-scroll="true">
+            {%- if block.settings.title != blank -%}<p class="h2">{{ block.settings.title }}</p>{%- endif -%}
+            {{- block.settings.content -}}
+            {%- if block.settings.stat_1_value != blank or block.settings.stat_2_value != blank -%}
+            <div class="block-wrapper">
+              {%- if block.settings.stat_1_value != blank -%}<div class="block-cell">
+               <h4 class="h4">{{ block.settings.stat_1_value | escape }}</h4>
+               <p>{{ block.settings.stat_1_text | escape }}</p>
+             </div>
+              {%- endif %}
+              {% if block.settings.stat_2_value != blank -%}<div class="block-cell">
+              <h4 class="h4">{{ block.settings.stat_2_value | escape }}</h4>
+              <p>{{ block.settings.stat_2_text | escape }}</p>
+             </div>
+              {%- endif %}
+            </div>
+            {%- endif -%}
+            {%- if block.settings.button_text != blank %}
+            <div class="button-wrapper">
+              {%- if block.settings.button_link != blank -%}
+                {%- render 'button', href: block.settings.button_link, content: block.settings.button_text, size: 'xl' -%}
+              {%- else -%}
+                {%- render 'button', content: block.settings.button_text, size: 'xl' -%}
+              {%- endif -%}
+            </div>
+            {%- endif %}
+          </div>
+        </div>
+      </div>
+  {%- endfor -%}
+  </media-with-text>
+</div>
+
+{% schema %}
+{
+  "name": "Media with text",
+  "class": "shopify-section--media-with-text",
+  "tag": "section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#fff7f5"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image with text",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "media_position",
+          "label": "Image position (desktop)",
+          "options": [
+            {
+              "value": "start",
+              "label": "Left"
+            },
+            {
+              "value": "end",
+              "label": "Right"
+            }
+          ],
+          "default": "end"
+        },
+        {
+          "type": "range",
+          "id": "media_width",
+          "label": "Image width (desktop)",
+          "min": 25,
+          "max": 75,
+          "step": 5,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "icon_width",
+          "label": "Icon width",
+          "min": 20,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "default": 48
+        },
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "Heading",
+          "default": "<h2>We Put the <em>Planet</em> and <em>People</em> First</h2>"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Text",
+          "default": "<p>Share information about your brand.</p>"
+        },
+        {
+          "type": "header",
+          "content": "Stats"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_value",
+          "label": "Stat 1 value",
+          "default": "89%"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_text",
+          "label": "Stat 1 text",
+          "default": "of our materials are sustainably sourced"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_value",
+          "label": "Stat 2 value",
+          "default": "100%"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_text",
+          "label": "Stat 2 text",
+          "default": "ethical manufacturing with fair labor practices"
+        },
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Media with text",
+      "blocks": [
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

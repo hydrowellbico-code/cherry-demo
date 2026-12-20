@@ -1,0 +1,148 @@
+/* Pepper-style mobile menu (wearpepper.com Dawn "menu-drawer", measured in reference/pepper/menu/).
+   Markup: src/lib/render/pepper-menu.ts (theme: snippets/pepper-menu-drawer.liquid). Behaviour: public/menu/pepper-menu.js.
+   Same file as shopify-theme/assets/pepper-menu.css — keep both in sync. */
+.ppm {
+  --ppm-ink: #231f20;
+  --ppm-line: #ececec;
+  --ppm-top: 0px;
+  --ppm-duration: 0.3s;
+  position: fixed;
+  inset: var(--ppm-top) 0 0 0;
+  z-index: 40;
+  visibility: hidden;
+  pointer-events: none;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ppm-ink);
+  -webkit-font-smoothing: antialiased;
+}
+.ppm[open] { visibility: visible; pointer-events: auto; }
+@media screen and (min-width: 1150px) { .ppm { display: none; } }
+
+.ppm__overlay,
+.ppm__drawer {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--ppm-duration) ease, visibility var(--ppm-duration) ease;
+}
+.ppm.is-opening .ppm__overlay,
+.ppm.is-opening .ppm__drawer { opacity: 1; visibility: visible; }
+
+.ppm__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(35, 31, 32, 0.5);
+  cursor: pointer;
+}
+
+.ppm__drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 90%;
+  background: #fff;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  outline: none;
+}
+@media screen and (min-width: 750px) { .ppm__drawer { width: 400px; } }
+
+.ppm__nav { padding: 0 0 30px; }
+.ppm__menu { list-style: none; margin: 0; padding: 0; }
+.ppm__menu > li { margin: 0; padding: 0; }
+
+/* top level rows: 16px bold, 14px 16px padding, full width hairline */
+.ppm__link,
+.ppm__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--ppm-line);
+  background: none;
+  color: var(--ppm-ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20.8px;
+  letter-spacing: 0;
+  text-align: left;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ppm__head { line-height: 22px; }
+.ppm__item--main .ppm__link {
+  background: var(--ppm-ink);
+  color: #fff;
+  border-bottom-color: var(--ppm-ink);
+}
+.ppm__chev { display: inline-flex; width: 15px; height: 15px; flex: none; transition: transform 0.2s ease; }
+.ppm__chev-icon { width: 15px; height: 15px; }
+.ppm__head[aria-expanded="true"] .ppm__chev { transform: rotate(180deg); }
+
+/* accordion panel: height 0.2s / opacity 0.5s like Pepper's custom-accordion */
+.ppm__item--parent { border-bottom: 1px solid var(--ppm-line); }
+.ppm__item--parent .ppm__head { border-bottom: 0; }
+.ppm__more {
+  overflow: hidden;
+  height: 0;
+  opacity: 0;
+  transition: height 0.2s ease, opacity 0.5s ease;
+}
+.ppm__more[hidden] { display: block; }
+.ppm__item--parent.is-open .ppm__more { opacity: 1; }
+.ppm__sub { padding: 0 16px 16px; }
+.ppm__sublink {
+  display: block;
+  padding: 14px 16px;
+  color: var(--ppm-ink);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18.2px;
+  text-decoration: none;
+}
+.ppm__sublink:hover, .ppm__link:hover { text-decoration: none; }
+
+/* promo cards (mega menu images): 2 columns, square image, 8px radius */
+.ppm__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 9px;
+  padding: 6px 16px 0;
+}
+.ppm__card { display: block; color: var(--ppm-ink); text-decoration: none; }
+.ppm__card-img { display: block; overflow: hidden; margin: 0 0 6px; border-radius: 8px; aspect-ratio: 1; background: #f4f2ef; }
+.ppm__card-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ppm__card-info { display: flex; flex-direction: column; }
+.ppm__card-title { font-size: 12px; font-weight: 700; line-height: 18px; }
+.ppm__card-cta { font-size: 12px; font-weight: 400; line-height: 18px; }
+
+/* utility links: 12px, 14px 0 padding, inset 16px */
+.ppm__util { padding: 0 16px !important; }
+.ppm__util > a,
+.ppm__util--locale button {
+  display: block;
+  padding: 14px 0;
+  color: var(--ppm-ink);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-decoration: none;
+}
+.ppm__util--locale .text-with-icon { display: inline-flex; align-items: center; gap: 6px; }
+.ppm__util--locale .bold { font-weight: 400; font-size: 14px; }
+.ppm__util--social .social-media { display: flex; gap: 18px; padding: 10px 0 0; margin: 0; list-style: none; }
+.ppm__util--social svg { width: 18px; height: 18px; }
+
+/* header icon: hamburger -> cross while open */
+[aria-controls="header-sidebar-menu"] .ppm-icon-close { display: none; }
+html.ppm-is-open [aria-controls="header-sidebar-menu"] .ppm-icon-close { display: block; }
+html.ppm-is-open [aria-controls="header-sidebar-menu"] .icon-hamburger { display: none; }
+html.ppm-is-open { overflow: hidden !important; }

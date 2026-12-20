@@ -1,0 +1,134 @@
+{%- comment -%}Kopstorm "bar": centered pink call-to-action strip ("Unsure of your size? / Find my size").{%- endcomment -%}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" type="text/css" media="all" />
+<style>
+    .bar--section .section{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+          background: {{ section.settings.background }}!important;
+  }
+  @media screen and (max-width: 1000px) {
+       .bar--section .section{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+    .button-content {
+      margin-top: 15px;
+    }
+.content {
+    border-left: 0px solid black;
+}
+    .offer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-direction: column;
+    text-align: center;
+}
+  }
+</style>
+<div class="section section{{ section.id }}">
+  <div class="offer-inner">
+    {%- if section.settings.title != blank %}
+    <h5>{{ section.settings.title | escape }}</h5>
+    {%- endif %}
+    <p></p>
+    {%- if section.settings.text != blank %}
+    <div class="content">
+      {{ section.settings.text }}
+    </div>
+    {%- endif -%}
+    {%- if section.settings.button_text != blank %}
+    <div class="button-content">
+      <a href="{{ section.settings.button_link }}" class="button">{{ section.settings.button_text | escape }}</a>
+    </div>
+    {%- endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Kopstorm bar",
+  "class": "bar--section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Unsure of your size?"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Take this easy quiz and we will recommend the best size.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Find my size"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffe5e6"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 25
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kopstorm bar"
+    }
+  ]
+}
+{% endschema %}

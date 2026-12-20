@@ -1,0 +1,54 @@
+{%- comment -%}Classic customer accounts: order history.{%- endcomment -%}
+<div class="container">
+  <div class="page-spacer">
+    <div class="v-stack gap-10">
+      <div class="h-stack gap-4 justify-between wrap">
+        <div class="v-stack gap-2">
+          <h1 class="h2">{{ 'customer.account.title' | t }}</h1>
+          <p class="text-subdued">{{ 'customer.account.welcome' | t: first_name: customer.first_name }}</p>
+        </div>
+        <div class="h-stack gap-6">
+          <a href="{{ routes.account_addresses_url }}" class="link">{{ 'customer.account.addresses' | t }} ({{ customer.addresses_count }})</a>
+          <a href="{{ routes.account_logout_url }}" class="link" data-no-instant>{{ 'customer.account.logout' | t }}</a>
+        </div>
+      </div>
+      {%- paginate customer.orders by 20 -%}
+        {%- if customer.orders.size == 0 -%}
+          <div class="empty-state">
+            <div class="empty-state__icon-wrapper">{%- render 'icon', icon: 'picto-box' -%}</div>
+            <div class="prose"><p class="h5">{{ 'customer.account.no_orders' | t }}</p>
+              {%- capture shop_label -%}{{ 'cart.general.continue_shopping' | t }}{%- endcapture -%}
+              {%- render 'button', href: routes.all_products_collection_url, content: shop_label, size: 'xl' -%}</div>
+          </div>
+        {%- else -%}
+          <div class="table-wrapper">
+            <table class="order-table">
+              <thead><tr><th>{{ 'customer.orders.order_number' | t }}</th><th>{{ 'customer.orders.date' | t }}</th><th>{{ 'customer.orders.payment_status' | t }}</th><th>{{ 'customer.orders.fulfillment_status' | t }}</th><th class="text-end">{{ 'customer.orders.total' | t }}</th></tr></thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr>
+                    <td><a href="{{ order.customer_url }}" class="link bold">{{ order.name }}</a></td>
+                    <td>{{ order.created_at | date: format: 'date' }}</td>
+                    <td>{{ order.financial_status_label }}</td>
+                    <td>{{ order.fulfillment_status_label }}</td>
+                    <td class="text-end">{{ order.total_price | money | replace: '$', '£' }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+          {%- render 'pagination', paginate: paginate -%}
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer account",
+  "class": "shopify-section--main-account",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

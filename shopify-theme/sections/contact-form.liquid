@@ -1,0 +1,155 @@
+{%- comment -%}Impact contact form (name, email, phone, message + custom fields from blocks).{%- endcomment -%}
+{%- render 'kopstorm-spacing' -%}
+<div class="section   section-blends section-full">
+  <div class="container container--xs">
+    <div class="v-stack gap-8">
+      {%- if section.settings.title != blank or section.settings.content != blank -%}
+      <div class="prose text-center">
+        {%- if section.settings.title != blank -%}<h2 class="h2">{{ section.settings.title | escape }}</h2>{%- endif -%}
+        {{- section.settings.content -}}
+      </div>
+      {%- endif -%}
+      {%- form 'contact', class: 'form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="banner banner--success" role="alert">{%- render 'icon', icon: 'check' -%}{{ 'contact.form.success' | t }}</div>
+        {%- endif -%}
+        {%- if form.errors -%}<div class="banner banner--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="fieldset">
+          {%- assign name_label = 'contact.form.name' | t -%}
+          {%- render 'form-field', id: 'contact-form-name', name: 'contact[name]', label: name_label, autocomplete: 'name', value: form.name, is_required: true -%}
+          {%- assign email_label = 'contact.form.email' | t -%}
+          {%- render 'form-field', id: 'contact-form-email', type: 'email', name: 'contact[email]', label: email_label, autocomplete: 'email', value: form.email, is_required: true -%}
+          {%- if section.settings.show_phone -%}
+            {%- assign phone_label = 'contact.form.phone' | t -%}
+            {%- render 'form-field', id: 'contact-form-phone', type: 'tel', name: 'contact[phone]', label: phone_label, autocomplete: 'tel', value: form.phone -%}
+          {%- endif -%}
+          {%- for block in section.blocks -%}
+            {%- capture field_id -%}contact-form-{{ block.id }}{%- endcapture -%}
+            {%- capture field_name -%}contact[{{ block.settings.label | escape }}]{%- endcapture -%}
+            {%- assign multiline = false -%}{%- if block.type == 'textarea' -%}{%- assign multiline = true -%}{%- endif -%}
+            {%- render 'form-field', id: field_id, name: field_name, label: block.settings.label, is_required: block.settings.is_required, multiline: multiline -%}
+          {%- endfor -%}
+          {%- assign message_label = 'contact.form.message' | t -%}
+          {%- render 'form-field', id: 'contact-form-message', name: 'contact[body]', label: message_label, multiline: true, value: form.body, is_required: true -%}
+        </div>
+        {%- assign submit_label = 'contact.form.submit' | t -%}
+        {%- render 'button', type: 'submit', content: submit_label, size: 'xl', stretch: true -%}
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "class": "shopify-section--contact-form",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Get in touch"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Text"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "Show phone field",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text field",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Order number"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_required",
+          "label": "Required",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "textarea",
+      "name": "Multi-line field",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Details"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_required",
+          "label": "Required",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}

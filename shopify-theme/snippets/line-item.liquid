@@ -1,0 +1,51 @@
+{%- comment -%}
+  Impact cart line item (cart drawer + cart page).
+  - line_item (required)
+  - context: 'drawer' | 'page'
+{%- endcomment -%}
+{%- liquid
+  assign max_quantity = ''
+  if line_item.variant.inventory_management == 'shopify' and line_item.variant.inventory_policy == 'deny'
+    assign max_quantity = line_item.variant.inventory_quantity
+  endif
+  capture remove_label
+    echo 'cart.general.remove_with_title' | t: title: line_item.title | escape
+  endcapture
+-%}
+<line-item class="line-item"><div class="line-item__media-wrapper">
+  {%- if line_item.image != blank -%}
+    {{- line_item.image | image_url: width: line_item.image.width | image_tag: loading: 'lazy', sizes: '(max-width: 740px) 80px, 96px', widths: '80,96,160,192', class: 'line-item__media rounded-xs', alt: line_item.image.alt -}}
+  {%- endif -%}
+  {%- render 'pill-loader' -%}
+    </div><div class="line-item__info">
+    <div class="v-stack gap-0.5">
+      {%- if line_item.url != blank -%}<a href="{{ line_item.url }}" class="bold">
+          <span class="reversed-link hover:show">{{ line_item.product.title | default: line_item.title }}</span>
+        </a>
+      {%- else -%}<p class="bold">{{ line_item.product.title | default: line_item.title }}</p>{%- endif -%}
+      {%- render 'price-list', line_item: line_item -%}
+    </div>
+    {%- unless line_item.product.has_only_default_variant -%}<p class="text-sm text-subdued">{{ line_item.variant.title }}</p>{%- endunless -%}
+    {%- if line_item.selling_plan_allocation -%}<p class="text-sm text-subdued">{{ line_item.selling_plan_allocation.selling_plan.name }}</p>{%- endif -%}
+    {%- for property in line_item.properties -%}
+      {%- assign first_character = property.first | slice: 0 -%}
+      {%- if property.last != blank and first_character != '_' -%}<p class="text-sm text-subdued">{{ property.first }}: {{ property.last }}</p>{%- endif -%}
+    {%- endfor -%}
+    {%- for discount_allocation in line_item.line_level_discount_allocations -%}
+      <p class="text-sm text-success">{{ discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money | replace: '$', '£' }})</p>
+    {%- endfor -%}
+    <div class="text-sm text-subdued sm:hidden"><line-item-quantity class="h-stack justify-center gap-3">
+          <input class="quantity-input" type="number" is="quantity-input" inputmode="numeric" min="1" step="1" {% if max_quantity != '' %}max="{{ max_quantity }}"{% endif %} data-line-key="{{ line_item.key }}" aria-label="{{ 'cart.general.change_quantity' | t | escape }}" value="{{ line_item.quantity }}">
+
+          <span class="text-xs">
+            <a href="{{ line_item.url_to_remove }}" class="link" aria-label="{{ remove_label }}">{{ 'cart.general.remove' | t }}</a>
+          </span>
+        </line-item-quantity></div></div><div class="line-item__actions text-subdued hidden sm:block">
+      <line-item-quantity class="v-stack gap-2">
+        <input class="quantity-input" type="number" is="quantity-input" inputmode="numeric" min="1" step="1" {% if max_quantity != '' %}max="{{ max_quantity }}"{% endif %} data-line-key="{{ line_item.key }}" aria-label="{{ 'cart.general.change_quantity' | t | escape }}" value="{{ line_item.quantity }}">
+
+        <span class="text-xs text-center">
+          <a href="{{ line_item.url_to_remove }}" class="link" aria-label="{{ remove_label }}">{{ 'cart.general.remove' | t }}</a>
+        </span>
+      </line-item-quantity>
+    </div></line-item>

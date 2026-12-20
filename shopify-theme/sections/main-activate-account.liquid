@@ -1,0 +1,32 @@
+{%- comment -%}Classic customer accounts: activate account.{%- endcomment -%}
+<div class="container container--xxs">
+  <div class="page-spacer">
+    <div class="customer-form v-stack gap-8">
+      <div class="v-stack gap-4 text-center">
+        <h1 class="h2">{{ 'customer.activate_account.title' | t }}</h1>
+        <p class="text-subdued">{{ 'customer.activate_account.instructions' | t }}</p>
+      </div>
+      {%- form 'activate_customer_password', class: 'form' -%}
+        {%- if form.errors -%}<div class="banner banner--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="fieldset">
+          {%- assign l1 = 'customer.login.password' | t -%}
+          {%- render 'form-field', id: 'customer-activate-password', type: 'password', name: 'customer[password]', label: l1, autocomplete: 'new-password', is_required: true -%}
+          {%- assign l2 = 'customer.activate_account.password_confirm' | t -%}
+          {%- render 'form-field', id: 'customer-activate-password-confirm', type: 'password', name: 'customer[password_confirmation]', label: l2, autocomplete: 'new-password', is_required: true -%}
+        </div>
+        {%- assign submit_label = 'customer.activate_account.submit' | t -%}
+        {%- render 'button', type: 'submit', content: submit_label, size: 'xl', stretch: true -%}
+        <button type="submit" name="decline" class="link text-subdued w-full text-center">{{ 'customer.activate_account.cancel' | t }}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Activate account",
+  "class": "shopify-section--main-activate-account",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

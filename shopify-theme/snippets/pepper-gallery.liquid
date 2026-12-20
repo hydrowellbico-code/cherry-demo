@@ -1,0 +1,48 @@
+{%- comment -%}
+  Swipeable gallery of the Pepper-style product page (desktop: vertical thumbnails + arrows, mobile: dots).
+  Behaviour in pepper-pdp.js (Gallery).
+  - srcs (required): array of image URLs
+  - alt (required): alt text of the slides
+  - thumbs (optional): false to hide the desktop thumbnails (default true)
+  - fav (optional): false to hide the wishlist heart (default true)
+{%- endcomment -%}
+{%- liquid
+  assign pp_thumbs = true
+  if thumbs == false
+    assign pp_thumbs = false
+  endif
+  assign pp_fav = true
+  if fav == false
+    assign pp_fav = false
+  endif
+-%}
+<div class="pp-gallery" data-pp-gallery>
+  {%- if pp_thumbs -%}
+  <div class="pp-thumbs">
+    {%- for src in srcs -%}
+    <button type="button" {% if forloop.first %}class="is-active" {% endif %}aria-label="Go to item {{ forloop.index }}" data-pp-thumb="{{ forloop.index0 }}"><img src="{{ src }}" alt="" loading="lazy"></button>
+    {%- endfor -%}
+  </div>
+  {%- endif -%}
+  <div class="pp-swiper">
+    <div class="pp-track">
+      {%- for src in srcs -%}
+      <div class="pp-slide">
+        {%- if pp_fav -%}
+        <button type="button" class="pp-fav" aria-label="Add to wishlist" data-pp-fav>{% render 'pepper-icon', icon: 'heart' %}</button>
+        {%- endif -%}
+        <img src="{{ src }}" alt="{{ alt | escape }}" {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} draggable="false">
+      </div>
+      {%- endfor -%}
+    </div>
+    <div class="pp-dots">
+      {%- for src in srcs -%}
+      <button type="button" {% if forloop.first %}class="is-active" {% endif %}aria-label="Go to slide {{ forloop.index }}"></button>
+      {%- endfor -%}
+    </div>
+    <div class="pp-arrows">
+      <button type="button" aria-label="Previous slide" data-pp-gprev>{% render 'pepper-icon', icon: 'arrow-left' %}</button>
+      <button type="button" aria-label="Next slide" data-pp-gnext>{% render 'pepper-icon', icon: 'arrow-right' %}</button>
+    </div>
+  </div>
+</div>

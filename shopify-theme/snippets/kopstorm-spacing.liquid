@@ -1,0 +1,24 @@
+{%- comment -%}
+  Kopstorm per-section padding (desktop / mobile <= 1000px).
+  - selector (string): CSS selector appended to the section id (default " .section")
+  - target (string): full selector override
+  Reads section.settings.padding_top / padding_bottom / padding_top_mobile / padding_bottom_mobile.
+{%- endcomment -%}
+{%- liquid
+  if target == blank
+    assign sel = selector | default: ' .section'
+    assign target = '#shopify-section-' | append: section.id | append: sel
+  endif
+-%}
+<style>
+    {{ target }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 1000px) {
+        {{ target }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;;
+  }
+  }
+</style>

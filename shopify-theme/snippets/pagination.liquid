@@ -1,0 +1,20 @@
+{%- comment -%}Impact pagination. - paginate (required){%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+<nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t | escape }}">
+  {%- if paginate.previous -%}
+    <a href="{{ paginate.previous.url }}" class="pagination__link pagination__link--prev group" rel="prev" aria-label="{{ 'general.pagination.previous' | t | escape }}"><span class="circle-chevron group-hover:colors">{%- render 'icon', icon: 'chevron-left', direction_aware: true -%}</span></a>
+  {%- endif -%}
+  {%- for part in paginate.parts -%}
+    {%- if part.is_link -%}
+      <a href="{{ part.url }}" class="pagination__link h6">{{ part.title }}</a>
+    {%- elsif part.title == paginate.current_page -%}
+      <span class="pagination__link h6" aria-current="page">{{ part.title }}</span>
+    {%- else -%}
+      <span class="pagination__link h6">{{ part.title }}</span>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if paginate.next -%}
+    <a href="{{ paginate.next.url }}" class="pagination__link pagination__link--next group" rel="next" aria-label="{{ 'general.pagination.next' | t | escape }}"><span class="circle-chevron group-hover:colors">{%- render 'icon', icon: 'chevron-right', direction_aware: true -%}</span></a>
+  {%- endif -%}
+</nav>
+{%- endif -%}

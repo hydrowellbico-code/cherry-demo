@@ -1,0 +1,44 @@
+{%- comment -%}
+  Kopstorm color swatches linking sibling products (one product per color).
+  Siblings = products of the block collection (default: all) sharing the same "group" tag (e.g. group1, group2).
+  Each sibling needs the metafield custom.swatch_color (color); the label comes from custom.color_name
+  (falls back to the product title). Sold out siblings get the class "outOfStock".
+  - product (required) - block (required)
+{%- endcomment -%}
+{%- liquid
+  assign group_tag = blank
+  for tag in product.tags
+    assign tag_start = tag | slice: 0, block.settings.group_tag_prefix.size
+    if tag_start == block.settings.group_tag_prefix
+      assign group_tag = tag
+      break
+    endif
+  endfor
+  assign source_collection = block.settings.collection | default: collections.all
+-%}
+{%- if group_tag != blank -%}
+{%- render 'kopstorm-swatches-style' %}
+          <div class="h-stack gap-2">
+   <legend class="text-subdued">{{ block.settings.label | escape }}</legend>
+            <span> {{ product.metafields.custom.color_name | default: product.title }}</span>
+          </div>
+<div class="cust_swatches-color">
+{%- for sibling in source_collection.products limit: 50 -%}
+  {%- if sibling.tags contains group_tag -%}
+    {%- liquid
+      assign swatch_classes = ''
+      if sibling.id == product.id
+        assign swatch_classes = 'active '
+      endif
+      unless sibling.available
+        assign swatch_classes = swatch_classes | append: 'outOfStock'
+      endunless
+    -%}
+<a href="{{ sibling.url }}"
+class="{{ swatch_classes }}">
+<div style="background: {{ sibling.metafields.custom.swatch_color | default: '#dddddd' }};" class="kopstorm-color {% if sibling.id == product.id %}active {% endif %}"></div>
+</a>
+  {%- endif -%}
+{%- endfor %}
+</div>
+{%- endif -%}

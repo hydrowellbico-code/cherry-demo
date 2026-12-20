@@ -1,0 +1,59 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "title": "Join the Community",
+            "content": "<p>Sign up to our emails and receive a <strong>FREE </strong>bra on your next order!</p>"
+          }
+        },
+        "links_shop": {
+          "type": "links",
+          "settings": {
+            "title": "Shop",
+            "menu": "cherry-shop"
+          }
+        },
+        "links_help": {
+          "type": "links",
+          "settings": {
+            "title": "Here to help",
+            "menu": "cherry-here-to-help"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "title": "Cherry",
+            "show_follow_on_shop": true,
+            "content": "<p>Small boobs, big impact.</p><p><strong>A&R Visual Storytelling B.V.<br/></strong>'s-Gravenpolderseweg 112<br/>4462RA, Goes<br/>Netherlands</p><p><a href=\"mailto:support@wearcherry.com\" title=\"mailto:support@wearcherry.com\">support@wearcherry.com</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "newsletter",
+        "links_shop",
+        "links_help",
+        "text"
+      ],
+      "settings": {
+        "desktop_block_alignment": "space-between",
+        "desktop_block_spacing": "10",
+        "show_social_media": true,
+        "show_country_selector": true,
+        "show_locale_selector": true,
+        "show_payment_icons": true,
+        "copyright_text": "New Wave E-Commerce INC, All Rights Reserved.",
+        "show_powered_by": false
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -1,0 +1,461 @@
+{%- comment -%}Product reviews slider (ported from the Section Store "ss_product_reviews" section). Injected into the product page element #ss-reviews (add a "Reviews/videos slot" block to the product section).{%- endcomment -%}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/><style data-shopify>{{ section.settings.heading_font | font_face: font_display: 'swap' }}
+
+  {{ section.settings.text_font | font_face: font_display: 'swap' }}
+
+  
+  .section-{{ section.id }}-settings {
+    border: solid #000000 0px;
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-left: 0rem;
+    padding-right: 0rem;
+    border-radius: 8px;
+  }
+
+  .reviews-items-{{ section.id }} {
+    position: relative;
+    background-color: ;
+  }
+
+  .reviews-slider-{{ section.id }} * {
+    box-sizing: border-box;
+  }
+
+  .reviews-slider-{{ section.id }} .swiper-wrapper {
+    align-items: stretch;
+  }
+
+  .reviews-slider-{{ section.id }} .swiper-slide {
+    height: auto;
+  }
+
+  .reviews-item-{{ section.id }} {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 6px 6px;
+    border: 0px solid #000000;
+    background-color: #ffffff;
+    border-radius: 8px;
+  }
+
+  .reviews-content-{{ section.id }} {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .reviews-image-{{ section.id }} {
+    flex: 0 0 60px;
+    border: 0px solid #000000;
+    border-radius: 8px;
+  }
+
+  .reviews-image-{{ section.id }} img,
+  .reviews-image-{{ section.id }} svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .reviews-image-{{ section.id }} svg {
+    background-color: #DDDDDD;
+  }
+
+  .reviews-top-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .testimonials-stars-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .testimonials-stars-{{ section.id }} svg path {
+    fill: {{ section.settings.star_color }};
+  }
+
+  .testimonials-stars-{{ section.id }} svg,
+  .testimonials-stars-{{ section.id }} img {
+    display: block;
+    width: 14px;
+    height: 14px;
+    object-fit: cover;
+  }
+
+  .reviews-author-{{ section.id }} {
+    margin: 0px;
+    font-size: 14px;
+    color: #000000;
+    line-height: 130%;
+    text-transform: unset;
+    font-weight: 700;
+  }
+
+  .reviews-text-{{ section.id }} {
+    margin: 0px;
+    margin-top: 3px;
+    font-size: 12px;
+    color: #000000;
+    line-height: 130%;
+    text-transform: unset;
+  }
+
+  .reviews-btn-prev-{{ section.id }},
+  .reviews-btn-next-{{ section.id }} {
+    display: flex;
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border: 0px solid #f3f3f3;
+    border-radius: 50%;
+    background: #f3f3f3;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease 0s;
+    cursor: pointer;
+    -webkit-appearance: none;
+    box-shadow: 0px -2px 12px rgba(0, 0, 0, .08);
+  }
+
+  .reviews-btn-prev-{{ section.id }} {
+    left: -12.0px !important;
+  }
+
+  .reviews-btn-next-{{ section.id }} {
+    right: -12.0px !important;
+  }
+
+  .reviews-btn-prev-{{ section.id }} svg,
+  .reviews-btn-next-{{ section.id }} svg {
+    height: 16px;
+    width: 16px;
+  }
+
+  .reviews-btn-prev-{{ section.id }} svg {
+    transform: rotate(180deg);
+  }
+
+  .reviews-btn-prev-{{ section.id }} svg path,
+  .reviews-btn-next-{{ section.id }} svg path {
+    fill: #000000;
+    transition: all 0.3s ease 0s;
+  }
+
+  .reviews-btn-prev-{{ section.id }}:hover ,
+  .reviews-btn-next-{{ section.id }}:hover {
+    transition: all 0.3s ease 0s;
+    border: 0px solid #dddddd;
+    background: #dddddd;
+  }
+
+  .reviews-btn-prev-{{ section.id }}:hover svg path,
+  .reviews-btn-next-{{ section.id }}:hover svg path {
+    fill: #000000;
+    transition: all 0.3s ease 0s;
+  }
+
+  .reviews-btn-prev-{{ section.id }}.swiper-button-disabled,
+  .reviews-btn-next-{{ section.id }}.swiper-button-disabled {
+    opacity: 0;
+  }
+  
+  @media(min-width: 1024px) {
+    
+    .section-{{ section.id }}-settings {
+      margin-top: 10px !important;
+      margin-bottom: 10px !important;
+      padding-top: 0px;
+      padding-bottom: 0px;
+      padding-left: 0rem;
+      padding-right: 0rem;
+    }
+
+    .reviews-item-{{ section.id }} {
+      padding: 8px 8px;
+    }
+
+    .reviews-author-{{ section.id }} {
+      font-size: 14px;
+    }
+
+    .reviews-text-{{ section.id }} {
+      margin-top: 4px;
+      font-size: 12px;
+    }
+
+    .reviews-btn-prev-{{ section.id }},
+    .reviews-btn-next-{{ section.id }} {
+      width: 24px;
+      height: 24px;
+    }
+
+    .reviews-btn-prev-{{ section.id }} {
+      left: -12.0px !important;
+    }
+  
+    .reviews-btn-next-{{ section.id }} {
+      right: -12.0px !important;
+    }
+
+    .reviews-btn-prev-{{ section.id }} svg,
+    .reviews-btn-next-{{ section.id }} svg {
+      height: 16px;
+      width: 16px;
+    }
+  }</style>
+
+
+
+
+  <style>
+    .reviews-image-{{ section.id }} {
+     aspect-ratio: 12/12; 
+    }
+  </style>
+
+
+
+  <style>
+    .reviews-btn-prev-{{ section.id }},
+    .reviews-btn-next-{{ section.id }} {
+      display: flex;
+    }
+  </style>
+
+
+
+  <style>
+    @media(min-width: 1024px) {
+      .reviews-btn-prev-{{ section.id }},
+      .reviews-btn-next-{{ section.id }} {
+        display: flex;
+      }
+    }
+  </style>
+
+
+<script>
+  (function () {
+    function moreLoadProductForm() {
+      var productForm = document.querySelector('#ss-reviews');
+      if (!productForm){
+        var productForm = document.querySelector('.product__description');
+        if (!productForm) return;
+        }
+        const templateContent = document.querySelector(
+          '#ss-reviews-{{ section.id }}'
+        ).content;
+
+        productForm.insertAdjacentElement(
+          'afterend',
+          templateContent.firstElementChild
+        );
+    }
+    function moreUnloadProductForm() {
+      const productForm = document.querySelector('.button--add-to-cart, .product .product-form, .product-single__add-to-cart, .shopify-payment-button, .shopify-payment-button__button, .ProductForm__BuyButtons');
+
+      if (!productForm) return;
+
+      const contentTemplateBuyWith = document.querySelector(
+        '#reviews-body-{{ section.id }}'
+      );
+
+      if (contentTemplateBuyWith) contentTemplateBuyWith.remove();
+
+    }
+    window.addEventListener('DOMContentLoaded', moreLoadProductForm);
+
+    // load and unload product form when in Shopify editor:
+    if (window.Shopify && Shopify.designMode) {
+      window.addEventListener('shopify:section:load', moreLoadProductForm);
+      window.addEventListener('shopify:section:unload', moreUnloadProductForm);
+    }
+  })();
+</script>
+
+<template class="section-{{ section.id }} reviews-{{ section.id }}"  id="ss-reviews-{{ section.id }}">
+    <div class="section-{{ section.id }}-settings" id="reviews-body-{{ section.id }}" style="background-color:{{ section.settings.background }}; background-image: ;">
+      <div class="reviews-items-{{ section.id }}">
+        <div class="reviews-slider-{{ section.id }} swiper">
+          <div class="swiper-wrapper">
+            
+            
+            
+            
+              {%- for block in section.blocks -%}
+              <div class="swiper-slide">
+                <div class="reviews-item-{{ section.id }}">
+                  
+                  <div class="reviews-image-{{ section.id }}">
+                    
+                      {%- if block.settings.image != blank -%}<img src="{{ block.settings.image | image_url: width: 300 }}" alt="{{ block.settings.image.alt | escape }}" loading="lazy">{%- endif -%}
+                    
+                  </div>
+                  
+                  <div class="reviews-content-{{ section.id }}">
+                    <div class="reviews-top-{{ section.id }}">
+                      
+                      <p class="reviews-author-{{ section.id }}">{{ block.settings.author | escape }}</p>
+                      
+                      
+                        <div class="testimonials-stars-{{ section.id }}">
+                          {%- for i in (1..block.settings.rating) %}
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="19" viewBox="0 0 20 19" fill="none">
+                                  <path d="M10 0L12.9389 5.95492L19.5106 6.90983L14.7553 11.5451L15.8779 18.0902L10 15L4.12215 18.0902L5.24472 11.5451L0.489435 6.90983L7.06107 5.95492L10 0Z" fill="#1F448C"></path>
+                                </svg>
+                          {%- endfor -%}
+                              
+                            
+                        </div>
+                      
+                    </div>
+                    
+                      <p class="reviews-text-{{ section.id }}">{{ block.settings.text | escape }}</p>
+                    
+                  </div>
+                </div>
+              </div>
+              {%- endfor -%}
+            
+            
+          </div>
+        </div>
+        <div class="reviews-btn-prev-{{ section.id }}">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+            <path d="m13.172 12-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414 4.95-4.95Z"></path>
+          </svg>
+        </div>
+        <div class="reviews-btn-next-{{ section.id }}">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+            <path d="m13.172 12-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414 4.95-4.95Z"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+  function initProductReviews() {
+    setTimeout(() => {
+      const slider = new Swiper('.reviews-slider-{{ section.id }}', {
+        speed: 200,
+        slidesPerView: 'auto',
+        navigation: {
+        nextEl: '.reviews-btn-next-{{ section.id }}',
+        prevEl: '.reviews-btn-prev-{{ section.id }}'
+      },
+      })
+    },200)
+  }
+
+  document.addEventListener('DOMContentLoaded', initProductReviews);
+  
+  if (Shopify.designMode) {
+     document.addEventListener('shopify:section:unload', initProductReviews);
+     document.addEventListener('shopify:section:load', initProductReviews);
+  }
+  
+</script>
+
+{% schema %}
+{
+  "name": "Product reviews slider",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Rendered inside the product info column, at the \"Reviews/videos slot\" block (slot: Product reviews slider)."
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "playfair_display_n4"
+    },
+    {
+      "type": "font_picker",
+      "id": "text_font",
+      "label": "Text font",
+      "default": "inter_n4"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#f3f3f3"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Stars",
+      "default": "#f4b6b5"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Client vérifié"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review",
+          "default": "Never switching back to my old bras."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product reviews slider",
+      "blocks": [
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

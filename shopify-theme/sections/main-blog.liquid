@@ -1,0 +1,85 @@
+{%- comment -%}Impact blog listing.{%- endcomment -%}
+{%- render 'section-background-hash', background: blank -%}
+<style>
+  #shopify-section-{{ section.id }} {--banner-content-padding-block-start:var(--spacing-16);
+  }
+  @media screen and (min-width: 700px) {
+    #shopify-section-{{ section.id }} {
+      --banner-content-padding-block-start:var(--spacing-28);
+    }
+  }
+</style>
+<div class="blog" >
+{%- paginate blog.articles by section.settings.articles_per_page -%}
+  {%- if blog.articles_count == 0 -%}
+    <div class="empty-state">
+      <div class="empty-state__icon-wrapper">{%- render 'icon', icon: 'picto-comment' -%}</div>
+      <div class="prose">
+        <h1 class="h4">{{ 'blog.general.empty' | t }}</h1>
+        {%- capture back_label -%}{{ 'blog.general.back_home' | t }}{%- endcapture -%}
+        {%- render 'button', href: routes.root_url, content: back_label, size: 'xl' -%}
+      </div>
+    </div>
+  {%- else -%}
+    <div class="container">
+      <div class="page-spacer">
+        <div class="v-stack gap-12">
+          <h1 class="h1 text-center">{{ blog.title }}</h1>
+          {%- if blog.all_tags.size > 0 and section.settings.show_tags -%}
+            <div class="h-stack wrap justify-center gap-4">
+              <a href="{{ blog.url }}" class="link-faded {% unless current_tags %}bold{% endunless %}">{{ 'blog.general.all' | t }}</a>
+              {%- for tag in blog.all_tags -%}<a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="link-faded {% if current_tags contains tag %}bold{% endif %}">{{ tag }}</a>{%- endfor -%}
+            </div>
+          {%- endif -%}
+          <div class="blog-post-list">
+            {%- for article in blog.articles -%}
+              <a href="{{ article.url }}" class="blog-post-card group">
+                {%- if article.image -%}
+                  <div class="blog-post-card__image-wrapper rounded-sm">{{ article.image | image_url: width: article.image.width | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 100vw, 33vw', widths: '300,400,500,600,700,800,1000,1200', class: 'zoom-image' }}</div>
+                {%- endif -%}
+                <div class="blog-post-card__info v-stack gap-2">
+                  <p class="text-sm text-subdued">{{ article.published_at | time_tag: format: 'date' }}</p>
+                  <p class="h5"><span class="reversed-link">{{ article.title | escape }}</span></p>
+                  {%- if section.settings.show_excerpt -%}<p class="text-subdued">{{ article.excerpt_or_content | strip_html | truncatewords: 25 }}</p>{%- endif -%}
+                </div>
+              </a>
+            {%- endfor -%}
+          </div>
+          {%- render 'pagination', paginate: paginate -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "class": "shopify-section--main-blog",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "Articles per page",
+      "min": 3,
+      "max": 24,
+      "step": 3,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Show tags filter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

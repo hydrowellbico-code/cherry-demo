@@ -1,0 +1,248 @@
+{%- comment -%}
+  Pepper-style bundle builder ("starter kit"): 1. pick the size (one value per option, Next), 2. pick a colour for each
+  item of the bundle, then "Add Bundle To Cart" adds one cart line per item through /cart/add.js (items[]) — Cherry's
+  automatic "Buy 1, Get 1 FREE" discount makes the free item free. Used by templates/product.bundle.json, assigned to a
+  placeholder product (e.g. buy-1-get-1-free-bundle) that is never added to the cart itself.
+  Blocks "Bundle item": one per item of the bundle, each with the products (= colours) it can be.
+{%- endcomment -%}
+{{- 'pepper-pdp.css' | asset_url | stylesheet_tag -}}
+<script src="{{ 'pepper-pdp.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign items = section.blocks | where: 'type', 'item'
+  assign bundle_title = section.settings.title | default: product.title
+  assign full_price = 0
+  assign bundle_price = 0
+  for block in items
+    assign ref = block.settings.products.first
+    if ref != blank
+      assign unit = ref.selected_or_first_available_variant.price
+      assign full_price = full_price | plus: unit
+      unless block.settings.free
+        assign bundle_price = bundle_price | plus: unit
+      endunless
+    endif
+  endfor
+  assign saving = full_price | minus: bundle_price
+  assign save_percent = 0
+  if full_price > 0
+    assign save_percent = saving | times: 100.0 | divided_by: full_price | round
+  endif
+  assign size_product = items.first.settings.products.first
+
+  assign hero = ''
+  for i in (1..5)
+    assign key = 'image_' | append: i
+    if section.settings[key] != blank
+      assign src = section.settings[key] | image_url: width: 1500
+      if hero == ''
+        assign hero = src
+      else
+        assign hero = hero | append: '|||' | append: src
+      endif
+    endif
+  endfor
+  if hero == ''
+    for media in product.media
+      if media.preview_image != blank
+        assign src = media.preview_image | image_url: width: 1500
+        if hero == ''
+          assign hero = src
+        else
+          assign hero = hero | append: '|||' | append: src
+        endif
+      endif
+    endfor
+  endif
+  assign hero = hero | split: '|||'
+-%}
+
+<div class="pdp-p pp-kit-page" data-pp-root>
+  {%- render 'pepper-icon', icon: 'star-defs' -%}
+  <div class="pp-kit-page-grid">
+    <div class="pp-kit-hero">
+      {%- render 'pepper-gallery', srcs: hero, alt: bundle_title, thumbs: false, fav: false -%}
+      {%- if save_percent > 0 -%}<span class="pp-kit-save">{{ section.settings.save_label | escape }}<br>{{ save_percent }}%</span>{%- endif -%}
+    </div>
+    <div class="pp-kit-right">
+      <div class="pp-kit-intro">
+        <h1>{{ bundle_title | escape }}</h1>
+        {%- if section.settings.intro != blank -%}<p>{{ section.settings.intro | escape }}</p>{%- endif -%}
+      </div>
+
+      <div class="pp-kit" data-pp-kit data-selected="false">
+        <div class="pp-kit-container">
+          <div class="pp-kit-step0">
+            <div class="pp-kit-headline">{{ section.settings.headline | escape }}<span class="pp-kit-price"><s>{{ full_price | money | replace: '$', '£' }}</s>{{ bundle_price | money | replace: '$', '£' }}<small>/ {{ saving | money | replace: '$', '£' }} {{ section.settings.savings_label | escape }}</small></span></div>
+            <div class="pp-kit-details">
+              {%- if items.first.settings.description != blank -%}<p><strong>{{ items.first.settings.title | escape }}.</strong> {{ items.first.settings.description | escape }}</p>{%- endif -%}
+              {%- if section.settings.offer_text != blank -%}<p>{{ section.settings.offer_text | escape }}</p>{%- endif -%}
+            </div>
+          </div>
+
+          <form class="pp-kit-step pp-kit-size-step" data-pp-kit-size>
+            <div class="pp-kit-step-head">
+              <div>{{ section.settings.size_step_label | escape }}</div>
+              <button type="button" class="pp-kit-edit" data-pp-kit-edit>{{ section.settings.edit_label | escape }}</button>
+            </div>
+            <div class="pp-kit-sizes">
+              {%- unless size_product.has_only_default_variant -%}
+              {%- for option in size_product.options_with_values -%}
+                {%- liquid
+                  case forloop.index0
+                    when 0
+                      assign opt_name = 'pp-kit-band'
+                    when 1
+                      assign opt_name = 'pp-kit-cup'
+                    else
+                      assign opt_name = 'pp-kit-opt' | append: forloop.index0
+                  endcase
+                -%}
+              <fieldset>
+                <legend>{{ option.name | escape }}</legend>
+                <div class="pp-pills">
+                  {%- for value in option.values -%}
+                    {%- assign value_name = value.name | default: value -%}
+                  <span class="pp-pill"><input type="radio" id="pp-{{ opt_name }}-{{ value_name | escape }}" name="{{ opt_name }}" value="{{ value_name | escape }}"><label for="pp-{{ opt_name }}-{{ value_name | escape }}">{{ value_name | escape }}</label></span>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+              {%- endfor -%}
+              {%- endunless -%}
+            </div>
+            <div class="pp-kit-controls">
+              <button type="submit" class="pp-btn pp-btn-lg" disabled data-pp-kit-next>{{ section.settings.next_label | escape }}</button>
+            </div>
+          </form>
+
+          <form class="pp-kit-step pp-kit-color-step" data-pp-kit-color>
+            <div class="pp-kit-step-head">{{ section.settings.color_step_label | escape }}</div>
+            <div class="pp-kit-bottom">
+              <div class="pp-kit-products">
+                {%- for block in items -%}
+                  {%- liquid
+                    assign first = block.settings.products.first
+                    assign line_srcs = ''
+                    for media in first.media limit: 5
+                      if media.preview_image != blank
+                        assign src = media.preview_image | image_url: width: 1000
+                        if line_srcs == ''
+                          assign line_srcs = src
+                        else
+                          assign line_srcs = line_srcs | append: '|||' | append: src
+                        endif
+                      endif
+                    endfor
+                    assign line_srcs = line_srcs | split: '|||'
+                    assign line_rating = first.metafields.loox.avg_rating | default: first.metafields.reviews.rating.value.rating | default: section.settings.rating_fallback
+                    assign line_count = first.metafields.loox.num_reviews | default: first.metafields.reviews.rating_count | default: section.settings.rating_count_fallback
+                    assign line_subtitle = first.metafields.custom.subtitle | default: first.metafields.custom.card_text
+                  -%}
+                <div class="pp-kit-card" data-pp-kit-card="{{ forloop.index0 }}" data-available="true" {{ block.shopify_attributes }}>
+                  {%- render 'pepper-gallery', srcs: line_srcs, alt: block.settings.title, thumbs: false, fav: false -%}
+                  <h3>{{ block.settings.title | escape }}</h3>
+                  <div class="pp-kit-rating">{% render 'pepper-stars', rating: line_rating %}<span>{% render 'pepper-rating-value', rating: line_rating %} ({{ line_count }})</span></div>
+                  {%- if line_subtitle != blank -%}<p class="pp-kit-desc">{{ line_subtitle | escape }}</p>{%- endif -%}
+                  <span class="pp-label">{{ section.settings.color_label | escape }} <span class="pp-val" data-pp-kit-colorname>{{ section.settings.select_color_label | escape }}</span><span class="pp-check" hidden data-pp-kit-check>{% render 'pepper-icon', icon: 'check' %}</span></span>
+                  <div class="pp-swatches">
+                    {%- for p in block.settings.products -%}
+                      {%- liquid
+                        assign s_parts = p.title | split: ' - '
+                        assign s_name = ''
+                        if s_parts.size > 1
+                          assign s_name = p.title | remove_first: s_parts.first | remove_first: ' - ' | strip
+                        endif
+                        assign s_name = p.metafields.custom.color_name | default: s_name | default: p.title
+                      -%}
+                    <button type="button" class="pp-swatch" title="{{ s_name | escape }}" aria-label="{{ s_name | escape }}" data-pp-kit-swatch="{{ forloop.index0 }}"><span style="background:{{ p.metafields.custom.swatch_color | default: '#cccccc' }}"></span></button>
+                    {%- endfor -%}
+                  </div>
+                  <p class="pp-kit-na">{{ section.settings.not_available_text | escape }}</p>
+                </div>
+                {%- endfor -%}
+              </div>
+              <div class="pp-kit-controls">
+                <button type="submit" class="pp-btn pp-btn-lg pp-kit-atc" disabled data-pp-kit-atc>{{ section.settings.atc_label | escape }}&nbsp;-<s>{{ full_price | money | replace: '$', '£' }}</s>{{ bundle_price | money | replace: '$', '£' }}</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.included_title != blank -%}
+  <div class="pp-kit-included"><h2 class="pp-serif-title">{{ section.settings.included_title | escape }}</h2></div>
+  {%- endif -%}
+
+  <script type="application/json" id="pp-kit-data">
+    {"lines": [
+      {%- for block in items -%}
+      {"title": {{ block.settings.title | json }}, "colors": [
+        {%- for p in block.settings.products -%}
+          {%- liquid
+            assign s_parts = p.title | split: ' - '
+            assign s_name = ''
+            if s_parts.size > 1
+              assign s_name = p.title | remove_first: s_parts.first | remove_first: ' - ' | strip
+            endif
+            assign s_name = p.metafields.custom.color_name | default: s_name | default: p.title
+          -%}
+        {"handle": {{ p.handle | json }}, "name": {{ s_name | json }}, "color": {{ p.metafields.custom.swatch_color | default: '#cccccc' | json }}, "images": [
+          {%- for media in p.media limit: 5 -%}{%- if media.preview_image != blank -%}{{ media.preview_image | image_url: width: 1000 | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endif -%}{%- endfor -%}
+        ], "variants": [
+          {%- for v in p.variants -%}{"id": {{ v.id }}, "options": {{ v.options | json }}, "available": {{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+        ]}{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]}{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]}
+  </script>
+</div>
+
+{% schema %}
+{
+  "name": "Bundle builder (Pepper)",
+  "class": "shopify-section--pepper-bundle",
+  "settings": [
+    {"type": "text", "id": "title", "label": "Title", "info": "Defaults to the product title"},
+    {"type": "textarea", "id": "intro", "label": "Intro", "default": "Two Lift Up Bras, one price: pick your colours, the second one is on us."},
+    {"type": "text", "id": "save_label", "label": "Save badge label", "default": "Save"},
+    {"type": "header", "content": "Images"},
+    {"type": "paragraph", "content": "Gallery of the bundle. Leave empty to use the product's images."},
+    {"type": "image_picker", "id": "image_1", "label": "Image 1"},
+    {"type": "image_picker", "id": "image_2", "label": "Image 2"},
+    {"type": "image_picker", "id": "image_3", "label": "Image 3"},
+    {"type": "image_picker", "id": "image_4", "label": "Image 4"},
+    {"type": "image_picker", "id": "image_5", "label": "Image 5"},
+    {"type": "header", "content": "Builder"},
+    {"type": "text", "id": "headline", "label": "Headline", "default": "Customize Your Bundle"},
+    {"type": "text", "id": "savings_label", "label": "Savings label", "default": "savings"},
+    {"type": "textarea", "id": "offer_text", "label": "Offer text", "default": "BUY 1 GET 1 FREE! Add at least 2 items to your cart and the discount will be applied automatically, you can mix & match products."},
+    {"type": "text", "id": "size_step_label", "label": "Step 1 label", "default": "1. What's my size?"},
+    {"type": "text", "id": "edit_label", "label": "Edit label", "default": "Edit"},
+    {"type": "text", "id": "next_label", "label": "Next button", "default": "Next"},
+    {"type": "text", "id": "color_step_label", "label": "Step 2 label", "default": "2. Pick my colors"},
+    {"type": "text", "id": "color_label", "label": "Colour label", "default": "Color:"},
+    {"type": "text", "id": "select_color_label", "label": "Colour placeholder", "default": "Select colors"},
+    {"type": "text", "id": "not_available_text", "label": "Unavailable size text", "default": "Not available in this size, please pick another size."},
+    {"type": "text", "id": "atc_label", "label": "Add to cart label", "default": "Add Bundle To Cart"},
+    {"type": "text", "id": "rating_fallback", "label": "Fallback rating", "default": "4.8"},
+    {"type": "text", "id": "rating_count_fallback", "label": "Fallback review count", "default": "173"},
+    {"type": "text", "id": "included_title", "label": "Bottom heading", "default": "Included in Your Custom Bundle"}
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Bundle item",
+      "limit": 6,
+      "settings": [
+        {"type": "text", "id": "title", "label": "Title", "default": "Lift Up Bra"},
+        {"type": "product_list", "id": "products", "label": "Colours (one product per colour)", "limit": 10, "info": "The size step uses the options of the first product of the first item"},
+        {"type": "checkbox", "id": "free", "label": "Free item", "default": false, "info": "Excluded from the bundle price (the cart discount makes it free)"},
+        {"type": "textarea", "id": "description", "label": "Description", "info": "Shown under the headline for the first item"}
+      ]
+    }
+  ]
+}
+{% endschema %}

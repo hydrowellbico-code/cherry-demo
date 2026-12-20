@@ -1,0 +1,108 @@
+{%- comment -%}
+  Impact vertical facets form (used in the filters drawer and in the desktop sidebar).
+  - results (collection or search, required)
+  - context: 'drawer' | 'sidebar'
+  - url (string): form action
+{%- endcomment -%}
+{%- liquid
+  if results.terms
+    assign sort_options = 'relevance,price-ascending,price-descending' | split: ','
+    assign current_sort = results.sort_by | default: 'relevance'
+  else
+    assign sort_options = results.sort_options | map: 'value'
+    assign current_sort = results.sort_by | default: results.default_sort_by
+  endif
+-%}
+<form id="facet-form" is="facet-form" section-id="{{ section.id }}" {% if context == 'sidebar' %}update-on-change{% endif %} method="GET" action="{{ url }}" class="facets-vertical"><input type="hidden" name="page" value="">
+  <input type="hidden" name="section_id" value="{{ section.id }}" disabled>
+  {%- if results.terms -%}<input type="hidden" name="q" value="{{ results.terms | escape }}"><input type="hidden" name="type" value="product">{%- endif -%}
+  {%- if context == 'drawer' and section.settings.show_sort_by -%}
+    {%- capture sort_content -%}<div class="checkbox-list">
+      {%- for option_value in sort_options -%}
+        {%- liquid
+          if results.terms
+            case option_value
+              when 'relevance'
+                assign option_name = 'search.general.sort_relevance' | t
+              when 'price-ascending'
+                assign option_name = 'search.general.sort_price_ascending' | t
+              else
+                assign option_name = 'search.general.sort_price_descending' | t
+            endcase
+          else
+            assign option_name = results.sort_options | where: 'value', option_value | map: 'name' | first
+          endif
+          capture input_id
+            echo 'checkbox-facets-' | append: context | append: '-' | append: section.id | append: '-' | append: section.id | append: '--sort_by-' | append: option_value
+          endcapture
+        -%}
+        <div class="checkbox-container" ><input id="{{ input_id }}" class="checkbox" type="radio" name="sort_by" value="{{ option_value }}"    {% if option_value == current_sort %}checked{% endif %}><label for="{{ input_id }}">{{ option_name }}</label></div>
+      {%- endfor -%}
+    </div>{%- endcapture -%}
+    {%- capture sort_title -%}{{ 'collection.faceting.sort_by' | t }}{%- endcapture -%}
+    {%- render 'accordion', id: 'accordion-sort-by', title: sort_title, content: sort_content -%}
+  {%- endif -%}
+
+  {%- if section.settings.show_filters -%}
+  {%- for filter in results.filters -%}
+    {%- assign filter_handle = filter.param_name | handleize -%}
+    {%- if filter.param_name == 'filter.v.availability' -%}
+      {%- assign in_stock_value = filter.values | where: 'value', '1' | first -%}
+      {%- capture switch_id -%}facets-{{ context }}-{{ section.id }}-filter.v.availability{%- endcapture -%}
+      <div class="accordion">
+          <div class="accordion__toggle"><label for="{{ switch_id }}" class="bold">{{ 'collection.faceting.in_stock_only' | t }}</label>
+              <input id="{{ switch_id }}" type="checkbox" class="switch" name="filter.v.availability" value="1" {% if in_stock_value.active %}checked{% endif %}></div>
+        </div>
+      {%- continue -%}
+    {%- endif -%}
+
+    {%- case filter.type -%}
+      {%- when 'price_range' -%}
+        {%- liquid
+          assign range_max = filter.range_max | divided_by: 100.0 | ceil
+          assign min_value = filter.min_value.value | default: 0 | divided_by: 100.0
+          assign max_value = filter.max_value.value | default: filter.range_max | divided_by: 100.0
+          if range_max > 0
+            assign range_min_percent = min_value | divided_by: range_max | times: 100
+            assign range_max_percent = max_value | divided_by: range_max | times: 100
+          else
+            assign range_min_percent = 0
+            assign range_max_percent = 100
+          endif
+          assign min_display = filter.min_value.value | divided_by: 100 | default: 0
+          assign max_display = filter.max_value.value | divided_by: 100 | default: range_max
+        -%}
+        {%- capture price_content -%}<price-range class="price-range "><div class="range-group" style="--range-min: {{ range_min_percent }}%; --range-max: {{ range_max_percent }}%">
+      <input type="range" aria-label="{{ 'collection.faceting.from_price' | t | escape }}" class="range" min="0" max="{{ range_max }}" value="{{ min_display }}">
+      <input type="range" aria-label="{{ 'collection.faceting.to_price' | t | escape }}" class="range" min="0" max="{{ range_max }}" value="{{ max_display }}">
+    </div><div class="input-group"><label class="input-prefix text-sm">
+      <span class="prefix text-subdued">£</span>
+      <input aria-label="{{ 'collection.faceting.from_price' | t | escape }}" class="field" type="number" inputmode="numeric" {% if filter.min_value.value %}value="{{ filter.min_value.value | divided_by: 100 }}"{% endif %} name="{{ filter.min_value.param_name }}" id="{{ filter.min_value.param_name }}" min="0" max="{{ range_max }}" placeholder="0" autocomplete="off">
+    </label><span class="text-subdued text-sm">{{ 'collection.faceting.price_range_to' | t }}</span><label class="input-prefix text-sm">
+      <span class="prefix text-subdued">£</span>
+      <input aria-label="{{ 'collection.faceting.to_price' | t | escape }}" class="field" type="number" inputmode="numeric" {% if filter.max_value.value %}value="{{ filter.max_value.value | divided_by: 100 }}"{% endif %} name="{{ filter.max_value.param_name }}" id="{{ filter.max_value.param_name }}" min="0" max="{{ range_max }}" placeholder="{{ range_max }}" autocomplete="off">
+    </label></div></price-range>{%- endcapture -%}
+        {%- capture accordion_id -%}accordion-{{ filter_handle }}{%- endcapture -%}
+        {%- render 'accordion', id: accordion_id, title: filter.label, content: price_content, open: true -%}
+
+      {%- else -%}
+        {%- capture list_content -%}<div class="checkbox-list">
+          {%- for value in filter.values -%}
+            {%- capture input_id -%}checkbox-facets-{{ context }}-{{ section.id }}-{{ section.id }}--{{ filter_handle }}-{{ value.value | handleize }}{%- endcapture -%}
+            <div class="checkbox-container" ><input id="{{ input_id }}" class="checkbox" type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"  {% if value.count == 0 and value.active == false %}disabled{% endif %}  {% if value.active %}checked{% endif %}><label for="{{ input_id }}">{{ value.label | escape }} ({{ value.count }})</label></div>
+          {%- endfor -%}
+        </div>{%- endcapture -%}
+        {%- capture accordion_id -%}accordion-{{ filter_handle }}{%- endcapture -%}
+        {%- assign is_open = false -%}{%- if filter.active_values.size > 0 -%}{%- assign is_open = true -%}{%- endif -%}
+        {%- render 'accordion', id: accordion_id, title: filter.label, content: list_content, open: is_open -%}
+    {%- endcase -%}
+  {%- endfor -%}
+  {%- endif -%}
+
+  {%- if context == 'drawer' -%}<div class="facets-drawer__floating-apply">
+    {%- capture apply_label -%}{{ 'collection.faceting.apply' | t }}{%- endcapture -%}
+    {%- render 'button', content: apply_label, size: 'xl', stretch: true, is: 'facet-apply-button' -%}
+  </div>{%- endif -%}<noscript style="display: block; margin-top: 20px;">
+    {%- capture apply_label -%}{{ 'collection.faceting.apply' | t }}{%- endcapture -%}
+    {%- render 'button', type: 'submit', content: apply_label, size: 'lg', stretch: true -%}
+  </noscript></form>

@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "main": {
+      "type": "pepper-main-cart",
+      "settings": {
+        "heading": "Cart",
+        "show_shipping_bar": true,
+        "free_shipping_threshold": 79.9,
+        "show_order_note": true,
+        "show_upsells": true,
+        "upsell_heading": "Trending this month",
+        "upsell_products": [
+          "lift-up-bra-black",
+          "lift-up-bra-ecru",
+          "lift-up-bra-nude",
+          "lift-up-bra-trio-3-pack"
+        ],
+        "upsell_collection": "cherry-bestsellers",
+        "upsell_limit": 4,
+        "empty_button_link": "shopify://collections/cherry-bestsellers"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

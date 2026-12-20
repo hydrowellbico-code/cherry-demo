@@ -1,0 +1,95 @@
+{%- comment -%}
+  Mobile menu with the design and behaviour of wearpepper.com's mobile navigation drawer (Dawn menu-drawer:
+  panel under the pinned header, 90% wide / 400px from 750px, 0.3s fade with a 50% ink overlay, black "featured"
+  first row, one accordion per parent link with its sub links + the mega menu images as cards, small utility links).
+  Same markup as the Next.js clone (src/lib/render/pepper-menu.ts). Styles: pepper-menu.css, behaviour: pepper-menu.js.
+  The header's hamburger (aria-controls="header-sidebar-menu") opens it.
+
+  - menu (linklist, required)
+  - mega_blocks (header "mega_menu" blocks)
+  - featured_title (string): title of the link shown first as the black row (Pepper: "Fit Guide")
+  - show_locale (boolean), show_country (boolean)
+{%- endcomment -%}
+{%- liquid
+  assign featured_key = featured_title | strip | downcase
+  assign featured_link = blank
+  if featured_key != blank
+    for link in menu.links
+      assign link_key = link.title | strip | downcase
+      if link_key == featured_key and link.links.size == 0
+        assign featured_link = link
+        break
+      endif
+    endfor
+  endif
+-%}
+<pepper-menu id="header-sidebar-menu" class="ppm">
+  <div class="ppm__overlay" data-ppm-close></div>
+  <div class="ppm__drawer" role="dialog" aria-modal="true" aria-label="{{ 'header.general.menu' | t | escape }}" tabindex="-1">
+    <nav class="ppm__nav" aria-label="{{ 'header.general.menu' | t | escape }}">
+      <ul class="ppm__menu" role="list">
+        {%- if featured_link != blank -%}
+        <li class="ppm__item ppm__item--main"><a class="ppm__link" href="{{ featured_link.url }}">{{ featured_link.title | escape }}</a></li>
+        {%- endif -%}
+        {%- for link in menu.links -%}
+          {%- if featured_link != blank and link.title == featured_link.title and link.url == featured_link.url -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign mega_block = blank
+            assign link_key = link.title | strip | downcase
+            for b in mega_blocks
+              assign block_key = b.settings.menu_item | strip | downcase
+              if block_key == link_key
+                assign mega_block = b
+                break
+              endif
+            endfor
+          -%}
+          {%- if link.links.size > 0 or mega_block != blank -%}
+          <li class="ppm__item ppm__item--parent">
+            <button type="button" class="ppm__head" aria-expanded="false" aria-controls="ppm-sub-{{ forloop.index }}"><span>{{ link.title | escape }}</span><span class="ppm__chev"><svg class="ppm__chev-icon" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 5.25 7.5 10.25 12.5 5.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <div class="ppm__more" id="ppm-sub-{{ forloop.index }}" hidden>
+              <div class="ppm__sub">
+                {%- if link.links.size == 0 -%}
+                <a class="ppm__sublink" href="{{ link.url }}">{{ 'All ' | append: link.title | escape }}</a>
+                {%- endif -%}
+                {%- for child_link in link.links -%}
+                <a class="ppm__sublink" href="{{ child_link.url }}">{{ child_link.title | escape }}</a>
+                {%- endfor -%}
+                {%- if mega_block != blank -%}
+                  {%- capture cards -%}
+                    {%- for i in (1..4) -%}
+                      {%- liquid
+                        assign image_key = 'image_' | append: i
+                        assign heading_key = image_key | append: '_heading'
+                        assign text_key = image_key | append: '_text'
+                        assign link_key2 = image_key | append: '_link'
+                        assign card_image = mega_block.settings[image_key]
+                      -%}
+                      {%- if card_image != blank -%}
+                      <a class="ppm__card" href="{{ mega_block.settings[link_key2] | default: link.url }}"><span class="ppm__card-img">{{ card_image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(max-width: 749px) 45vw, 200px', widths: '300,400,600', alt: '' }}</span><span class="ppm__card-info">{%- if mega_block.settings[heading_key] != blank -%}<span class="ppm__card-title">{{ mega_block.settings[heading_key] | escape }}</span>{%- endif -%}{%- if mega_block.settings[text_key] != blank -%}<span class="ppm__card-cta">{{ mega_block.settings[text_key] | strip_html | escape }}</span>{%- endif -%}</span></a>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endcapture -%}
+                  {%- if cards != blank -%}<div class="ppm__cards">{{ cards }}</div>{%- endif -%}
+                {%- endif -%}
+              </div>
+            </div>
+          </li>
+          {%- else -%}
+          <li class="ppm__item"><a class="ppm__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if shop.customer_accounts_enabled -%}
+        <li class="ppm__util"><a href="{{ routes.account_url }}">{{ 'header.general.account' | t }}</a></li>
+        {%- endif -%}
+        {%- if show_country and localization.available_countries.size > 1 -%}
+        <li class="ppm__util ppm__util--locale">{%- render 'localization-selector', type: 'country', position: '', anchor_vertical: 'start', show_flag: true -%}</li>
+        {%- endif -%}
+        {%- if show_locale and localization.available_languages.size > 1 -%}
+        <li class="ppm__util ppm__util--locale">{%- render 'localization-selector', type: 'locale', position: '', anchor_vertical: 'start' -%}</li>
+        {%- endif -%}
+        <li class="ppm__util ppm__util--social">{%- render 'social-media' -%}</li>
+      </ul>
+    </nav>
+  </div>
+</pepper-menu>

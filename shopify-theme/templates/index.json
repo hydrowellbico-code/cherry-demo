@@ -1,0 +1,325 @@
+{
+  "sections": {
+    "slideshow_9RyC7h": {
+      "type": "slideshow",
+      "blocks": {
+        "image_izD6Ka": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Black_Elegant_New_Collection_Fashion_Brand_Website_Homepage_Banner_2048_x_1024_px_59c47705-1661-4b64-8f37-974a890d850d.png",
+            "mobile_image": "shopify://shop_images/Black_Elegant_New_Collection_Fashion_Brand_Website_Homepage_Banner_2048_x_1024_px_1300_x_1500_px_3c748280-acdb-4e38-919f-bb74ace726e9.jpg",
+            "text_color": "#ffffff",
+            "text_position": "place-self-center",
+            "text_alignment": "text-center"
+          }
+        }
+      },
+      "block_order": [
+        "image_izD6Ka"
+      ],
+      "settings": {
+        "padding_top": 75,
+        "padding_bottom": 0,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 0,
+        "full_width": true,
+        "slide_height": "auto",
+        "transition_type": "fade_with_text",
+        "background": "#f2f2f2",
+        "controls_color": "#ffffff"
+      }
+    },
+    "scrolling_text_W7tpan": {
+      "type": "scrolling-text",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "text": "No more cup gaps, ever"
+          }
+        }
+      },
+      "block_order": [
+        "item_1"
+      ],
+      "settings": {
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "scrolling_mode": "auto",
+        "scrolling_speed": 20,
+        "direction": "left",
+        "font_size_mobile": 18,
+        "font_size_desktop": 24,
+        "background": "#fdebd0"
+      }
+    },
+    "featured_collection_CmfkGK": {
+      "type": "featured-collection",
+      "settings": {
+        "padding_top": 60,
+        "padding_bottom": 100,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 50,
+        "collection": "cherry-bestsellers",
+        "products_count": 4,
+        "title": "Check Out Our Best Sellers",
+        "heading_tag": "h2",
+        "products_per_row_desktop": 4,
+        "products_per_row_mobile": "2",
+        "text_alignment": "center"
+      }
+    },
+    "kopstorm_bar_Q7Caf3": {
+      "type": "kopstorm_bar",
+      "settings": {
+        "padding_top": 25,
+        "padding_bottom": 25,
+        "padding_top_mobile": 25,
+        "padding_bottom_mobile": 25,
+        "title": "Unsure of your size?",
+        "text": "<p>Take this easy quiz and we'll recommend the best size.</p>",
+        "button_text": "Find my size",
+        "button_link": "shopify://pages/size-quiz",
+        "background": "#ffe5e6"
+      }
+    },
+    "collection_list_qygXet": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_1": {
+          "type": "collection",
+          "settings": {
+            "collection": "lift-up-bra",
+            "image": "shopify://shop_images/Lift_Up_Bra_4.jpg",
+            "title": "Lift Up Bra",
+            "text": "Our bestselling basics designed for everyday comfort.",
+            "link_text": "Shop Collection",
+            "show_products_count": true,
+            "text_color": "#ffffff",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_2": {
+          "type": "collection",
+          "settings": {
+            "collection": "multiway-strapless-bra",
+            "image": "shopify://shop_images/Multiway_Strapless_2_4eecdfd9-ea59-4b50-91cd-a47394ca82b2.jpg",
+            "title": "Multiway Strapless Bra",
+            "text": "Our lacecollection combines elegance with everydaycomfort.",
+            "link_text": "Shop Collection",
+            "show_products_count": true,
+            "text_color": "#ffffff",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_1",
+        "collection_2"
+      ],
+      "settings": {
+        "padding_top": 90,
+        "padding_bottom": 100,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 50,
+        "title": "Check Out Our Collections",
+        "heading_tag": "h2",
+        "collections_per_row_mobile": "2",
+        "collections_per_row_desktop": 4
+      }
+    },
+    "media_with_text_acYktQ": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_mCGdiY": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Homepage.jpg",
+            "media_position": "end",
+            "media_width": 50,
+            "icon_width": 48,
+            "title": "<h2>We Put the <em>Planet</em> and <em>People</em> First</h2>",
+            "content": "<p>Our commitment goes beyond creating beautiful intimates. Webelieve in sustainable practices and ethical manufacturing thatempower women throughout our entire supply chain—from ourskilled craftspeople to our diverse community of customers.</p>",
+            "stat_1_value": "89%",
+            "stat_1_text": "of our materials are sustainably sourced",
+            "stat_2_value": "100%",
+            "stat_2_text": "ethical manufacturing with fair labor practices",
+            "button_text": "Learn About Our Impact"
+          }
+        }
+      },
+      "block_order": [
+        "image_mCGdiY"
+      ],
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "background": "#fff7f5"
+      }
+    },
+    "multi_column_HkX7E6": {
+      "type": "multi-column",
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Test_icon_1.svg",
+            "title": "Made for people with small boobs, by people with small boobs.",
+            "content": "<p>Thoughtfully designed for small-chested bodies, comfortable, seamless and naturally flattering.</p>"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Test_icon_2.svg",
+            "title": "The perfect bra for smaller cup sizes.",
+            "content": "<p>Small chests aren’t one-size-fits-all. That’s why we design for band sizes 30-42 and cup sizes AA-B. Cheers to all small boobs.</p>"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Test_icon_3.svg",
+            "title": "Looks amazing, feels even better.",
+            "content": "<p>Handpicked fabrics, precise seams, and a flawless fit. Designed to hug you like it was made just for you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ],
+      "settings": {
+        "padding_top": 100,
+        "padding_bottom": 75,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 15,
+        "title": "How We Do it Differently",
+        "content": "<p>Thoughtfully crafted for the perfect fit and ultimate comfort in smaller cup sizes.</p>",
+        "heading_tag": "h2",
+        "text_alignment": "start",
+        "columns_per_row": "3",
+        "spacing": "12"
+      }
+    },
+    "faq_g6t3WQ": {
+      "type": "faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "title": "How do I know what size to get?",
+            "answer": "<p>We've designed every part of our bras specifically for AA, A, and B cups, ensuring a fit that's different (and better!) than your other bras. To find your perfect size, check out our Fit Guide or reach out to our fit specialists. Plus, we offer easy returns—so feel free to try a few sizes at home!</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "title": "How padded are your bras?",
+            "answer": "<p>Our bras are all about celebrating your body just as it is! Whether you love a natural feel or want a little extra lift, we’ve got you covered. From unlined to padded, there’s a perfect match for every mood. Check the description section to see the level of padding for each style!</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "title": "How should I care for my Cherry bra's?",
+            "answer": "<p>To keep your bra looking and feeling its best, hand wash with cold water and a mild detergent, let it air dry flat to keep its shape, and if using a washing machine, pop it in a laundry bag with cold water for extra protection!</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "title": "How long will it take to get my Cherry items?",
+            "answer": "<p>We process all orders within <strong>1-2 days</strong>, with shipping taking <strong>2-5 days </strong>worldwide. Once your Cherry items are on their way, you'll receive a tracking link to follow their journey. We can’t wait for you to enjoy them!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ],
+      "settings": {
+        "padding_top": 25,
+        "padding_bottom": 0,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 0,
+        "title": "Frequently Asked Questions",
+        "heading_tag": "h2",
+        "accordion_background": "#f9f8f7",
+        "support_title": "Still have questions?",
+        "support_text": "Our fit experts are here to help you find your perfect fit.",
+        "support_button_text": "Contact Support",
+        "support_button_link": "shopify://pages/contact-us",
+        "support_image_width": 160,
+        "support_image": "shopify://shop_images/Team_Avatar.png"
+      }
+    },
+    "kopstorm_instagram_EmMiQK": {
+      "type": "kopstorm_instagram",
+      "blocks": {
+        "post_1": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Insta_Post_1_2cb900c8-3b4a-46fa-8a3b-e45f2064fabf.jpg",
+            "caption": "Bedtime routines with our plush robe 🌙"
+          }
+        },
+        "post_2": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Post_3_IG.jpg",
+            "caption": "Morning sunlight through our silk pillowcase 🌅"
+          }
+        },
+        "post_3": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Post_2_IG.jpg",
+            "caption": "The perfect hotel fold ✨"
+          }
+        },
+        "post_4": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Post_1_IG.jpg",
+            "caption": "The fluffiest hotel pillows at home 🛏️"
+          }
+        }
+      },
+      "block_order": [
+        "post_1",
+        "post_2",
+        "post_3",
+        "post_4"
+      ],
+      "settings": {
+        "padding_top": 75,
+        "padding_bottom": 75,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 50,
+        "title": "Join the Movement",
+        "subtitle": "@getwearcherry",
+        "button_text": "Follow on Instagram",
+        "meta_text_color": "#333333"
+      }
+    }
+  },
+  "order": [
+    "slideshow_9RyC7h",
+    "scrolling_text_W7tpan",
+    "featured_collection_CmfkGK",
+    "kopstorm_bar_Q7Caf3",
+    "collection_list_qygXet",
+    "media_with_text_acYktQ",
+    "multi_column_HkX7E6",
+    "faq_g6t3WQ",
+    "kopstorm_instagram_EmMiQK"
+  ]
+}

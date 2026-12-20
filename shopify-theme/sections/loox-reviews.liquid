@@ -1,0 +1,78 @@
+{%- comment -%}
+  Loox reviews widget (manual integration). The Loox app script replaces #looxReviews with the reviews iframe.
+  Prefer the Loox app block in an "Apps" section when the app is installed; this section is a fallback that
+  also works with the legacy integration (product.metafields.loox.reviews).
+{%- endcomment -%}
+{%- render 'section-background-hash', background: blank -%}
+<div class="section   section-blends section-full">
+<div
+	id="looxReviews"
+	class="loox-widget"
+	data-limit="{{ section.settings.reviews_limit }}"
+	{%- if product %}
+		data-product-id="{{ product.id }}"
+	{%- endif %}
+	 data-default-tab="{{ section.settings.default_tab }}"
+	style="margin:0 auto;max-width:{{ section.settings.max_width }}px;"
+>
+	{%- if product.metafields.loox.reviews != blank -%}{{ product.metafields.loox.reviews }}{%- endif -%}
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "Loox reviews",
+  "class": "shopify-section--apps",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Requires the Loox app. The Loox script turns this placeholder into the reviews widget."
+    },
+    {
+      "type": "range",
+      "id": "reviews_limit",
+      "label": "Reviews per page",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "default_tab",
+      "label": "Default tab",
+      "options": [
+        {
+          "value": "automatic",
+          "label": "Automatic"
+        },
+        {
+          "value": "product",
+          "label": "Product reviews"
+        },
+        {
+          "value": "store",
+          "label": "Store reviews"
+        }
+      ],
+      "default": "automatic"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max width",
+      "min": 600,
+      "max": 1400,
+      "step": 20,
+      "unit": "px",
+      "default": 1080
+    }
+  ],
+  "presets": [
+    {
+      "name": "Loox reviews"
+    }
+  ]
+}
+{% endschema %}

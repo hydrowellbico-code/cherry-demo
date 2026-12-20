@@ -1,0 +1,29 @@
+/* Clone-only additions (keep tiny: the original CSS lives in theme-*.css) */
+
+/* "Follow on shop" (footer): shop-js renders it in a shadow root on the original */
+.follow-on-shop__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 13px;
+  border-radius: 999px;
+  background: #5a31f4;
+  color: #fff;
+  font: 600 15px/1 Inter, -apple-system, sans-serif;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.follow-on-shop__button b { font-weight: 800; letter-spacing: -0.03em; }
+.follow-on-shop__button:hover { background: #4524db; }
+
+/* Pinned header like Pepper: announcement bar + header stay at the top on every page (mobile and desktop)
+   and the page scrolls underneath. kopstorm.css makes <body> a scroll container (overflow-y: scroll), which
+   silently disables the theme's own position: sticky header — keep the hidden scrollbar on <html> only. */
+html:root { overflow-x: clip; }
+html:root body { overflow: visible; overflow-x: clip; }
+html:root { --sticky-announcement-bar-enabled: 1; }
+.shopify-section--announcement-bar { position: sticky; top: 0; z-index: 11; }
+.shopify-section--header { position: sticky !important; top: var(--announcement-bar-height, 0px) !important; z-index: 10; }
+/* Offset for anything else that sticks to the top under the pinned header */
+:root { --pinned-header-height: calc(var(--announcement-bar-height, 0px) + var(--header-height, 0px)); }

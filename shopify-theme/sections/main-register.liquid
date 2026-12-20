@@ -1,0 +1,37 @@
+{%- comment -%}Classic customer accounts: register.{%- endcomment -%}
+<div class="container container--xxs">
+  <div class="page-spacer">
+    <div class="customer-form v-stack gap-8">
+      <div class="v-stack gap-4 text-center">
+        <h1 class="h2">{{ 'customer.register.title' | t }}</h1>
+        <p class="text-subdued">{{ 'customer.register.instructions' | t }}</p>
+      </div>
+      {%- form 'create_customer', class: 'form' -%}
+        {%- if form.errors -%}<div class="banner banner--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="fieldset">
+          {%- capture l1 -%}{{ 'customer.register.first_name' | t }}{%- endcapture -%}
+          {%- render 'form-field', id: 'customer-register-first-name', name: 'customer[first_name]', label: l1, autocomplete: 'given-name' -%}
+          {%- capture l2 -%}{{ 'customer.register.last_name' | t }}{%- endcapture -%}
+          {%- render 'form-field', id: 'customer-register-last-name', name: 'customer[last_name]', label: l2, autocomplete: 'family-name' -%}
+          {%- capture l3 -%}{{ 'customer.login.email' | t }}{%- endcapture -%}
+          {%- render 'form-field', id: 'customer-register-email', type: 'email', name: 'customer[email]', label: l3, autocomplete: 'email', is_required: true -%}
+          {%- capture l4 -%}{{ 'customer.login.password' | t }}{%- endcapture -%}
+          {%- render 'form-field', id: 'customer-register-password', type: 'password', name: 'customer[password]', label: l4, autocomplete: 'new-password', is_required: true -%}
+        </div>
+        <label class="h-stack gap-2 text-sm"><input type="checkbox" class="checkbox" name="customer[accepts_marketing]" value="true">{{ 'customer.register.accepts_marketing' | t }}</label>
+        {%- capture submit_label -%}{{ 'customer.register.submit' | t }}{%- endcapture -%}
+        {%- render 'button', type: 'submit', content: submit_label, size: 'xl', stretch: true -%}
+        <p class="text-center"><a href="{{ routes.account_login_url }}" class="link text-subdued">{{ 'customer.register.login' | t }}</a></p>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer register",
+  "class": "shopify-section--main-register",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

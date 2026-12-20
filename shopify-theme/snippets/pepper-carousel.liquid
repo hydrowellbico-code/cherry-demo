@@ -1,0 +1,13 @@
+{%- comment -%}
+  Flickity-like carousel shell (physics in pepper-pdp.js, Carousel).
+  - cells (required): captured HTML of the .pp-cell elements
+  - options (required): JSON options (cellAlign, wrapAround, groupCells, mobileOnly, prevNextButtons)
+{%- endcomment -%}
+<div class="pp-car " data-pp-carousel="{{ options | escape }}">
+  <button type="button" class="pp-car-btn is-prev" aria-label="Previous" data-pp-prev>{% render 'pepper-icon', icon: 'arrow-left' %}</button>
+  <div class="pp-car-vp">
+    <div class="pp-car-slider">{{ cells }}</div>
+  </div>
+  <button type="button" class="pp-car-btn is-next" aria-label="Next" data-pp-next>{% render 'pepper-icon', icon: 'arrow-right' %}</button>
+  <ol class="pp-car-dots"></ol>
+</div>

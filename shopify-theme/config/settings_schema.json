@@ -1,0 +1,751 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Cherry",
+    "theme_version": "1.0.0",
+    "theme_author": "Impact 6.5 + Kopstorm",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Logo & favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "96 x 96px .png recommended"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Social sharing / schema logo"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "color",
+        "id": "background",
+        "label": "Background",
+        "default": "#f9f8f7"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text",
+        "default": "#333333"
+      },
+      {
+        "type": "color",
+        "id": "accent_color",
+        "label": "Accent",
+        "default": "#1e1e1e"
+      },
+      {
+        "type": "color",
+        "id": "dialog_background",
+        "label": "Dialog background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "header",
+        "content": "Header"
+      },
+      {
+        "type": "color",
+        "id": "header_background",
+        "label": "Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "header_text_color",
+        "label": "Text",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "header",
+        "content": "Footer"
+      },
+      {
+        "type": "color",
+        "id": "footer_background",
+        "label": "Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "footer_text_color",
+        "label": "Text",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "header",
+        "content": "Buttons"
+      },
+      {
+        "type": "color",
+        "id": "primary_button_background",
+        "label": "Primary background",
+        "default": "#1e1e1e"
+      },
+      {
+        "type": "color",
+        "id": "primary_button_text_color",
+        "label": "Primary text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "secondary_button_background",
+        "label": "Secondary background",
+        "default": "#f0c417"
+      },
+      {
+        "type": "color",
+        "id": "secondary_button_text_color",
+        "label": "Secondary text",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "color",
+        "id": "button_hover_background",
+        "label": "Hover background (Kopstorm)",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "button_hover_text",
+        "label": "Hover text (Kopstorm)",
+        "default": "#ffffff"
+      },
+      {
+        "type": "header",
+        "content": "Status"
+      },
+      {
+        "type": "color",
+        "id": "success_background",
+        "label": "Success background",
+        "default": "#e0f4e8"
+      },
+      {
+        "type": "color",
+        "id": "success_color",
+        "label": "Success text",
+        "default": "#00a341"
+      },
+      {
+        "type": "color",
+        "id": "warning_background",
+        "label": "Warning background",
+        "default": "#fff6e9"
+      },
+      {
+        "type": "color",
+        "id": "warning_color",
+        "label": "Warning text",
+        "default": "#ffb74a"
+      },
+      {
+        "type": "color",
+        "id": "error_background",
+        "label": "Error background",
+        "default": "#e0e0e0"
+      },
+      {
+        "type": "color",
+        "id": "error_color",
+        "label": "Error text",
+        "default": "#000000"
+      },
+      {
+        "type": "header",
+        "content": "Product"
+      },
+      {
+        "type": "color",
+        "id": "on_sale_color",
+        "label": "On sale price",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "on_sale_badge_background",
+        "label": "On sale badge background",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "on_sale_badge_text_color",
+        "label": "On sale badge text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "sold_out_badge_background",
+        "label": "Sold out badge background",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "sold_out_badge_text_color",
+        "label": "Sold out badge text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "primary_badge_background",
+        "label": "Custom badge background",
+        "default": "#803cee"
+      },
+      {
+        "type": "color",
+        "id": "primary_badge_text_color",
+        "label": "Custom badge text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "star_color",
+        "label": "Star rating",
+        "default": "#ffb74a"
+      },
+      {
+        "type": "color",
+        "id": "product_card_background",
+        "label": "Product card background"
+      },
+      {
+        "type": "color",
+        "id": "product_card_text_color",
+        "label": "Product card text",
+        "default": "#1a1a1a"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Headings"
+      },
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Font",
+        "default": "playfair_display_n4"
+      },
+      {
+        "type": "select",
+        "id": "heading_font_size",
+        "label": "Size",
+        "options": [
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          }
+        ],
+        "default": "medium"
+      },
+      {
+        "type": "select",
+        "id": "heading_text_transform",
+        "label": "Text style",
+        "options": [
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "uppercase",
+            "label": "Uppercase"
+          }
+        ],
+        "default": "normal"
+      },
+      {
+        "type": "range",
+        "id": "heading_letter_spacing",
+        "label": "Letter spacing",
+        "min": -5,
+        "max": 10,
+        "step": 1,
+        "unit": "%",
+        "default": -2
+      },
+      {
+        "type": "header",
+        "content": "Body text"
+      },
+      {
+        "type": "font_picker",
+        "id": "text_font",
+        "label": "Font",
+        "default": "inter_n4"
+      },
+      {
+        "type": "range",
+        "id": "text_font_size_mobile",
+        "label": "Mobile size",
+        "min": 12,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "default": 14
+      },
+      {
+        "type": "range",
+        "id": "text_font_size_desktop",
+        "label": "Desktop size",
+        "min": 12,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "text_letter_spacing",
+        "label": "Letter spacing",
+        "min": -5,
+        "max": 10,
+        "step": 1,
+        "unit": "%",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "External fonts"
+      },
+      {
+        "type": "text",
+        "id": "google_fonts_url",
+        "label": "Google Fonts stylesheet URL",
+        "info": "Fonts used by the Kopstorm custom sections (Inter, DM Sans...)"
+      },
+      {
+        "type": "checkbox",
+        "id": "load_font_awesome",
+        "label": "Load Font Awesome (rating stars icons)",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Layout & shapes",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page width",
+        "min": 1000,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1440
+      },
+      {
+        "type": "range",
+        "id": "button_border_radius",
+        "label": "Button corner radius",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "input_border_radius",
+        "label": "Input corner radius",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "block_border_radius",
+        "label": "Block corner radius",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "default": 10
+      },
+      {
+        "type": "header",
+        "content": "Block shadow"
+      },
+      {
+        "type": "range",
+        "id": "shadow_opacity",
+        "label": "Opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "shadow_horizontal_offset",
+        "label": "Horizontal offset",
+        "min": -40,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "shadow_vertical_offset",
+        "label": "Vertical offset",
+        "min": -40,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 18
+      },
+      {
+        "type": "range",
+        "id": "shadow_blur",
+        "label": "Blur",
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "default": 50
+      }
+    ]
+  },
+  {
+    "name": "Animation",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "zoom_image_on_hover",
+        "label": "Zoom image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "stagger_products_apparition",
+        "label": "Reveal products one by one",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_page_transition",
+        "label": "Show page transition",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "reduce_drawer_animation",
+        "label": "Reduce drawer animation",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "reduce_menu_animation",
+        "label": "Reduce menu animation",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "button_hover_effect",
+        "label": "Fade buttons on hover",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "heading_apparition",
+        "label": "Heading apparition",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "fade",
+            "label": "Fade"
+          },
+          {
+            "value": "split_fade",
+            "label": "Split fade"
+          },
+          {
+            "value": "split_clip",
+            "label": "Split clip"
+          },
+          {
+            "value": "split_rotation",
+            "label": "Split rotation"
+          }
+        ],
+        "default": "none"
+      }
+    ]
+  },
+  {
+    "name": "Product card",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_secondary_image",
+        "label": "Show secondary image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_quick_buy",
+        "label": "Show quick buy",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "loox_show_empty_rating",
+        "label": "Show Loox stars without reviews",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Kopstorm badges",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Product badges come from the metafields custom.badges (cards + product page) and custom.pdp_badges (product page only). The colors below are matched by badge text."
+      },
+      {
+        "type": "color",
+        "id": "badge_hover_background",
+        "label": "Card hover background",
+        "default": "#bfdc28"
+      },
+      {
+        "type": "color",
+        "id": "badge_hover_text",
+        "label": "Card hover text",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "header",
+        "content": "Badge 1"
+      },
+      {
+        "type": "text",
+        "id": "badge_1_text",
+        "label": "Text",
+        "default": "BUY 1 GET 1 FREE"
+      },
+      {
+        "type": "color",
+        "id": "badge_1_background",
+        "label": "Background",
+        "default": "#bfdc28"
+      },
+      {
+        "type": "color",
+        "id": "badge_1_text_color",
+        "label": "Text",
+        "default": "#333333"
+      },
+      {
+        "type": "header",
+        "content": "Badge 2"
+      },
+      {
+        "type": "text",
+        "id": "badge_2_text",
+        "label": "Text",
+        "default": "NEW"
+      },
+      {
+        "type": "color",
+        "id": "badge_2_background",
+        "label": "Background",
+        "default": "#ffdee0"
+      },
+      {
+        "type": "color",
+        "id": "badge_2_text_color",
+        "label": "Text",
+        "default": "#333333"
+      },
+      {
+        "type": "header",
+        "content": "Badge 3"
+      },
+      {
+        "type": "text",
+        "id": "badge_3_text",
+        "label": "Text",
+        "default": "BUNDLE & SAVE"
+      },
+      {
+        "type": "color",
+        "id": "badge_3_background",
+        "label": "Background",
+        "default": "#bfdc28"
+      },
+      {
+        "type": "color",
+        "id": "badge_3_text_color",
+        "label": "Text",
+        "default": "#333333"
+      },
+      {
+        "type": "header",
+        "content": "Badge 4"
+      },
+      {
+        "type": "text",
+        "id": "badge_4_text",
+        "label": "Text",
+        "default": "COMING SOON"
+      },
+      {
+        "type": "color",
+        "id": "badge_4_background",
+        "label": "Background",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "badge_4_text_color",
+        "label": "Text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "header",
+        "content": "Badge 5"
+      },
+      {
+        "type": "text",
+        "id": "badge_5_text",
+        "label": "Text",
+        "default": "SALE"
+      },
+      {
+        "type": "color",
+        "id": "badge_5_background",
+        "label": "Background",
+        "default": "#ca9199"
+      },
+      {
+        "type": "color",
+        "id": "badge_5_text_color",
+        "label": "Text",
+        "default": "#ffffff"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_discount",
+        "label": "Show discount badge",
+        "default": false
+      },
+      {
+        "type": "select",
+        "id": "discount_mode",
+        "label": "Discount mode",
+        "options": [
+          {
+            "value": "percentage",
+            "label": "Percentage"
+          },
+          {
+            "value": "saving",
+            "label": "Saving"
+          }
+        ],
+        "default": "saving"
+      }
+    ]
+  },
+  {
+    "name": "Currency format",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "currency_code_enabled",
+        "label": "Show currency codes",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook",
+        "default": "https://www.facebook.com/wearcherryusa"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram",
+        "default": "https://www.instagram.com/getwearcherry/#"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok",
+        "default": "https://www.tiktok.com/@wearcherry"
+      }
+    ]
+  },
+  {
+    "name": "Loox reviews",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Install the Loox app and enable its app embed. These colors style the Loox stars."
+      },
+      {
+        "type": "color",
+        "id": "loox_rating_color",
+        "label": "Stars color",
+        "default": "#f4b6b6"
+      }
+    ]
+  }
+]

@@ -1,0 +1,104 @@
+{%- comment -%}
+  "Trending this month" upsells in the layout of Pepper's cart widget (Rebuy): square image (+ Cherry "Save xx%" badge),
+  title, variant select (defaults to the size of the first cart line), price, ADD TO CART; arrow carousel.
+  Products: the section's product list, else its collection; products already in the cart or sold out are skipped.
+  Params: ss (section settings: show_upsells, upsell_heading, upsell_products, upsell_collection, upsell_limit, add_label)
+{%- endcomment -%}
+{%- liquid
+  assign source = ss.upsell_products
+  if source == blank or source.size == 0
+    assign source = ss.upsell_collection.products
+  endif
+  assign in_cart = cart.items | map: 'product_id' | join: ','
+  assign in_cart = ',' | append: in_cart | append: ','
+  assign first_title = cart.items.first.variant.title
+  assign shown = 0
+-%}
+{%- capture cards -%}
+  {%- for product in source -%}
+    {%- liquid
+      if shown >= ss.upsell_limit
+        break
+      endif
+      assign needle = ',' | append: product.id | append: ','
+      if in_cart contains needle or product.available == false
+        continue
+      endif
+      assign shown = shown | plus: 1
+
+      assign picked = nil
+      for v in product.variants
+        if v.available and v.title == first_title
+          assign picked = v
+          break
+        endif
+      endfor
+      if picked == nil
+        assign picked = product.selected_or_first_available_variant
+      endif
+
+      assign grouped = false
+      for tag in product.tags
+        assign tag_start = tag | slice: 0, 5
+        if tag_start == 'group'
+          assign grouped = true
+        endif
+      endfor
+      assign card_color = ''
+      assign title_parts = product.title | split: ' - '
+      if grouped and title_parts.size > 1
+        assign color_prefix = title_parts.first | append: ' - '
+        assign card_color = product.title | remove_first: color_prefix
+      endif
+
+      assign save = 0
+      if picked.compare_at_price > picked.price
+        assign save = picked.compare_at_price | minus: picked.price | times: 100 | divided_by: picked.compare_at_price
+      endif
+      assign image = product.featured_image
+    -%}
+    <div class="ppc-card">
+      <a href="{{ product.url }}" class="ppc-card-media" tabindex="-1" aria-hidden="true">
+        {%- if image != blank -%}
+          <img src="{{ image | image_url: width: 300 }}" alt="{{ image.alt | default: product.title | escape }}" width="{{ image.width }}" height="{{ image.height }}" loading="lazy" sizes="150px">
+        {%- endif -%}
+        {%- if save > 0 -%}<span class="ppc-card-badge">Save {{ save }}%</span>{%- endif -%}
+      </a>
+      <a href="{{ product.url }}" class="ppc-card-title">{{ product.title | escape }}</a>
+      <select class="ppc-card-select" aria-label="Size for {{ product.title | escape }}" data-ppc-variant>
+        {%- for v in product.variants -%}
+          {%- if v.available -%}
+            {%- liquid
+              assign option_text = ''
+              unless product.has_only_default_variant
+                assign option_text = v.options | join: ''
+              endunless
+              if card_color != ''
+                if option_text != ''
+                  assign option_text = option_text | append: ' / '
+                endif
+                assign option_text = option_text | append: card_color
+              endif
+              if option_text == ''
+                assign option_text = v.title
+              endif
+            -%}
+            <option value="{{ v.id }}" data-price="{{ v.price | money | replace: '$', '£' }}" data-compare="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | replace: '$', '£' }}{% endif %}"{% if v.id == picked.id %} selected{% endif %}>{{ option_text | escape }}</option>
+          {%- endif -%}
+        {%- endfor -%}
+      </select>
+      <div class="ppc-card-price" data-ppc-card-price><span>{{ picked.price | money | replace: '$', '£' }}</span>{% if picked.compare_at_price > picked.price %}<s>{{ picked.compare_at_price | money | replace: '$', '£' }}</s>{% endif %}</div>
+      <button type="button" class="ppc-card-add" data-ppc-add><span>{{ ss.add_label | escape }}</span></button>
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 and ss.show_upsells -%}
+<div class="ppc-recs" data-ppc-recs>
+  <h3 class="ppc-recs-title">{{ ss.upsell_heading | escape }}</h3>
+  <div class="ppc-carousel" data-ppc-carousel>
+    <div class="ppc-track" data-ppc-track>{{ cards }}</div>
+    <button type="button" class="ppc-arrow ppc-arrow--prev" data-ppc-arrow="-1" aria-label="Previous">{% render 'pepper-cart-icon', icon: 'prev' %}</button>
+    <button type="button" class="ppc-arrow ppc-arrow--next" data-ppc-arrow="1" aria-label="Next">{% render 'pepper-cart-icon', icon: 'next' %}</button>
+  </div>
+</div>
+{%- endif -%}

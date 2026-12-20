@@ -1,0 +1,21 @@
+{%- comment -%}
+  Impact: numeric hash of the section background so that two consecutive sections with the same
+  background collapse their spacing ("section-blends"). 0 means "page background".
+  - background (color)
+  - mobile_background (color, optional): when the section only has a background on mobile
+{%- endcomment -%}
+{%- liquid
+  assign hash = 0
+  if background != blank and background.alpha != 0.0 and background != settings.background
+    assign hash = background.red | times: 1000000 | plus: 1
+    assign green = background.green | times: 1000
+    assign hash = hash | plus: green | plus: background.blue
+  endif
+-%}
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-background-hash: {{ hash }};
+  }
+  #shopify-section-{{ section.id }} + * {
+    --previous-section-background-hash: {{ hash }};
+  }</style>

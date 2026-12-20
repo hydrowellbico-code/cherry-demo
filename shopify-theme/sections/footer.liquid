@@ -1,0 +1,265 @@
+<style>
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} {--footer-block-list-gap: var(--spacing-{{ section.settings.desktop_block_spacing }});--footer-block-list-justify-content: {{ section.settings.desktop_block_alignment }};
+    }
+  }
+</style><div class="footer">
+  <div class="container">
+    <div class="footer__wrapper"><div class="footer__block-list empty:hidden">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'newsletter' -%}
+            <div class="footer__block footer__block--newsletter" {{ block.shopify_attributes }}><div class="v-stack gap-6">
+              {%- if block.settings.title != blank -%}<p class="h5">{{ block.settings.title | escape }}</p>{%- endif -%}
+              {%- if block.settings.content != blank -%}<div class="prose text-subdued">{{ block.settings.content }}</div>{%- endif -%}
+              {%- form 'customer', id: 'footer-newsletter', class: 'footer__newsletter-form form' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                {%- if form.posted_successfully? -%}
+                  <div class="banner banner--success" role="alert">{%- render 'icon', icon: 'check' -%}{{ 'general.newsletter.success' | t }}</div>
+                {%- endif -%}
+                {%- if form.errors -%}
+                  <div class="banner banner--error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</div>
+                {%- endif -%}
+                <div class="form-control" ><input id="input-{{ section.id }}--contactemail" class="input is-floating" type="email" dir="ltr" name="contact[email]" placeholder=" "
+  autocomplete="email"
+  enterkeyhint="send"
+  required
+><label for="input-{{ section.id }}--contactemail" class="floating-label">{{ 'general.newsletter.email' | t }}</label><div class="self-submit-button">
+        <button type="submit" class="button button--xl">
+         {{ 'general.newsletter.subscribe' | t }}
+        </button>
+      </div></div>
+              {%- endform -%}
+            </div>
+                </div>
+
+          {%- when 'links' -%}
+            {%- assign footer_menu = block.settings.menu -%}
+            {%- if footer_menu.links.size > 0 -%}
+            <div class="footer__block footer__block--menu" {{ block.shopify_attributes }}><p class="bold">{{ block.settings.title | default: footer_menu.title | escape }}</p><ul class="v-stack gap-3" role="list">
+              {%- for link in footer_menu.links -%}<li>
+                          <a href="{{ link.url }}" class="inline-block link-faded break-all">{{ link.title }}</a>
+                        </li>
+              {%- endfor -%}</ul>
+                  </div>
+            {%- endif -%}
+
+          {%- when 'text' -%}
+            <div class="footer__block footer__block--text" {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}<p class="bold">{{ block.settings.title | escape }}</p>{%- endif -%}
+              {%- if block.settings.content != blank -%}<div class="prose text-subdued">{{ block.settings.content }}</div>{%- endif -%}
+              {%- if block.settings.show_follow_on_shop and shop.features.follow_on_shop? -%}<div class="follow-on-shop">{{ shop | login_button: action: 'follow' }}</div>{%- endif -%}
+            </div>
+
+          {%- when 'image' -%}
+            {%- if block.settings.image != blank -%}
+            <div class="footer__block footer__block--image" {{ block.shopify_attributes }}>
+              {%- capture image_sizes -%}{{ block.settings.image_width }}px{%- endcapture -%}
+              {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy', sizes: image_sizes -}}
+            </div>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+      </div><div class="footer__aside empty:hidden"><div class="footer__aside-top">
+        {%- if section.settings.show_social_media -%}{%- render 'social-media' -%}{%- endif -%}
+        <div class="h-stack gap-6">
+          {%- if section.settings.show_country_selector and localization.available_countries.size > 1 -%}
+            <link rel="stylesheet" href="{{ 'country-flags.css' | asset_url }}" media="print" onload="this.media='all'; this.onload = null">
+            {%- comment -%}Impact loads the flag sprite lazily{%- endcomment -%}
+            {%- render 'localization-selector', type: 'country', position: '', anchor_vertical: 'start', show_flag: true -%}
+          {%- endif -%}
+          {%- if section.settings.show_locale_selector and localization.available_languages.size > 1 -%}
+            {%- render 'localization-selector', type: 'locale', position: '', anchor_vertical: 'start' -%}
+          {%- endif -%}
+        </div></div><div class="footer__aside-bottom">
+          {%- if section.settings.show_payment_icons -%}<ul class="footer__payment-icons h-stack wrap gap-2">
+            {%- for type in shop.enabled_payment_types -%}<li class="contents">{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>{%- endfor -%}
+          </ul>{%- endif -%}<div class="footer__copyright v-stack gap-1">
+            <p class="text-sm text-subdued">&copy; {{ 'now' | date: '%Y' }}, {{ section.settings.copyright_text | default: shop.name }}</p>
+            {%- if section.settings.show_powered_by -%}<p class="text-sm text-subdued">{{ powered_by_link }}</p>{%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "shopify-section--footer",
+  "tag": "footer",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select",
+      "id": "desktop_block_alignment",
+      "label": "Desktop block alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "space-between",
+          "label": "Space between"
+        }
+      ],
+      "default": "space-between"
+    },
+    {
+      "type": "select",
+      "id": "desktop_block_spacing",
+      "label": "Desktop block spacing",
+      "options": [
+        {
+          "value": "8",
+          "label": "Small"
+        },
+        {
+          "value": "10",
+          "label": "Medium"
+        },
+        {
+          "value": "16",
+          "label": "Large"
+        }
+      ],
+      "default": "10"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_media",
+      "label": "Show social media",
+      "default": true,
+      "info": "Links are set in Theme settings > Social media"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_selector",
+      "label": "Show country/region selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_locale_selector",
+      "label": "Show language selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "default": "New Wave E-Commerce INC, All Rights Reserved."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_powered_by",
+      "label": "Show \"Powered by Shopify\"",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Join the Community"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Text",
+          "default": "<p>Sign up to our emails and receive a <strong>FREE</strong> bra on your next order!</p>"
+        },
+        {
+          "type": "paragraph",
+          "content": "Subscribers are added to Customers with the tag \"newsletter\" (and synced to Klaviyo when the app is installed)."
+        }
+      ]
+    },
+    {
+      "type": "links",
+      "name": "Links",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "About us"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Text",
+          "default": "<p>Use this text to share information about your brand.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_follow_on_shop",
+          "label": "Show \"Follow on Shop\" button",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "range",
+          "id": "image_width",
+          "label": "Image width",
+          "min": 50,
+          "max": 300,
+          "step": 10,
+          "unit": "px",
+          "default": 150
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  }
+}
+{% endschema %}

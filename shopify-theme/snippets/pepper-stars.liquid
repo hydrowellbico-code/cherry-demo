@@ -1,0 +1,28 @@
+{%- comment -%}
+  5 stars (Judge.me rounding: 4.61 -> 4 full + 1 half). Half stars use the #pp-half gradient (pepper-icon 'star-defs').
+  - rating (required): number or string ("4.6")
+{%- endcomment -%}
+{%- liquid
+  assign pp_rating = rating | default: 0 | times: 1.0
+  assign pp_label = pp_rating
+  assign pp_int = pp_rating | floor
+  if pp_rating == pp_int
+    assign pp_label = pp_int
+  endif
+-%}
+<span class="pp-stars " aria-label="{{ pp_label }} out of 5 stars" role="img">
+  {%- for i in (1..5) -%}
+    {%- liquid
+      assign pp_full = i | minus: 0.25
+      assign pp_half = i | minus: 0.75
+      if pp_rating >= pp_full
+        assign pp_fill = 'currentColor'
+      elsif pp_rating >= pp_half
+        assign pp_fill = 'url(#pp-half)'
+      else
+        assign pp_fill = 'none'
+      endif
+    -%}
+    <svg viewBox="0 0 24 23" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.8l-6.3 3.4L7 14.1 1.8 9.1l7.1-.9z" fill="{{ pp_fill }}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+  {%- endfor -%}
+</span>

@@ -1,0 +1,141 @@
+{%- comment -%}
+  Impact search drawer + predictive search. The <predictive-search> element fetches
+  /search/suggest?q=…&section_id={{ section.id }} and swaps the [slot="results"] element rendered below.
+{%- endcomment -%}
+{%- if predictive_search.performed -%}
+  <div slot="results">
+    {%- assign products = predictive_search.resources.products -%}
+    {%- assign queries = predictive_search.resources.queries -%}
+    {%- assign collections = predictive_search.resources.collections -%}
+    {%- assign pages = predictive_search.resources.pages -%}
+    {%- assign articles = predictive_search.resources.articles -%}
+    {%- assign results_count = products.size | plus: queries.size | plus: collections.size | plus: pages.size | plus: articles.size -%}
+
+    {%- if results_count == 0 -%}
+      <p class="h6">{{ 'search.general.no_results_for_html' | t: terms: predictive_search.terms }}</p>
+    {%- else -%}
+      <div class="v-stack gap-5 sm:gap-8">
+        {%- if queries.size > 0 -%}
+          <div class="v-stack gap-3">
+            <p class="h6 text-subdued">{{ 'search.general.suggestions' | t }}</p>
+            <ul class="v-stack gap-2" role="list">
+              {%- for query in queries -%}
+                <li><a href="{{ query.url }}" class="link-faded">{{ query.styled_text }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if products.size > 0 -%}
+          <div class="v-stack gap-4">
+            <p class="h6 text-subdued">{{ 'search.general.products' | t }}</p>
+            <div class="predictive-search__product-list v-stack gap-4 sm:gap-6">
+              {%- for product in products -%}
+                <a href="{{ product.url }}" class="h-stack align-center gap-5 sm:gap-6 group">
+                  {%- if product.featured_media -%}
+                    {{- product.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 56px, 80px', widths: '80,160', class: 'predictive-search__thumbnail rounded-xs', style: 'max-width: 80px' -}}
+                  {%- endif -%}
+                  <div class="v-stack gap-1">
+                    <span class="bold"><span class="reversed-link">{{ product.title }}</span></span>
+                    {%- render 'price-list', product: product, context: 'card' -%}
+                  </div>
+                </a>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if collections.size > 0 or pages.size > 0 or articles.size > 0 -%}
+          <div class="v-stack gap-3">
+            <p class="h6 text-subdued">{{ 'search.general.pages_and_collections' | t }}</p>
+            <ul class="v-stack gap-2" role="list">
+              {%- for collection in collections -%}<li><a href="{{ collection.url }}" class="link-faded">{{ collection.title }}</a></li>{%- endfor -%}
+              {%- for page in pages -%}<li><a href="{{ page.url }}" class="link-faded">{{ page.title }}</a></li>{%- endfor -%}
+              {%- for article in articles -%}<li><a href="{{ article.url }}" class="link-faded">{{ article.title }}</a></li>{%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- capture view_all -%}{{ 'search.general.view_all' | t }}{%- endcapture -%}
+        {%- render 'button', type: 'submit', content: view_all, size: 'xl', stretch: true -%}
+      </div>
+    {%- endif -%}
+  </div>
+{%- else -%}
+<search-drawer  class="search-drawer  drawer drawer--lg" id="search-drawer">
+  <form action="{{ routes.search_url }}" method="get" class="v-stack gap-5 sm:gap-8" role="search">
+    <div class="search-input">
+      <input type="search" name="q" placeholder="{{ 'search.general.input_placeholder' | t | escape }}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="{{ 'search.general.title' | t | escape }}">
+      <button type="reset" class="text-subdued">{{ 'search.general.clear' | t }}</button>
+      <button type="button" is="close-button">
+        <span class="sr-only">{{ 'general.accessibility.close' | t }}</span>
+        {%- render 'icon', icon: 'close' -%}
+      </button>
+    </div>
+
+    <style>
+      #shopify-section-{{ section.id }} {
+        --predictive-search-column-count: {{ section.settings.column_count }};
+      }
+    </style>
+
+    {%- if section.settings.only_products -%}<input type="hidden" name="type" value="product">{%- endif -%}
+
+    {%- if section.settings.enable_predictive_search -%}
+    <predictive-search class="predictive-search" section-id="{{ section.id }}"><div slot="results"></div>
+
+      <div slot="loading">
+        <div class="v-stack gap-5 sm:gap-6 ">
+          <div class="h-stack gap-4 sm:gap-5"><span class="skeleton skeleton--tab"></span><span class="skeleton skeleton--tab"></span><span class="skeleton skeleton--tab"></span></div>
+
+          <div class="v-stack gap-4 sm:gap-6">
+          {%- for i in (1..4) -%}<div class="h-stack align-center gap-5 sm:gap-6">
+                <span class="skeleton skeleton--thumbnail"></span>
+
+                <div class="v-stack gap-3 w-full">
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 20%"></span>
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 80%"></span>
+                  <span class="skeleton skeleton--text" style="--skeleton-text-width: 40%"></span>
+                </div>
+              </div>
+          {%- endfor -%}</div>
+        </div></div>
+    </predictive-search>
+    {%- endif -%}
+  </form>
+</search-drawer>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Search drawer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_predictive_search",
+      "label": "Enable predictive search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "only_products",
+      "label": "Search only products",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "column_count",
+      "label": "Results columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "custom.overlay"
+    ]
+  }
+}
+{% endschema %}

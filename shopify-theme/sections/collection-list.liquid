@@ -1,0 +1,265 @@
+{%- liquid
+  assign bg = section.settings.background
+  assign has_bg = false
+  if bg != blank and bg.alpha != 0.0
+    assign has_bg = true
+  endif
+-%}
+{%- render 'kopstorm-spacing' -%}
+{%- render 'section-background-hash', background: bg -%}
+<style>
+  #shopify-section-{{ section.id }} .collection-list {--collection-list-grid: auto / repeat({{ section.settings.collections_per_row_mobile }}, minmax(0, 1fr));}
+  @media screen and (min-width: 700px) {
+    #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: auto / repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: auto / repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media screen and (min-width: 1400px) {
+    #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: auto / repeat({{ section.settings.collections_per_row_desktop }}, minmax(0, 1fr));
+    }
+  }
+</style><div class="section   {% if has_bg %}section-boxed bg-custom{% else %}section-blends section-full{% endif %}"{% if has_bg %} style="--background: {{ bg.red }} {{ bg.green }} {{ bg.blue }};"{% endif %}>
+  <div class="section-stack">
+  {%- if section.settings.title != blank or section.settings.content != blank -%}
+  <section-header class="center-align  section-header "><div class="prose">
+    {%- if section.settings.title != blank -%}<h2 class="{{ section.settings.heading_tag }}" >{{ section.settings.title | escape }}</h2>{%- endif -%}
+    {%- if section.settings.content != blank -%}{{ section.settings.content }}{%- endif -%}
+  </div></section-header>
+  {%- endif -%}
+  <div class="floating-controls-container"><scroll-carousel selector=".collection-card" id="scroll-area-{{ section.id }}" class="scroll-area bleed ">
+        <collection-list class="collection-list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign block_collection = block.settings.collection
+            assign card_image = block.settings.image | default: block_collection.featured_image
+            assign card_title = block.settings.title | default: block_collection.title
+            assign overlay = block.settings.overlay_opacity | divided_by: 100.0
+            assign fg = block.settings.text_color
+          -%}
+          <a href="{{ block_collection.url | default: '#' }}" class="collection-card collection-card--reverse-transition shadow" reveal-js {{ block.shopify_attributes }}>
+            {%- if block.settings.show_products_count and block_collection != blank %}
+                          <p class="product_count">{{ 'collection.general.items_count' | t: count: block_collection.products_count }}</p>
+            {%- endif %}
+              <div class="content-over-media group rounded-sm" style="--content-over-media-overlay: 0 0 0 / {{ overlay }}">
+                {%- if card_image != blank -%}
+                  {{- card_image | image_url: width: card_image.width | image_tag: loading: 'lazy', sizes: '(max-width: 699px) 73vw, 360px', widths: '200,300,400,500,600,800,1000,1200,1400', class: 'zoom-image', alt: '' -}}
+                {%- else -%}
+                  {{- 'collection-1' | placeholder_svg_tag: 'placeholder' -}}
+                {%- endif -%}
+                <div class="collection-card__content-wrapper text-custom place-self-end-start text-start" style="--text-color: {{ fg.red }} {{ fg.green }} {{ fg.blue }}">
+                    <div class="collection-card__content prose">
+                      <p class="h5">{{ card_title | escape }}</p>
+                      {%- if block.settings.text != blank -%}<p class="text">{{ block.settings.text | escape }}</p>{%- endif -%}
+                      {%- if block.settings.link_text != blank -%}<p class="card-link">{{ block.settings.link_text | escape }} <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.619263 5.56826H9.38958M9.38958 5.56826L5.00442 1.18311M9.38958 5.56826L5.00442 9.95342" stroke="white" stroke-width="1.2529"/>
+</svg>
+</p>{%- endif -%}
+                    </div>
+                  </div></div>
+            </a>
+        {%- endfor -%}
+        </collection-list>
+      </scroll-carousel></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "class": "shopify-section--collection-list",
+  "tag": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Check Out Our Collections"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "collections_per_row_mobile",
+      "label": "Collections per row (mobile)",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "collections_per_row_desktop",
+      "label": "Collections per row (large screens)",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Defaults to the collection image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "info": "Defaults to the collection title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link text",
+          "default": "Shop Collection"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_products_count",
+          "label": "Show products count",
+          "default": true
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text",
+          "default": "#ffffff"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "Overlay opacity",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 30
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection list",
+      "blocks": [
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

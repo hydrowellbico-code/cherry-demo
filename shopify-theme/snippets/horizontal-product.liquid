@@ -1,0 +1,37 @@
+{%- comment -%}
+  Impact horizontal product (cart drawer "Trending this month" upsell) + Kopstorm "Save xx%" badge.
+  - product (required)
+  - quick_buy_prefix (string): id prefix of the quick buy drawer
+  - background (color)
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign quick_buy_id = quick_buy_prefix | append: '-' | append: product.id
+  assign media_alt = product.featured_media.alt | default: product.title
+  assign bg_color = background | default: '#ffffff'
+-%}
+<div class="horizontal-product  rounded-xs snap-start bg-custom" style="--background: {{ bg_color | color_extract: 'red' }} {{ bg_color | color_extract: 'green' }} {{ bg_color | color_extract: 'blue' }};"><div class="image-wrap">
+    {% if variant.compare_at_price > variant.price %}
+    {%- assign saving = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | floor -%}
+    <div class="yellow-badge">{{ 'product.general.save_percent' | t: savings: saving }}</div>
+    {% endif %}
+{%- if product.featured_media -%}
+  {{- product.featured_media | image_url: width: product.featured_media.width | image_tag: loading: 'lazy', sizes: '(max-width: 740px) 64px, 80px', widths: '64,128,80,160', class: 'horizontal-product__image rounded-xs', alt: media_alt -}}
+{%- endif -%}
+</div><div class="horizontal-product__info">
+    <div class="v-stack gap-0.5"><a href="{{ product.url }}" data-instant class="text-sm bold">
+          <span class="reversed-link hover:show">{{ product.title }}</span>
+        </a>
+      {%- render 'price-list', product: product, variant: variant, context: 'horizontal', size: 'sm' -%}
+    </div><div class="horizontal-product__cta">
+{%- capture button_content -%}{{ 'product.card.add_short' | t }}{%- endcapture -%}
+{%- if product.has_only_default_variant -%}
+  <form action="{{ routes.cart_add_url }}" method="post" is="product-form">
+    <input type="hidden" name="id" value="{{ variant.id }}">
+    {%- render 'button', content: button_content, type: 'submit', size: 'sm', subdued: true -%}
+  </form>
+{%- else -%}
+{%- render 'button', content: button_content, size: 'sm', subdued: true, aria_controls: quick_buy_id -%}<quick-buy-drawer id="{{ quick_buy_id }}" header-bordered open-from="bottom" handle="{{ product.handle }}?variant={{ variant.id }}" role="region" aria-live="polite" class="quick-buy-drawer drawer"></quick-buy-drawer>
+{%- endif -%}
+</div></div>
+</div>

@@ -1,0 +1,55 @@
+{%- comment -%}Classic customer accounts: addresses (add / edit / delete).{%- endcomment -%}
+<div class="container">
+  <div class="page-spacer">
+    <div class="v-stack gap-10">
+      <div class="v-stack gap-2">
+        <a href="{{ routes.account_url }}" class="link text-subdued">{{ 'customer.order.back' | t }}</a>
+        <h1 class="h2">{{ 'customer.addresses.title' | t }}</h1>
+      </div>
+      {%- paginate customer.addresses by 10 -%}
+      <div class="account-addresses">
+        {%- for address in customer.addresses -%}
+          <div class="v-stack gap-3 rounded" style="padding: var(--spacing-6); background: rgb(var(--dialog-background));">
+            {%- if address == customer.default_address -%}<p class="bold">{{ 'customer.addresses.default' | t }}</p>{%- endif -%}
+            <p class="text-subdued">{{ address | format_address }}</p>
+            <details class="accordion group">
+              <summary><div class="accordion__toggle"><span class="link">{{ 'customer.addresses.edit' | t }}</span></div></summary>
+              <div class="accordion__content">
+                {%- form 'customer_address', address, class: 'form' -%}
+                  {%- render 'address-fields', form: form, prefix: address.id -%}
+                  {%- capture save_label -%}{{ 'customer.addresses.update' | t }}{%- endcapture -%}
+                  {%- render 'button', type: 'submit', content: save_label, size: 'lg' -%}
+                {%- endform -%}
+              </div>
+            </details>
+            <form method="post" action="/account/addresses/{{ address.id }}">
+              <input type="hidden" name="_method" value="delete">
+              <button type="submit" class="link text-subdued">{{ 'customer.addresses.delete' | t }}</button>
+            </form>
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- render 'pagination', paginate: paginate -%}
+      {%- endpaginate -%}
+      <details class="accordion group" {% if customer.addresses_count == 0 %}open{% endif %}>
+        <summary><div class="accordion__toggle bold"><span>{{ 'customer.addresses.add' | t }}</span></div></summary>
+        <div class="accordion__content">
+          {%- form 'customer_address', customer.new_address, class: 'form' -%}
+            {%- render 'address-fields', form: form, prefix: 'new' -%}
+            {%- capture add_label -%}{{ 'customer.addresses.add' | t }}{%- endcapture -%}
+            {%- render 'button', type: 'submit', content: add_label, size: 'lg' -%}
+          {%- endform -%}
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Customer addresses",
+  "class": "shopify-section--main-addresses",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

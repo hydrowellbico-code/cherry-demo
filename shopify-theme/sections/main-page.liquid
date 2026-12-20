@@ -1,0 +1,42 @@
+{%- comment -%}Impact main page (title + page content).{%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} {
+    --page-max-width: {{ section.settings.page_width }}ch;
+  }
+</style>
+
+<div class="container">
+  <div class="page-spacer">
+    <div class="page">
+      {%- if section.settings.show_title -%}<h1 class="h1 text-center">{{ page.title }}</h1>{%- endif -%}
+      {%- if page.content != blank -%}<div class="prose">
+          {{ page.content }}
+        </div>{%- endif -%}</div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "class": "shopify-section--main-page",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show title",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "page_width",
+      "label": "Content width",
+      "min": 50,
+      "max": 120,
+      "step": 5,
+      "unit": "ch",
+      "default": 80
+    }
+  ]
+}
+{% endschema %}

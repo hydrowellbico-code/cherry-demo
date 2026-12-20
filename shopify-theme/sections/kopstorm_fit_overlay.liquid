@@ -1,0 +1,313 @@
+{%- comment -%}Kopstorm "How Do I Measure?" steps with image + overlay card (fit guide).{%- endcomment -%}
+<style data-shopify>
+    #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 1000px) {
+        #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;;
+  }
+  }
+
+  
+.measurement-section {
+  margin: 0 auto;
+}
+
+  #shopify-section-{{ section.id }} .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.section-title {
+  font-size: 40px;
+  font-weight: 600;
+  color: ;
+  margin-bottom: 24px;
+}
+
+.intro-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333333;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.alternative-text {
+  font-size: 14px;
+  color: rgba(51, 51, 51, 0.8);
+  margin-top: 12px;
+}
+
+.measurement-steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-top: 60px;
+}
+
+.step-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f9f8f7;
+}
+
+.step-image {
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--rounded);
+}
+
+.step-content {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  background: rgba(249, 248, 247, 0.95);
+  padding: 24px;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);display: flex;
+    gap: 25px;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: {{ section.settings.number_background }};
+  color: #1a1a1a;
+  border-radius: 50%;
+  font-weight: 500;
+  margin-bottom: 16px;    min-width: 32px;
+    min-height: 32px;
+}
+
+.step-instructions {
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.6;
+  padding: 0;
+  margin: 0;
+}
+
+.step-instructions li {
+  margin-bottom: 12px;
+  list-style-type: none;
+  position: relative;
+  padding-left: 20px;
+}
+
+.step-instructions li:last-child {
+  margin-bottom: 0;
+}
+
+.step-instructions li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: black;
+  font-weight: bold;
+}
+
+@media screen and (max-width: 768px) {
+  .measurement-section {
+        padding: 0px 0px;
+  }
+
+  .measurement-steps {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .section-title {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .step-content {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    backdrop-filter: none;
+    background: #f9f8f7;
+  }
+}
+
+@media screen and (max-width: 440px) {
+  .measurement-section {
+    padding: 0px 0px;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+
+  .intro-text {
+    font-size: 15px;
+  }
+
+  .step-content {
+    padding: 20px;        padding-left: 0;
+        padding-right: 0px;
+  }
+}
+</style>
+
+<section id="measure" class="measurement-section" >
+  <div class="section-header">
+    <div class="prose">
+    <h2 class="h3">{{ section.settings.title | escape }}</h2>
+    <p class="intro-text">{{ section.settings.intro | escape }}</p>
+    
+      {%- if section.settings.alternative != blank %}
+      <p class="alternative-text">{{ section.settings.alternative | escape }}</p>
+      {%- endif %}
+    
+    </div>
+  </div>
+
+  <div class="measurement-steps">
+    {%- for block in section.blocks %}
+        <div class="step-card" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 1500 | image_tag: loading: 'lazy', widths: '400,600,800,1000,1200,1500', class: 'step-image' }}
+            {%- endif %}
+          <div class="step-content">
+            <div class="step-number">{{ forloop.index }}</div>
+            <ul class="step-instructions">
+              {%- assign lines = block.settings.instructions | newline_to_br | split: '<br />' -%}
+              {%- for line in lines -%}
+                {%- assign clean_line = line | strip -%}
+                {%- if clean_line != blank %}
+                  <li>{{ clean_line }}</li>
+                {%- endif -%}
+              {%- endfor %}
+            </ul>
+          </div>
+        </div>
+    {%- endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kopstorm measuring steps",
+  "class": "section",
+  "tag": "section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "How Do I Measure?"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Before you start, put on a lightly lined bra and grab a soft measuring tape."
+    },
+    {
+      "type": "text",
+      "id": "alternative",
+      "label": "Small text"
+    },
+    {
+      "type": "color",
+      "id": "number_background",
+      "label": "Step number background",
+      "default": "#c7f54c"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "textarea",
+          "id": "instructions",
+          "label": "Instructions",
+          "info": "One bullet per line"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kopstorm measuring steps",
+      "blocks": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

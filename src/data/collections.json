@@ -1,0 +1,79 @@
+[
+ {
+  "handle": "bestsellers",
+  "title": "Bestsellers",
+  "description": "",
+  "image": null,
+  "products": [
+   "lift-up-bra-black",
+   "lift-up-bra-ecru",
+   "lift-up-bra-nude",
+   "lift-up-bra-trio-3-pack",
+   "multiway-strapless-bra-black",
+   "multiway-strapless-bra-black-copy",
+   "multiway-strapless-bra-nude"
+  ]
+ },
+ {
+  "handle": "bundles-sets",
+  "title": "Bundles & Sets",
+  "description": "",
+  "image": null,
+  "products": [
+   "lift-up-bra-trio-3-pack"
+  ]
+ },
+ {
+  "handle": "lift-up-bra",
+  "title": "Lift Up Bra",
+  "description": "",
+  "image": null,
+  "products": [
+   "lift-up-bra-black",
+   "lift-up-bra-nude",
+   "lift-up-bra-ecru",
+   "lift-up-bra-trio-3-pack"
+  ]
+ },
+ {
+  "handle": "multiway-strapless-bra",
+  "title": "Multiway Strapless Bra",
+  "description": "",
+  "image": null,
+  "products": [
+   "multiway-strapless-bra-nude",
+   "multiway-strapless-bra-black-copy",
+   "multiway-strapless-bra-black"
+  ]
+ },
+ {
+  "handle": "shop-all",
+  "title": "Shop All",
+  "description": "",
+  "image": null,
+  "products": [
+   "lift-up-bra-black",
+   "lift-up-bra-nude",
+   "lift-up-bra-ecru",
+   "lift-up-bra-trio-3-pack",
+   "multiway-strapless-bra-nude",
+   "multiway-strapless-bra-black-copy",
+   "multiway-strapless-bra-black"
+  ]
+ },
+ {
+  "handle": "all",
+  "title": "Products",
+  "description": "",
+  "image": null,
+  "products": [
+   "lift-up-bra-black",
+   "lift-up-bra-ecru",
+   "lift-up-bra-nude",
+   "lift-up-bra-trio-3-pack",
+   "multiway-strapless-bra-black",
+   "multiway-strapless-bra-black-copy",
+   "multiway-strapless-bra-nude"
+  ]
+ }
+]

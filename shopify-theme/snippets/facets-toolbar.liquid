@@ -1,0 +1,79 @@
+{%- comment -%}
+  Impact facets top bar (desktop "Filters" + sort popover) and mobile floating "Filter and sort" button.
+  - results (collection or search, required)
+{%- endcomment -%}
+{%- liquid
+  if results.terms
+    assign sort_options = 'relevance,price-ascending,price-descending' | split: ','
+    assign current_sort = results.sort_by | default: 'relevance'
+  else
+    assign sort_options = results.sort_options | map: 'value'
+    assign current_sort = results.sort_by | default: results.default_sort_by
+  endif
+  assign popover_id = 'popover-sort-by-' | append: section.id
+-%}
+<div class="collection__top-bar">{%- if section.settings.show_filters -%}<div class="text-with-icon">{%- render 'icon', icon: 'filter', width: 20, height: 14, class: 'icon-subdued' -%}{{ 'collection.faceting.filters' | t }}</div>{%- endif -%}<div class="facets-summary">
+  {%- assign has_active = false -%}
+  {%- for filter in results.filters -%}{%- if filter.active_values.size > 0 or filter.min_value.value or filter.max_value.value -%}{%- assign has_active = true -%}{%- endif -%}{%- endfor -%}
+  {%- if has_active -%}
+    <div class="removable-facets h-stack wrap gap-2">
+    {%- for filter in results.filters -%}
+      {%- for value in filter.active_values -%}
+        <a href="{{ value.url_to_remove }}" class="removable-facet" data-action="clear">{{ filter.label }}: {{ value.label }} {%- render 'icon', icon: 'close', width: 10, height: 10 -%}</a>
+      {%- endfor -%}
+      {%- if filter.type == 'price_range' and filter.min_value.value or filter.max_value.value -%}
+        {%- if filter.type == 'price_range' -%}
+        <a href="{{ filter.url_to_remove }}" class="removable-facet" data-action="clear">{{ filter.min_value.value | default: 0 | money_without_trailing_zeros | replace: '$', '£' }} - {{ filter.max_value.value | default: filter.range_max | money_without_trailing_zeros | replace: '$', '£' }} {%- render 'icon', icon: 'close', width: 10, height: 10 -%}</a>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    </div>
+  {%- endif -%}
+  {%- if section.settings.show_sort_by -%}<facet-sort-by class="sort-by-facet">
+          <span id="{{ section.id }}-sort-by-label" class="bold">{{ 'collection.faceting.sort_by' | t }}:</span>
+          <button type="button" class="text-with-icon group" aria-labelledby="{{ section.id }}-sort-by-label {{ popover_id }}-value" aria-controls="{{ popover_id }}" aria-expanded="false">
+            {%- liquid
+              if results.terms
+                case current_sort
+                  when 'price-ascending'
+                    assign current_sort_name = 'search.general.sort_price_ascending' | t
+                  when 'price-descending'
+                    assign current_sort_name = 'search.general.sort_price_descending' | t
+                  else
+                    assign current_sort_name = 'search.general.sort_relevance' | t
+                endcase
+              else
+                assign current_sort_name = results.sort_options | where: 'value', current_sort | map: 'name' | first
+              endif
+            -%}
+            <span id="{{ popover_id }}-value" class="reversed-link">{{ current_sort_name }}</span>
+            <span class="circle-chevron group-hover:colors group-expanded:rotate">{%- render 'icon', icon: 'chevron-bottom-small', direction_aware: true -%}</span>
+          </button>
+          <x-popover id="{{ popover_id }}" class="popover" close-on-listbox-select anchor-horizontal="end" anchor-vertical="end">
+            <x-listbox class="popover-listbox" aria-owns="{{ popover_id }}-value">
+            {%- for option_value in sort_options -%}
+              {%- liquid
+                if results.terms
+                  case option_value
+                    when 'relevance'
+                      assign option_name = 'search.general.sort_relevance' | t
+                    when 'price-ascending'
+                      assign option_name = 'search.general.sort_price_ascending' | t
+                    else
+                      assign option_name = 'search.general.sort_price_descending' | t
+                  endcase
+                else
+                  assign option_name = results.sort_options | where: 'value', option_value | map: 'name' | first
+                endif
+              -%}
+              <button type="button" class="popover-listbox__option group" role="option" value="{{ option_value }}" {% if option_value == current_sort %}aria-selected="true"{% endif %}>
+                    <span class="reversed-link">{{ option_name }}</span>
+                  </button>
+            {%- endfor -%}</x-listbox>
+          </x-popover>
+        </facet-sort-by>{%- endif -%}</div></div><facet-floating-filter class="facets__floating-filter md:hidden">
+  {%- capture floating_content %}
+    <div class="text-with-icon justify-center">{%- render 'icon', icon: 'filter' -%}<span>{{ 'collection.faceting.filter_and_sort' | t }}</span>
+    </div>{%- endcapture -%}
+  {%- render 'button', content: floating_content, size: 'xl', background: settings.text_color, text_color: settings.background, aria_controls: 'facets-drawer' -%}
+</facet-floating-filter>

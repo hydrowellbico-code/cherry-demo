@@ -1,0 +1,49 @@
+{%- comment -%}Impact 404 page.{%- endcomment -%}
+<div class="container">
+  <div class="page-spacer">
+    <div class="empty-state">
+      <div class="prose">
+        <p class="h0 text-subdued" aria-hidden="true">404</p>
+        <h1 class="h3">{{ section.settings.title | default: 'Page not found' | escape }}</h1>
+        {%- if section.settings.content != blank -%}{{ section.settings.content }}{%- endif -%}
+        {%- if section.settings.button_text != blank -%}
+          {%- render 'button', href: section.settings.button_link, content: section.settings.button_text, size: 'xl' -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "404 page",
+  "class": "shopify-section--main-404",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Page not found"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Text",
+      "default": "<p>The page you are looking for does not exist.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Continue shopping"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/collections/all"
+    }
+  ]
+}
+{% endschema %}
