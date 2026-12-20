@@ -3,7 +3,7 @@ export const REPO_URL = "https://github.com/hydrowellbico-code/cherry-demo";
 export const PORTFOLIO_URL = "https://hydrowellbico-code.github.io/";
 
 export const paymentDisabled = () => {
-  window.alert("Démo portfolio : paiement désactivé.");
+  window.alert("Portfolio demo: checkout disabled.");
 };
 
 export default function PortfolioBanner() {
@@ -29,10 +29,10 @@ export default function PortfolioBanner() {
       }}
     >
       <span>
-        Reproduction réalisée pour mon portfolio — ce n&apos;est pas le site officiel de la marque. Aucun achat possible.
+        Portfolio rebuild: not the official brand website. No purchases possible.
       </span>
       <a href={REPO_URL} target="_blank" rel="noopener" style={{ color: "inherit", textDecoration: "underline" }}>
-        Voir le code
+        View code
       </a>
       <a href={PORTFOLIO_URL} style={{ color: "inherit", textDecoration: "underline" }}>
         ← Portfolio

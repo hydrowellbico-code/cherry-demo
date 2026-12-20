@@ -1,48 +1,48 @@
-# Cherry — reproduction de boutique Shopify (Next.js + thème Liquid)
+# Cherry — Shopify store rebuild (Next.js + Liquid theme)
 
-**Démo en ligne : https://hydrowellbico-code.github.io/cherry-demo/**
+**Live demo: https://hydrowellbico-code.github.io/cherry-demo/**
 
-![Page d'accueil](docs/home.jpg)
+![Home page](docs/home.jpg)
 
-Reproduction fidèle d'une boutique Shopify de lingerie (soutiens-gorge push-up pour petits bonnets), basée sur le thème *Impact 6.5* personnalisé. Réalisée pour mon portfolio, en deux versions :
+A faithful rebuild of a Shopify lingerie store (push-up bras for small cup sizes), based on the customized *Impact 6.5* theme. Made for my portfolio, in two versions:
 
-1. **Front-end Next.js** (`src/`) : la boutique reconstruite avec le markup d'origine des sections et le JavaScript du thème (web components Impact). C'est la démo ci-dessus, exportée en site statique.
-2. **Thème Shopify Online Store 2.0** (`shopify-theme/`) : le même site converti en thème Liquid installable (`CHERRY-1.0.0.zip`). Sa documentation détaillée est dans `shopify-theme/README.md`.
+1. **Next.js front end** (`src/`): the store rebuilt with the original section markup and the theme's JavaScript (Impact web components). This is the demo above, exported as a static site.
+2. **Shopify Online Store 2.0 theme** (`shopify-theme/`): the same site converted into an installable Liquid theme (`CHERRY-1.0.0.zip`). Its detailed documentation is in `shopify-theme/README.md`.
 
-## Ce qui a été réalisé
+## What was built
 
-**Site Next.js**
-- Accueil, collections (tri + filtres par taille et prix), recherche (prédictive + page de résultats), pages de contenu (Our Story, guide des tailles avec calculateur, FAQ, politiques), connexion client.
-- **Fiche produit refaite façon « Pepper »** : galerie, sélecteur style / couleur / tour de dos / bonnet, badges, avis clients (tri, filtres), « Complete Your Collection », produits récemment vus, barre d'ajout collante, changement de couleur instantané sans rechargement.
-- **Configurateur de bundle** « Buy 1 Get 1 Free » (`/products/buy-1-get-1-free-bundle`).
-- **Panier tiroir + page panier** : remise automatique « Buy 1, Get 1 FREE » (découpage des lignes comme Shopify), barre de livraison offerte, upsells, note de commande.
-- Un **mini-backend compatible Shopify** répond aux appels du thème (`/cart/add.js`, `/cart/change.js`, `/cart.js`, Section Rendering API `?section_id=`, `/products/<handle>.js`, `/search/suggest`). Pour GitHub Pages (sans serveur), ce même code tourne dans le navigateur (`src/shim/`), avec le panier dans le `localStorage`.
+**Next.js site**
+- Home, collections (sorting + size and price filters), search (predictive + results page), content pages (Our Story, size guide with calculator, FAQ, policies), customer login.
+- **Product page rebuilt "Pepper"-style**: gallery, style / color / band size / cup selector, badges, customer reviews (sorting, filters), "Complete Your Collection", recently viewed products, sticky add-to-cart bar, instant color switching without a reload.
+- **"Buy 1 Get 1 Free" bundle configurator** (`/products/buy-1-get-1-free-bundle`).
+- **Cart drawer + cart page**: automatic "Buy 1, Get 1 FREE" discount (line splitting like Shopify), free-shipping bar, upsells, order note.
+- A **Shopify-compatible mini backend** answers the theme's calls (`/cart/add.js`, `/cart/change.js`, `/cart.js`, Section Rendering API `?section_id=`, `/products/<handle>.js`, `/search/suggest`). For GitHub Pages (no server), this same code runs in the browser (`src/shim/`), with the cart in `localStorage`.
 
-**Thème Shopify Liquid (OS 2.0)**
-- **55 sections**, dont les sections Impact (`header`, `slideshow`, `featured-collection`, `main-product`, `main-collection`, `main-search`, `cart-drawer`, `faq`, `media-with-text`…), les sections sur mesure de l'agence (`kopstorm_calculator`, `kopstorm_fit_tab`, `kopstorm_usp_before_after`, `kopstorm_instagram`…) et les sections « Pepper » (`pepper-main-product`, `pepper-bundle`, `pepper-cart-drawer`, `pepper-main-cart`, `pepper-reviews`, `pepper-recently-viewed`…).
-- Groupes de sections JSON (`header-group`, `footer-group`, `overlay-group`).
-- **52 snippets** : `product-card`, `price-list`, `variant-picker`, `buy-buttons`, `facets-form`, `line-item`, `free-shipping-bar`, `kopstorm-swatches`, `kopstorm-badges`, `pepper-gallery`, `pepper-cart-line`, `pepper-cart-upsells`, `loox-rating`, `microdata-schema`…
-- **25 templates** (dont `product.json`, `product.multiway`, `product.trio`, `product.bundle`, `collection`, `search`, `cart`, `page.size-quiz`, `page.contact`, comptes client, mot de passe, 404).
-- Métafields produit (badges, nuancier couleur entre produits frères, textes de carte), traductions `en` + `nl`, `settings_schema.json` complet, script de contrôle `check-theme.py` (balises Liquid, schémas, références de sections, clés de traduction).
+**Shopify Liquid theme (OS 2.0)**
+- **55 sections**, including the Impact sections (`header`, `slideshow`, `featured-collection`, `main-product`, `main-collection`, `main-search`, `cart-drawer`, `faq`, `media-with-text`…), the agency's custom sections (`kopstorm_calculator`, `kopstorm_fit_tab`, `kopstorm_usp_before_after`, `kopstorm_instagram`…) and the "Pepper" sections (`pepper-main-product`, `pepper-bundle`, `pepper-cart-drawer`, `pepper-main-cart`, `pepper-reviews`, `pepper-recently-viewed`…).
+- JSON section groups (`header-group`, `footer-group`, `overlay-group`).
+- **52 snippets**: `product-card`, `price-list`, `variant-picker`, `buy-buttons`, `facets-form`, `line-item`, `free-shipping-bar`, `kopstorm-swatches`, `kopstorm-badges`, `pepper-gallery`, `pepper-cart-line`, `pepper-cart-upsells`, `loox-rating`, `microdata-schema`…
+- **25 templates** (including `product.json`, `product.multiway`, `product.trio`, `product.bundle`, `collection`, `search`, `cart`, `page.size-quiz`, `page.contact`, customer accounts, password, 404).
+- Product metafields (badges, color swatches across sibling products, card texts), `en` + `nl` translations, full `settings_schema.json`, `check-theme.py` verification script (Liquid tags, schemas, section references, translation keys).
 
 ## Stack
 
-Next.js 16 (App Router, export statique) · React 19 · TypeScript · JavaScript du thème Impact (web components) · Shopify Liquid · Online Store 2.0 (sections, blocs, templates JSON, metafields)
+Next.js 16 (App Router, static export) · React 19 · TypeScript · Impact theme JavaScript (web components) · Shopify Liquid · Online Store 2.0 (sections, blocks, JSON templates, metafields)
 
-## Lancer en local
+## Run locally
 
 ```bash
 npm ci
-npm run dev      # génère src/data/files.generated.json puis lance Next
-npm run build    # export statique dans out/
+npm run dev      # generates src/data/files.generated.json, then starts Next
+npm run build    # static export to out/
 ```
 
-## Notes sur la démo
+## Demo notes
 
-- Paiement désactivé : le bouton de commande affiche « Démo portfolio : paiement désactivé ». Aucun formulaire n'envoie de données (newsletter, contact, connexion restent locaux).
-- Aucun script de suivi (pixels, analytics) ni clé d'API.
-- Pages non indexées (`noindex`, `robots.txt`).
+- Checkout disabled: the checkout button shows "Portfolio demo: checkout disabled". No form sends any data (newsletter, contact and login stay local).
+- No tracking scripts (pixels, analytics) or API keys.
+- Pages not indexed (`noindex`, `robots.txt`).
 
 ---
 
-> Reproduction réalisée à des fins de portfolio ; ce n'est pas le site officiel de la marque. La marque, les textes et les images appartiennent à leurs propriétaires respectifs.
+> Rebuilt for portfolio purposes only; the brand and its content belong to their respective owners.
